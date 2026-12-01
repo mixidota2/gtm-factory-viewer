@@ -189,6 +189,13 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.equal(await question.locator(':scope > article.observation').count(),entry.observations.length);
 
    }
+   await page.goto(base+'#overview');
+   const overview=page.locator('#overview');
+   for(const heading of ['5つの事例で、増えたものを見分ける','コーヒーの支出は増えたが、買った量はほぼ同じだった','どこまで調べたか'])
+    assert.equal(await overview.getByRole('heading',{name:heading,exact:true}).count(),1);
+   await overview.getByRole('link',{name:'ケアプラン連携の記事',exact:true}).click();
+   await page.waitForFunction(()=>location.hash==='#markets/jp-careplan-link-surge.md' && document.querySelector('#main h1')?.textContent.includes('61.3%'));
+
    await page.goto(base);
    await page.screenshot({path:`browser-evidence/home-${viewport.width}.png`,fullPage:true});
    for(const memo of data.markets){
