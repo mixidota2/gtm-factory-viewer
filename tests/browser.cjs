@@ -496,6 +496,14 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.ok((await detail.innerText()).includes('対象系列で、CSVとXLSXに保存された値を照合'));
    console.log('PASS September electronic-prescription card/chart/cells/sources/search/filter/back at '+viewport.width);
 
+   await page.goto(base+'#markets/'+phoneId);
+   const phoneTitle=data.markets.find(m=>m.id===phoneId).title;
+   await waitForArticle(page,phoneTitle);
+   const phone=page.locator('#main');
+   for(const phrase of ['動画を見た日の割合','49.33% → 50.42%','139.80分 → 150.98分','196.75分 → 204.40分','人数ではなく日ごとの記録'])
+    assert.ok((await phone.innerText()).includes(phrase),phrase);
+   for(const book of ['001017277.xlsx','001079079.xlsx'])
+    assert.ok(await phone.locator('a[href$="'+book+'"]').count()>0,book);
    assert.deepEqual(errors,[]);
    await page.goto(base+'#markets/jp-care-layers-not-one.md');
    const careTitle=data.markets.find(m=>m.id==='jp-care-layers-not-one.md').title;
