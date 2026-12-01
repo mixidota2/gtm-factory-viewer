@@ -504,6 +504,15 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.ok((await phone.innerText()).includes(phrase),phrase);
    for(const book of ['001017277.xlsx','001079079.xlsx'])
     assert.ok(await phone.locator('a[href$="'+book+'"]').count()>0,book);
+   const logisticsId='jp-logistics-wait-report.md';
+   await page.goto(base+'#markets/'+logisticsId);
+   await waitForArticle(page,data.markets.find(m=>m.id===logisticsId).title);
+   const logistics=page.locator('#main');
+   const logisticsTable=await logistics.locator('table').innerText();
+   for(const phrase of ['1,259','1,032','1時間28分','1時間34分','48分','3時間18分','2時間2分','10時間13分'])
+    assert.ok(logisticsTable.includes(phrase),phrase);
+   assert.ok((await logistics.innerText()).includes('制度と運行調査では、対象の決め方が違います。'));
+   assert.ok(await logistics.locator('a[href$="/002011131.pdf"]').count()>0);
    assert.deepEqual(errors,[]);
    await page.goto(base+'#markets/jp-care-layers-not-one.md');
    const careTitle=data.markets.find(m=>m.id==='jp-care-layers-not-one.md').title;
