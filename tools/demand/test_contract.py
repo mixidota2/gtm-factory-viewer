@@ -188,3 +188,45 @@ class ReviewedProse(unittest.TestCase):
      code,_=self.with_entries(d,entries)
    else:code,_=self.with_entries(d,entries)
    with self.subTest(kind=kind):self.assertEqual(code,3)
+
+class NurseryKnownDifferentStudy(unittest.TestCase):
+ def test_two_reviewed_sources_and_drift_in_any_receipt(self):
+  import hashlib, importlib.util
+  paths=pathlib.Path(__file__).resolve().parent/'demand-integrated'/'resolve_known_review.py'
+  spec=importlib.util.spec_from_file_location('nursery_scope_contract',paths)
+  review=importlib.util.module_from_spec(spec);spec.loader.exec_module(review)
+  urls = (review.LANDING, review.REPORT, review.EFFECT)
+  digest = lambda raw: hashlib.sha256(raw).hexdigest()
+  blobs = {url:('synthetic reviewed document '+url).encode() for url in urls}
+  discovery={'registered_report_found':True,'records':[
+    {'url':u,'classification':'unreviewed_possible_report','adopted':False}
+    for u in (review.LANDING,review.EFFECT)]}
+  def checking(root, drift=None, redirect=None, add_unknown=False):
+   from copy import deepcopy
+   data=deepcopy(discovery)
+   if add_unknown:
+    data['records'].append({'url':'https://www.cfa.go.jp/new-unreviewed','classification':'unreviewed_possible_report','adopted':False})
+   def fetch(url):
+    return blobs[url]+(b' changed' if url==drift else b''),{
+      'http_status':200,'final_url':'https://www.cfa.go.jp/other' if url==redirect else url}
+   return review.resolve(data,root,fetch,fetch)
+  with (patch.object(review,'LANDING_HASHES',{digest(blobs[review.LANDING])}),
+        patch.object(review,'REPORT_HASH',digest(blobs[review.REPORT])),
+        patch.object(review,'EFFECT_HASH',digest(blobs[review.EFFECT]))):
+   with tempfile.TemporaryDirectory() as td:
+    root=pathlib.Path(td)
+    good=checking(root)
+    self.assertEqual(good['status'],'no_new_matching_report_link_in_checked_list')
+    self.assertTrue((root/'known-review.json').exists())
+    self.assertTrue((root/'known-effect-review.json').exists())
+    for item in good['records']:
+     self.assertEqual(item['classification'],'reviewed_different_study_exact_content')
+     self.assertFalse(item['adopted'])
+     self.assertFalse(item['scope_review']['replacement_accepted'])
+    for u in urls:
+     for kwargs in ({'drift':u},{'redirect':u}):
+      with self.subTest(**kwargs):
+       bad=checking(root,**kwargs)
+       self.assertEqual(bad['status'],'new_links_require_review')
+       self.assertEqual(bad['new_candidate_count'],1)
+    self.assertEqual(checking(root,add_unknown=True)['new_candidate_count'],1)
