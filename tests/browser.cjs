@@ -445,7 +445,10 @@ const server = http.createServer(require('./static_server.cjs')(html));
     const detail=page.locator('#claim-jp-merihari-consumption-seller-2026-08-'+id);
     await detail.waitFor({state:'visible'});
     assert.equal(await detail.evaluate(el=>el.open),true);
-    assert.ok((await detail.innerText()).includes('2026年10月23日に保存した独立確認の記録'));
+    const claimText=await detail.innerText();
+    assert.ok(claimText.includes('2026年10月23日に保存した照合記録'));
+    assert.ok(claimText.includes('公式PDFの1・4・5ページを画像で確認'));
+    assert.ok(claimText.includes('元のPDFを取り直して確認していません'));
     assert.ok(await detail.locator('a[href="https://www.stat.go.jp/data/mbss/kekka/pdf/m202608.pdf"]').count()>0);
    }
    console.log('PASS dated August addendum, source, search, article/back/reset and claim navigation at '+viewport.width);
