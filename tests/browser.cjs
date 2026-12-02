@@ -547,6 +547,16 @@ const server = http.createServer(require('./static_server.cjs')(html));
    for(const name of ['survey-sekokanridx-03-modified.webp','survey-sekokanridx-04.webp','kinoyoken_rev58_kaisetsu.pdf#page=8'])
     assert.ok(await constructionPage.locator('a[href$="'+name+'"]').count()>0,name);
    assert.deepEqual(errors,[]);
+   const foodId='jp-food-store-ops-shortage.md';
+   await page.goto(base+'#markets/'+foodId);
+   await waitForArticle(page,data.markets.find(m=>m.id===foodId).title);
+   const foodPage=page.locator('#main');
+   const foodText=await foodPage.innerText();
+   for(const phrase of ['1,929件','経営者・役員899人','導入済みは13.3%','22.0%','103人に限ると、89.3%'])
+    assert.ok(foodText.includes(phrase),phrase);
+   assert.ok(!foodText.includes('導入済みは9.6%'));
+   for(const name of ['syoryokuka-1.pdf#page=6','/20260714','/20240603'])
+    assert.ok(await foodPage.locator('a[href$="'+name+'"]').count()>0,name);
    await page.goto(base+'#markets/jp-care-layers-not-one.md');
    const careTitle=data.markets.find(m=>m.id==='jp-care-layers-not-one.md').title;
    await waitForArticle(page,careTitle);
