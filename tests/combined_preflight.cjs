@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'ca7354a30c4ed18b6f8f93080162f73880282bb8c66bbf4307cb77f69268ee32','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'6d38aabc4de87ad492c6c7e9c7cdb203a83dcfa466b4fe5096d0de70010d7fe8','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -83,6 +83,26 @@ module.exports=function(candidate){
  assert(only('3').limits.includes('別の調査')&&only('4').text.includes('世帯数や新規契約数ではありません'));
  assert(only('5').limits.includes('重複を除いた利用者'));
  assert.equal(security.text,only('4').text);
+ const use=d.editorial.cross_industry_entries.find(e=>e.id==='use-and-adoption');
+ assert.equal(use.entry,use.text.split('\n\n')[1]);
+ for(const fact of ['25.09%','5.3%','61.3%','42分','70%','6.51時間'])assert(use.body.includes(fact),fact);
+ for(const fact of ['214,276.28','268,041.79','19.80%','15.62時間','9.11時間','図28','図29','対する有効ライセンス数の割合','家庭外での視聴','食い違う','個々のライセンスから集計し直したわけではありません'])assert(use.text.includes(fact),fact);
+ assert.equal(new Set([...use.text.matchAll(/https:\/\/[^)\s]+/g)].map(m=>m[0])).size,7);
+ assert.equal(use.observations.length,5);
+ const felt=d.editorial.cross_industry_entries.find(e=>e.id==='felt-value');
+ const observation=id=>d.editorial.observations.find(o=>o.id===id);
+ assert.equal(felt.entry,felt.text.split('\n\n')[1]);
+ for(const n of ['426','32.2%','103人','89.3%','144人','68.1%','63.2%','520人','51.7%','51.2%'])assert(felt.body.includes(n),n);
+ assert(felt.text.includes('74ページと92ページ')&&felt.text.includes('12月2日に取得した報告'));
+ assert.equal(observation('jp-law-concerns').label,'日本：生成AIの正確性と情報漏えいへの懸念');
+ assert.equal(observation('jp-reuse-intent').label,'日本：品質保証がある場合に中古品を買う意向');
+ assert.equal(observation('jp-law-concerns').verification_as_of,'2026-12-02');
+ assert(observation('jp-law-concerns').population.includes('問18には144人'));
+ assert.equal(observation('jp-law-concerns').source_publication_date,'未確認');
+ assert.equal(observation('jp-reuse-intent').source_publication_date,'2026-07-14');
+ assert(observation('jp-reuse-intent').population.includes('520人')&&observation('jp-reuse-intent').unconfirmed.includes('実際に買った割合'));
+
+
 
 
  require('./test_source_documentation.cjs')();
