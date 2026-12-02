@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c840637525338aaad72eecb8d1cd40fbc62897c31d998f6d4bfe70ab203c0303','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'294fd0cadc0ef64f60adf9d789c51b647a3a2a80ee951694eb53ef49a43e2d00','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -113,7 +113,12 @@ module.exports=function(candidate){
   ['es-nights',1.38,'重複を除いた宿泊者の人数'],
   ['es-adr',7.32,'客室の売上は求められません'],
   ['jp-construction-burden',32.2,'転記にかかった時間'],
-  ['jp-food-effects',89.3,'回答者の自己申告']
+  ['jp-food-effects',89.3,'回答者の自己申告'],
+  ['uk-viewing',42,'2024年の値が報告書の本文と図で食い違う'],
+  ['uk-households',70,'有料契約だけの割合'],
+  ['in-upi-rolling',25.09,'使い続けた人の割合'],
+  ['jp-care-license',61.3,'毎月送受信する事業所数'],
+  ['jp-care-time',6.51,'導入しなかった事業所とは比べていません']
  ]){
   const o=observation(id);
   assert(Object.values(o.values).includes(v),id+' number');
