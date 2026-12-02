@@ -1,5 +1,5 @@
 {
-  "demand-integrated/verify.py": "f3967071fe7c9a300d19d7239cd43d9ef14663914f2b53a588650d0abb74aa40",
+  "demand-integrated/verify.py": "831fe2be2dbb23d5ca29f1093b5bc78ea4b188ab6b4889ea1c06b4b6214ed445",
   "demand-integrated/discover.py": "339a8861044e4a294fc5aa1f2807ecde64f9715ce2768560706f7d4627a4cfbf",
   "demand-integrated/refresh.py": "323c5ca33edac073193b532ca003aa46fe930a1840470bbc90ced149a490e5e9",
   "demand-integrated/check_current.py": "34266560ec94477498780fa261f4378aa55eb37a7be6a31a724cd403cd0de824",
@@ -13,9 +13,9 @@
   "demand-combined-private/candidate.html": "2a8a0dd50e5475db83dad8151d93fc2835738dfb885cea70f20e8cb97ab856ad",
   "check_all.py": "3598c7d5c8b8979d3cd296a9b2dbc036b4bed8a3764bdfa4b908295e856af1be",
   "test_all.py": "84068deea7b47a3ea03d8c54fc529f154074c5be1016b2cddf08080d8e819ea3",
-  "demand-security-refresh/check.py": "b6df8ccab051e2ae2fa4b00a42150d3e394ebf502d7a33a048df965b68774bb8",
-  "test_contract.py": "d0b3ab6a0bf43f19d1e42ecf894f345dbe837b549f4b93e0911e2b2bdf1a25da",
-  "test_security_transport.py": "e36ec1c21e5d35c948f772f1b42e1b50337019d19d9ea2051cde594a36975985",
+  "demand-security-refresh/check.py": "932be1340796d6ef2bf4df015a8fe1599c60dd45383570d070d78101bc295290",
+  "test_contract.py": "c23771f463e261ac790f4a3619d89f72e481774466be38e707c3e5ad4150454d",
+  "test_security_transport.py": "093e21c6b0b24d91e57e638ad652ebd1523250444f09308931b0119de405254b",
   "demand-integrated/reviewed-prose.json": "6b577d53bcc2a7c39fb99b86de547cc6968eb9f983b695d2fe12100c8a6264a2",
   "demand-integrated/reviewed-prose-history/2026-11-23.json": "c855eb8b8e06cf1849d9846b0c18524a418e33246575749ca02cea834139bc07",
   "demand-integrated/nursery-dx-review/2026-12-02.md": "ed82caf34747c03e384e0496690573ffb9ca8dc2fb22cdcca5fa9a62d703a075"

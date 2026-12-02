@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'eb40f73110f6352ae794e301b9838b2959d8beae57fc7ae6d57afc4f296ec05c','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'ca7354a30c4ed18b6f8f93080162f73880282bb8c66bbf4307cb77f69268ee32','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -73,6 +73,17 @@ module.exports=function(candidate){
  for(const article of ['jp-gakudo-ict-halfway.md','jp-nursery-ict-halfway.md'])assert(guideText.includes('href="#markets/'+article+'"'),article);
  assert.equal(home.split('href="#reading-guide"').length,2);
  assert(!guideText.includes('data/demand-archive/'));
+ const themes=d.themes, only=id=>themes.find(t=>t.id===id);
+ assert.deepEqual(themes.map(t=>t.text.split('\n\n').length),[2,1,1,1,2]);
+ for(const [id,figures] of [['1',['14.9%','36.7%','36.1%','54.8%','68.97分','76.12分','97.94分','104.58分']],['2',['5.3%','61.3%']],['3',['581円','1,262円','12,854円','13,457円']],['4',['1,611,522か所','1,847,062か所','1,950,261か所','21.0%','5.6%','7.64%','5.94%']],['5',['19.8%','43.1%','4,460万','443億円','805億円']]]){
+  const t=only(id);
+  for(const f of figures)assert(JSON.stringify(t).includes(f),id+' '+f);
+ }
+ assert(only('1').limits.includes('短い動画だけ')&&only('2').text.includes('送受信したかは分かりません'));
+ assert(only('3').limits.includes('別の調査')&&only('4').text.includes('世帯数や新規契約数ではありません'));
+ assert(only('5').limits.includes('重複を除いた利用者'));
+ assert.equal(security.text,only('4').text);
+
 
  require('./test_source_documentation.cjs')();
  console.log('PASS combined fixed-content contract, construction displays, security sources');return html;

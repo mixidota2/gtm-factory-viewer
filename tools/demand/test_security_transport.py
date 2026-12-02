@@ -50,6 +50,22 @@ class FakeTransport(urllib.request.BaseHandler):
 
 
 class SecurityTransport(unittest.TestCase):
+    def test_known_year_end_copy_requires_shared_text_and_source(self):
+        values = [1711608, 1742401, 1747413, 1847062, 1950261]
+        source = [CHECK.REPORT + '#page=8']
+        for label in ['年末に警備対象となっている場所','その年の末に警備の対象だった場所']:
+            prose = '2024年末の1,847,062か所から2025年末の1,950,261か所へ約5.6%増。'+label+'。世帯数や新規契約数ではありません。'
+            claim = {'text': prose, 'source_urls': source}
+            self.assertEqual(CHECK.check_viewer_observation(claim, claim, values), '5.6')
+            for changed in [prose.replace(label,'その年に契約した世帯'),prose.replace('5.6','4.6')]:
+                bad = dict(claim,text=changed)
+                with self.assertRaisesRegex(ValueError,'Published observation differs'):
+                    CHECK.check_viewer_observation(bad,bad,values)
+            with self.assertRaisesRegex(ValueError,'Claim/theme/source linkage differs'):
+                CHECK.check_viewer_observation(claim,dict(claim,text=prose+'。'),values)
+            with self.assertRaisesRegex(ValueError,'Claim/theme/source linkage differs'):
+                CHECK.check_viewer_observation(claim,dict(claim,source_urls=[]),values)
+
     def fetch_with(self, transport, url=CHECK.LIST):
         with patch.object(urllib.request, 'build_opener', transport.build_opener):
             return CHECK.fetch(url)

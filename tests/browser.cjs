@@ -81,7 +81,11 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.equal(await page.locator('#card-results a.card').count(),18);
    for(const theme of data.themes){
     await page.locator(`[data-theme="${theme.id}"]`).click();
-    assert.ok((await page.locator('#theme-detail').innerText()).includes(theme.title));
+    const detail=page.locator('#theme-detail');
+    assert.ok((await detail.innerText()).includes(theme.title));
+    assert.deepEqual(await detail.locator('h4').allTextContents().then(xs=>xs.slice(0,3)),['利用者にどう役立つか','この数字だけでは分からないこと','次に確かめること']);
+    const copy=theme.text.split('\n\n');
+    assert.deepEqual((await detail.locator(':scope > p').allTextContents()).slice(0,copy.length),copy);
    }
    await page.locator('#search').fill('保険');
    assert.ok((await page.locator('#claim-results').innerText()).includes('掛け捨て保険'));
