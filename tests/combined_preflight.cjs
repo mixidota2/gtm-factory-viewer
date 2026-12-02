@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'6d38aabc4de87ad492c6c7e9c7cdb203a83dcfa466b4fe5096d0de70010d7fe8','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'5ffa1ab71ec9d6a06ac1544b699a820e9da54fc75187cf5d9d37ff0da3f73035','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -101,6 +101,13 @@ module.exports=function(candidate){
  assert.equal(observation('jp-law-concerns').source_publication_date,'未確認');
  assert.equal(observation('jp-reuse-intent').source_publication_date,'2026-07-14');
  assert(observation('jp-reuse-intent').population.includes('520人')&&observation('jp-reuse-intent').unconfirmed.includes('実際に買った割合'));
+ const money=d.editorial.cross_industry_entries.find(e=>e.id==='money-and-quantity');
+ assert.equal(money.entry,money.text.split('\n\n')[1]);
+ assert.equal(money.observations.length,5);
+ for(const fact of ['27.51%','0.28%','6.62%','0.06%','1.38%','7.32%','7.92%','0.54%','0.03%減','延べ宿泊数と客室単価を掛けても、客室の売上は求められません'])assert(money.body.includes(fact),fact);
+ for(const fact of ['348.6768円','443.3427円','6.56%','166.90ユーロ','6.34%','品質を固定した価格指数でもありません'])assert(money.text.includes(fact),fact);
+ assert.equal(new Set([...money.text.matchAll(/https:\/\/[^)\s]+/g)].map(m=>m[0])).size,15);
+
 
 
 
