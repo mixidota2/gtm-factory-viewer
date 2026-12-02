@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'a44cbce2c3c839d0488e3c71f4bd270deaca8aa8671b525f44ff368679651e57','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'0d2a7c917398d32ed4353f1602983d4695d8d71b31b576e3eb11737fd7eea628','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -11,6 +11,12 @@ module.exports=function(candidate){
  assert(food.text.includes(food.summary));assert(food.summary.includes('899人のうち13.3%'));
  assert(food.text.includes('導入済みは13.3%、検討中を含めた割合は22.0%'));
  assert(foodClaim.text.includes('103人のうち89.3%'));assert(foodClaim.source_locators.exact_primary_page.includes('n=899'));
+ const air=d.markets.find(m=>m.id==='jp-aircon-rebound-divergence.md');
+ assert.equal(air.proxy_map,false);assert(!d.themes.some(x=>x.memos.includes(air.id)));
+ assert(air.text.includes(air.summary));assert(air.summary.includes('15,829円より18.1%多く'));
+ assert(air.text.includes('対象と単位が違います')&&air.text.includes('75.1万台')&&air.text.includes('94.7%'));
+ const household=d.claims.find(c=>c.claim_id==='jp-aircon-rebound-divergence-household');
+ assert(household.source_locators.table.includes('O314'));assert(household.values.includes('0.109台→0.122台'));
  require('child_process').execFileSync(process.execPath,[path.join(__dirname,'test_card.cjs'),candidate],{stdio:'inherit'});
  require('./test_water_quantity.cjs')(candidate);
  require('./test_fastfood.cjs')(candidate);
