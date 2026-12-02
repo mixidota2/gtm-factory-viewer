@@ -191,7 +191,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.deepEqual(await question.locator(':scope > .prose h2').allTextContents(),sections(entry.body));
     assert.deepEqual(await question.locator(':scope > details .prose h2').allTextContents(),sections(entry.text));
     assert.equal(await question.locator(':scope > article.observation').count(),entry.observations.length);
-    for(const id of entry.observations.filter(id=>['jp-coffee','us-household','es-nights','es-adr','jp-construction-burden','jp-food-effects'].includes(id))){
+    for(const id of entry.observations.filter(id=>['jp-coffee','us-household','es-nights','es-adr','jp-construction-burden','jp-food-effects','uk-viewing','uk-households','in-upi-rolling','jp-care-license','jp-care-time'].includes(id))){
      const obs=data.editorial.observations.find(o=>o.id===id);
      const row=question.locator(':scope > article.observation').filter({has:page.getByRole('heading',{name:obs.label,exact:true})});
      assert.equal(await row.count(),1);
