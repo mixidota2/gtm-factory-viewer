@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'0d2a7c917398d32ed4353f1602983d4695d8d71b31b576e3eb11737fd7eea628','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c586fbd7b5eac051833832f0b330de2e1a4e4256ffc0e586e391cf55ed163221','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -17,6 +17,12 @@ module.exports=function(candidate){
  assert(air.text.includes('対象と単位が違います')&&air.text.includes('75.1万台')&&air.text.includes('94.7%'));
  const household=d.claims.find(c=>c.claim_id==='jp-aircon-rebound-divergence-household');
  assert(household.source_locators.table.includes('O314'));assert(household.values.includes('0.109台→0.122台'));
+ const dental=d.markets.find(m=>m.id==='jp-dental-ehr-rececon-gap.md');
+ const dentalClaim=d.claims.find(c=>c.claim_id==='jp-dental-ehr-rececon-gap-observation');
+ assert.equal(dental.summary,dentalClaim.text);assert(dental.text.includes(dental.summary));
+ assert(dental.text.includes('未回答の全施設が導入済みと仮定すると48.3%'));
+ assert(dental.text.includes('12%')&&dental.text.includes('4,209件'));
+ assert.deepEqual(dentalClaim.source_locators[0].visual_pages,[14,36]);
  require('child_process').execFileSync(process.execPath,[path.join(__dirname,'test_card.cjs'),candidate],{stdio:'inherit'});
  require('./test_water_quantity.cjs')(candidate);
  require('./test_fastfood.cjs')(candidate);
