@@ -573,8 +573,11 @@ const server = http.createServer(require('./static_server.cjs')(html));
    const careTitle=data.markets.find(m=>m.id==='jp-care-layers-not-one.md').title;
    await waitForArticle(page,careTitle);
    const careArticle=await page.locator('#main').innerText();
-   assert(careArticle.includes('同一施設での変化とは判断できません'));assert(!careArticle.includes('ただし、同じ施設を追跡した結果ではありません。'));
-   assert(careArticle.includes('無回答は2.8%'));assert(careArticle.includes('パソコンによる介護ソフト'));
+   for(const phrase of ['262／269（97.40%）','29／68（42.65%）','8,899','72.2%','13.2%','53.8%','無回答は2.8%','同じ施設にしぼって比較したかは分かりません'])
+    assert(careArticle.includes(phrase),phrase);
+   assert(!careArticle.includes('ただし、同じ施設を追跡した結果ではありません。'));
+   for(const name of ['R7_jittai_chousa_press.pdf#page=38','R7digital.pdf#page=12','R7digital.pdf#page=13','001696334.pdf#page=9'])
+    assert(await page.locator('#main a[href$="'+name+'"]').count()>0,name);
    assert(await page.locator('#main a[href*="R6_jittai_chousa_jigyousyo_shiryo2.pdf"]').count()>0);
    await page.locator('#main').getByText('調査記事の一覧に戻る',{exact:true}).first().click();
    await page.locator('#search').fill('介護');
@@ -584,7 +587,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     await waitForClaim(page,'jp-care-layers-not-one-'+suffix);
     const careCard=page.locator('#claim-jp-care-layers-not-one-'+suffix);await careCard.waitFor({state:'visible'});
     const cardText=await careCard.innerText();
-    for(const phrase of ['公表資料編72頁の問15①の質問文・選択肢と集計値を確認しました。','2026-11-08','空欄の原調査票','問15②'])assert(cardText.includes(phrase));
+    for(const phrase of ['2026年12月2日','公表資料編72頁','2026-11-08','空欄の原調査票','問15②'])assert(cardText.includes(phrase));
     assert(await careCard.evaluate(el=>el.open));
    }
    assert(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth));
