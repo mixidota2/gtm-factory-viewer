@@ -560,6 +560,15 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.ok(!foodText.includes('導入済みは9.6%'));
    for(const name of ['syoryokuka-1.pdf#page=6','/20260714','/20240603'])
     assert.ok(await foodPage.locator('a[href$="'+name+'"]').count()>0,name);
+   const dentalId='jp-dental-ehr-rececon-gap.md';
+   await page.goto(base+'#markets/'+dentalId);
+   await waitForArticle(page,data.markets.find(m=>m.id===dentalId).title);
+   const dentalPage=page.locator('#main');
+   const dentalText=await dentalPage.innerText();
+   for(const phrase of ['44,609施設','50,401施設','36.8%','48.3%','4,209件','修正履歴','54億円'])
+    assert.ok(dentalText.includes(phrase),phrase);
+   for(const name of ['001748251.pdf#page=14','001748251.pdf#page=36','001748251.pdf#page=42','0000194708_00971.html'])
+    assert.ok(await dentalPage.locator('a[href$="'+name+'"]').count()>0,name);
    await page.goto(base+'#markets/jp-care-layers-not-one.md');
    const careTitle=data.markets.find(m=>m.id==='jp-care-layers-not-one.md').title;
    await waitForArticle(page,careTitle);
