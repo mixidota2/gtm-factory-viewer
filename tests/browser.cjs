@@ -590,6 +590,14 @@ const server = http.createServer(require('./static_server.cjs')(html));
     for(const phrase of ['2026年12月2日','公表資料編72頁','2026-11-08','空欄の原調査票','問15②'])assert(cardText.includes(phrase));
     assert(await careCard.evaluate(el=>el.open));
    }
+   await page.goto(base+'#markets/jp-law-firm-ai-rules-lag.md');
+   const lawPage=page.locator('#main');
+   await waitForArticle(page,data.markets.find(m=>m.id==='jp-law-firm-ai-rules-lag.md').title);
+   const lawText=await lawPage.innerText();
+   for(const phrase of ['有効回答は223件','221件','148件','14件（24.6%）','1件（1.1%）','121人（78.1%）','どちらが先かは分かりません'])assert(lawText.includes(phrase),phrase);
+   assert.equal(await lawPage.locator('details.claim-evidence').count(),4);
+   for(const name of ['24th_report_2.pdf#page=74','24th_report_2.pdf#page=91'])
+    assert(await lawPage.locator('a[href$="'+name+'"]').count()>0,name);
    assert(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth));
    assert.deepEqual(errors,[]);
    for(const [claimId,expected] of [['theme-4-text','PDF6頁'],['jp-construction-apps-dont-stick-observation','n=136']]){
