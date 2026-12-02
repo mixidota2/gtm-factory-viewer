@@ -513,6 +513,15 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.ok(logisticsTable.includes(phrase),phrase);
    assert.ok((await logistics.innerText()).includes('制度と運行調査では、対象の決め方が違います。'));
    assert.ok(await logistics.locator('a[href$="/002011131.pdf"]').count()>0);
+   const fastId='jp-fastfood-customer-count.md';
+   await page.goto(base+'#markets/'+fastId);
+   await waitForArticle(page,data.markets.find(m=>m.id===fastId).title);
+   const fast=page.locator('#main');
+   assert.ok((await fast.innerText()).includes('53社・21,868店'));
+   assert.ok((await fast.innerText()).includes('既存店だけで客数が増えたかは分かりません。'));
+   for(const phrase of ['10月','5.6%','+8.9%','+3.2%','+1.7%'])
+    assert.ok((await fast.locator('table').allTextContents()).some(t=>t.includes(phrase)),phrase);
+   assert.ok(await fast.locator('a[href$="/getujidata-2026-10.pdf"]').count()>0);
    assert.deepEqual(errors,[]);
    await page.goto(base+'#markets/jp-care-layers-not-one.md');
    const careTitle=data.markets.find(m=>m.id==='jp-care-layers-not-one.md').title;
