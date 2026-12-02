@@ -1,0 +1,37 @@
+{
+  "closing": {
+    "period": "2025-05-01",
+    "municipalities": 1741,
+    "clubs": 25928,
+    "rows": {
+      "adopted": {
+        "count": 13339,
+        "percent": "51.4"
+      },
+      "not_adopted": {
+        "count": 11321,
+        "percent": "43.7"
+      },
+      "other": {
+        "count": 1268,
+        "percent": "4.9"
+      }
+    }
+  },
+  "subsidy": {
+    "period": [
+      "2026-05-29",
+      "2026-07-17"
+    ],
+    "respondents": 1305,
+    "percent": {
+      "work_hours": "82.7",
+      "overtime": "41.0",
+      "cost": "68.6"
+    },
+    "cost_reducers_multiple_answers": {
+      "printing": 783,
+      "maintenance": 513
+    }
+  }
+}

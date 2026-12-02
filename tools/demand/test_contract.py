@@ -39,7 +39,7 @@ class ReviewedRenderer(unittest.TestCase):
   cls.check=importlib.util.module_from_spec(spec);spec.loader.exec_module(cls.check)
   cls.baseline=cls.root/'demand-recovered/care-integration/tests/fixtures/historical-index.html'
   cls.current=(cls.root.parent.parent/'index.html').read_bytes()
- def evaluate(self,raw,source_failure=None):
+ def evaluate(self,raw,source_failure=None,supplemental="verified"):
   import contextlib
   with tempfile.TemporaryDirectory() as td,contextlib.ExitStack() as stack:
    p=pathlib.Path(td);html=p/'index.html';html.write_bytes(raw)
@@ -51,7 +51,11 @@ class ReviewedRenderer(unittest.TestCase):
      (out/'evidence.json').write_text(json.dumps(evidence));return 3 if failed else 0
     return run
    for name,adapter in self.check.ADAPTERS.items():stack.enter_context(patch.object(adapter,'run',fake(name)))
-   code=self.check.run(html,self.baseline,{k:p/'unused.pdf' for k in self.check.ADAPTERS},p/'out')
+   if supplemental=="verified":
+    receipt=json.loads((self.check.ROOT/'demand-integrated/childcare-supplement-receipt.json').read_text())
+    stack.enter_context(patch.object(self.check.SUPPLEMENT,'verify',return_value=receipt))
+   supplements={k:p/'unused-supplement.pdf' for k in self.check.SUPPLEMENT.REGISTERED} if supplemental=="verified" else {}
+   code=self.check.run(html,self.baseline,{k:p/'unused.pdf' for k in self.check.ADAPTERS},p/'out',supplements)
    return code,json.loads((p/'out/integration.json').read_text())
  def test_historical_and_reviewed_renderer_remain_distinct(self):
   for raw,unchanged,label in [(self.baseline.read_bytes(),True,None),(self.current,False,'october-electronic-prescription-2026-12-02')]:
@@ -74,6 +78,20 @@ class ReviewedRenderer(unittest.TestCase):
    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
    with self.subTest(kind=kind):
     code,r=self.evaluate(raw);self.assertEqual(code,3);self.assertEqual(r['reviewed_renderer'],'october-electronic-prescription-2026-12-02');self.assertTrue(any(x['target'].startswith('/') for x in r['issues']))
+ def test_amended_article_number_and_official_link_are_bound(self):
+  import re
+  for field,old,new in [('gakudo-number','13,339','14,339'),('nursery-link','20261117_policies_hoiku_250.pdf','replacement.pdf')]:
+   raw=re.sub(self.check.PATTERN,lambda m:m[0].replace(old.encode(),new.encode(),1),self.current,flags=re.S)
+   with self.subTest(field=field):
+    self.assertNotEqual(raw,self.current)
+    code,r=self.evaluate(raw);self.assertEqual(code,3)
+    self.assertTrue(any(x['target']=='2025–2026 childcare supplements' for x in r['issues']))
+ def test_amendments_require_both_original_sources(self):
+  code,r=self.evaluate(self.current,supplemental='unavailable')
+  self.assertEqual(code,3);self.assertFalse(r['registered_childcare_amendments'])
+  code,r=self.evaluate(self.current)
+  self.assertEqual(code,0);self.assertEqual(len(r['registered_childcare_amendments']),6)
+  self.assertFalse(r['publish_allowed'])
  def test_adapter_failure_propagates_for_each_source(self):
   for name in self.check.ADAPTERS:
    with self.subTest(name=name):

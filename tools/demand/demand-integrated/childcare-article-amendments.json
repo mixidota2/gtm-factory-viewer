@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "entries": {
+    "/markets/8/title": {
+      "historical_hash": "aea18856541d051847297815864a96dd0561c6d63fc6848b35cd3e3f9ba3a990",
+      "current_hash": "8b7aa8c20fe205dc909384b0331e42c4a77c912a301aeb664d3b8ba9429619b6",
+      "article_id": "jp-gakudo-ict-halfway.md",
+      "supplemental_source": "closing"
+    },
+    "/markets/8/summary": {
+      "historical_hash": "9fab7812ebae4a87fa748e5216363b9c0f24f6f95e788f8f6d72396aa10f34db",
+      "current_hash": "9abc8a9b471e95606692d8096fe2d174e1a4003f0d4c3c7448770d79942e448b",
+      "article_id": "jp-gakudo-ict-halfway.md",
+      "supplemental_source": "closing"
+    },
+    "/markets/8/text": {
+      "historical_hash": "8be6a12fc3f1f0e412c44d46faad0ad6e27e7c27fb3a11945fcfe87181c730d8",
+      "current_hash": "d27db19921d0b9b162a0b12b9e490a2d7d310bd478582575f7dac97cdf279f4b",
+      "article_id": "jp-gakudo-ict-halfway.md",
+      "supplemental_source": "closing"
+    },
+    "/markets/12/title": {
+      "historical_hash": "198e852856b5b0a18a245e6f4bee427dc2a1e68a2df5b311a4f43da800a3759c",
+      "current_hash": "0d901c08a74e4e87a4e3e980c14cbbf1a9c25c8374627dc6ec296519f981cff8",
+      "article_id": "jp-nursery-ict-halfway.md",
+      "supplemental_source": "subsidy"
+    },
+    "/markets/12/summary": {
+      "historical_hash": "4a1ff2de35e2b728151febdfe67b65b7e7358f42f8a49d9a2f5fad5c371dc4b2",
+      "current_hash": "94d71636a4115a3f8de3ab0a38a6ea33332e8cf3b4433eebd9253835078ffbd8",
+      "article_id": "jp-nursery-ict-halfway.md",
+      "supplemental_source": "subsidy"
+    },
+    "/markets/12/text": {
+      "historical_hash": "ba7fd592ae0497d375177c68f0f0f8f8d2ea4cd6fd9946ef0e774831f083e7f1",
+      "current_hash": "fcb5b2b8c82d58d822a5bf7d9268d23919663a15c8d050f8e705abaf3dad6d1e",
+      "article_id": "jp-nursery-ict-halfway.md",
+      "supplemental_source": "subsidy"
+    }
+  }
+}

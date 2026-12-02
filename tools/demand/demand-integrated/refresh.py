@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch official sources once, bind receipts, compare optional research captures, verify locally."""
 import argparse,datetime,hashlib,json,pathlib,urllib.request,urllib.parse
-from verify import ADAPTERS,ROOT,run
+from verify import ADAPTERS,ROOT,SUPPLEMENT,run,snapshot
 LIMIT=16*1024*1024
 class SameHost(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,req,fp,code,msg,headers,newurl):
@@ -41,9 +41,26 @@ def refresh(html,out,provided=None,fetcher=fetch):
     if not equal:issues.append(name+': supplied research capture differs from fresh official response; review acquisition times and source version')
    report['research_capture_comparison']=checks
   except Exception as e:issues.append(str(e));report['research_capture_comparison']='failed'
+ supplemental={}
+ if SUPPLEMENT.matches_any_registered_revision(snapshot(html.read_bytes())):
+  for name,url in SUPPLEMENT.SOURCE_URLS.items():
+   record={'name':name,'url':url,'started_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+   records.append(record)
+   try:
+    raw,meta=fetcher(url)
+    if len(raw)>LIMIT or not raw.startswith(b'%PDF-') or meta.get('http_status')!=200:
+     raise ValueError('Unexpected supplemental PDF response')
+    sha=hashlib.sha256(raw).hexdigest();expected=SUPPLEMENT.REGISTERED[name]
+    if sha!=expected:
+     record.update(**meta,sha256=sha,registered_sha256=expected,source_changed=True)
+     raise ValueError('Supplemental PDF changed; review required')
+    path=out/(name+'.pdf');path.write_bytes(raw);supplemental[name]=path
+    record.update(**meta,sha256=sha,bytes=len(raw),registered_sha256=expected,source_changed=False,status='received')
+   except Exception as e:record.update(status='failed',error=str(e));issues.append(name+': supplemental original acquisition failed; no cached fallback')
+   record['finished_at']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()
  if len(pdfs)==len(ADAPTERS):
   try:
-   code=run(html,ROOT/'demand-recovered/care-integration/tests/fixtures/historical-index.html',pdfs,out/'integration');report['integration_exit_code']=code
+   code=run(html,ROOT/'demand-recovered/care-integration/tests/fixtures/historical-index.html',pdfs,out/'integration',supplemental);report['integration_exit_code']=code
    if code:issues.append('Source/content/dependent-display review required')
   except Exception as e:issues.append('Integration failed: '+str(e))
  else:report['integration_not_run']='Both fresh sources required; no cached substitution'

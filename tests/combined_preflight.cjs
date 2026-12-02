@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'f8bcd0f3339ea51dd0d0b7b4c5ff80782e1111ef849e2800a7962d26bad4b479','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'3cd7ea76812d56d9698f3b22205be4a12762d2ad2e17be17f3e18937f94072c2','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -42,6 +42,14 @@ module.exports=function(candidate){
  assert(law.text.includes('14件（24.6%）')&&law.text.includes('1件（1.1%）')&&law.text.includes('有料版')&&law.text.includes('121人（78.1%）'));
  assert.deepEqual(lawClaim.source_locators[0].visual_pages,[62,69,74,92]);
  assert(lawClaim.verification.checked_this_pass);
+ const gakudo=d.markets.find(m=>m.id==='jp-gakudo-ict-halfway.md');
+ const nursery=d.markets.find(m=>m.id==='jp-nursery-ict-halfway.md');
+ assert.equal(gakudo.text.split('\n\n')[1],gakudo.summary);
+ assert.equal(nursery.text.split('\n\n')[1],nursery.summary);
+ for(const phrase of ['13,339か所（51.4%）','25,928か所','8,404事業所','1年間の伸びとはみなしません','80.pdf#page=28'])assert(gakudo.text.includes(phrase),phrase);
+ for(const phrase of ['16,709施設','1,305施設','82.7%','決済は15.0%','会計・勤怠記録','250.pdf#page=1'])assert(nursery.text.includes(phrase),phrase);
+ assert(d.claims.find(c=>c.claim_id==='jp-gakudo-ict-halfway-observation').text.includes('39.1%'));
+ assert(d.claims.find(c=>c.claim_id==='jp-nursery-ict-halfway-observation').text.includes('2024年'));
  require('child_process').execFileSync(process.execPath,[path.join(__dirname,'test_card.cjs'),candidate],{stdio:'inherit'});
  require('./test_water_quantity.cjs')(candidate);
  require('./test_fastfood.cjs')(candidate);

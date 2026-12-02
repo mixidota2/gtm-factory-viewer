@@ -569,6 +569,18 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.ok(dentalText.includes(phrase),phrase);
    for(const name of ['001748251.pdf#page=14','001748251.pdf#page=36','001748251.pdf#page=42','0000194708_00971.html'])
     assert.ok(await dentalPage.locator('a[href$="'+name+'"]').count()>0,name);
+   for(const [slug,phrases,link] of [
+    ['jp-gakudo-ict-halfway.md',['13,339か所（51.4%）','25,928か所','1年間の伸びとはみなしません'],'80.pdf#page=28'],
+    ['jp-nursery-ict-halfway.md',['16,709施設','1,305施設','82.7%','会計・勤怠記録'],'250.pdf#page=1'],
+   ]){
+    await page.goto(base+'#markets/'+slug);
+    await waitForArticle(page,data.markets.find(m=>m.id===slug).title);
+    const article=page.locator('#main');
+    const text=await article.innerText();
+    for(const phrase of phrases)assert(text.includes(phrase),phrase);
+    assert(await article.locator('a[href$="'+link+'"]').count()>0,link);
+    assert(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth),slug);
+   }
    await page.goto(base+'#markets/jp-care-layers-not-one.md');
    const careTitle=data.markets.find(m=>m.id==='jp-care-layers-not-one.md').title;
    await waitForArticle(page,careTitle);
