@@ -522,6 +522,14 @@ const server = http.createServer(require('./static_server.cjs')(html));
    for(const phrase of ['10月','5.6%','+8.9%','+3.2%','+1.7%'])
     assert.ok((await fast.locator('table').allTextContents()).some(t=>t.includes(phrase)),phrase);
    assert.ok(await fast.locator('a[href$="/getujidata-2026-10.pdf"]').count()>0);
+   const wasteId='jp-waste-emanifest-catchup.md';
+   await page.goto(base+'#markets/'+wasteId);
+   await waitForArticle(page,data.markets.find(m=>m.id===wasteId).title);
+   const waste=page.locator('#main');
+   for(const phrase of ['470万9,308件','400,664者','約16.1%','1億6,000万トン','2025年度の実績ではない'])
+    assert.ok((await waste.innerText()).includes(phrase),phrase);
+   for(const name of ['2026_10jwnet_toukei.pdf','2025_10jwnet_toukei.pdf','2025jwnet_toukei.pdf#page=5'])
+    assert.ok(await waste.locator('a[href$="'+name+'"]').count()>0,name);
    assert.deepEqual(errors,[]);
    await page.goto(base+'#markets/jp-care-layers-not-one.md');
    const careTitle=data.markets.find(m=>m.id==='jp-care-layers-not-one.md').title;
