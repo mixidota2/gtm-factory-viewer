@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'3cd7ea76812d56d9698f3b22205be4a12762d2ad2e17be17f3e18937f94072c2','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c4c964025f58b4f736dfbfe67ef1a6a21dc7e2ee850242193c4db73cc763d35d','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -50,6 +50,16 @@ module.exports=function(candidate){
  for(const phrase of ['16,709施設','1,305施設','82.7%','決済は15.0%','会計・勤怠記録','250.pdf#page=1'])assert(nursery.text.includes(phrase),phrase);
  assert(d.claims.find(c=>c.claim_id==='jp-gakudo-ict-halfway-observation').text.includes('39.1%'));
  assert(d.claims.find(c=>c.claim_id==='jp-nursery-ict-halfway-observation').text.includes('2024年'));
+ const agent=d.markets.find(m=>m.id==='agent-ops-harness-demand.md');
+ const pricing=d.markets.find(m=>m.id==='ai-pricing-renewal.md');
+ for(const article of [agent,pricing]){
+  assert.equal(article.text.split('\n\n')[1],article.summary);
+  assert.equal(article.proxy_map,true);
+  assert.equal(d.claims.filter(c=>c.claim_id.startsWith(article.id.slice(0,-3)+'-')).length,4);
+ }
+ for(const phrase of ['約5,400件','約7,300件','約6,500件','約5,500件','売上や継続利用の証拠には含めません'])assert(agent.text.includes(phrase),phrase);
+ for(const phrase of ['月39米ドル','1件0.99米ドル','追加の助けを求めず','どの方式が更新につながるかは判断しません'])assert(pricing.text.includes(phrase),phrase);
+ assert(html.includes('公開料金を確認。契約実績は未確認'));
  require('child_process').execFileSync(process.execPath,[path.join(__dirname,'test_card.cjs'),candidate],{stdio:'inherit'});
  require('./test_water_quantity.cjs')(candidate);
  require('./test_fastfood.cjs')(candidate);
