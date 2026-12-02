@@ -1,11 +1,16 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'ad1820053d19d4d1762582d9664ff46de069725c1a1dd8fe3cbea2074d642261','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'a44cbce2c3c839d0488e3c71f4bd270deaca8aa8671b525f44ff368679651e57','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
  assert.equal(construction.text,market.summary);assert(market.text.includes(construction.text));assert(construction.text.includes('136件の回答'));assert(security.source_urls.some(u=>u.endsWith('r5keibigyougaikyou.pdf#page=6')));assert(!JSON.stringify(security).includes('印刷5頁'));
+ const food=d.markets.find(m=>m.id==='jp-food-store-ops-shortage.md');
+ const foodClaim=d.claims.find(c=>c.claim_id==='jp-food-store-ops-shortage-observation');
+ assert(food.text.includes(food.summary));assert(food.summary.includes('899人のうち13.3%'));
+ assert(food.text.includes('導入済みは13.3%、検討中を含めた割合は22.0%'));
+ assert(foodClaim.text.includes('103人のうち89.3%'));assert(foodClaim.source_locators.exact_primary_page.includes('n=899'));
  require('child_process').execFileSync(process.execPath,[path.join(__dirname,'test_card.cjs'),candidate],{stdio:'inherit'});
  require('./test_water_quantity.cjs')(candidate);
  require('./test_fastfood.cjs')(candidate);
