@@ -189,6 +189,26 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.equal(await question.locator(':scope > article.observation').count(),entry.observations.length);
 
    }
+   const checkReadingGuide=async()=>{
+    const guide=page.locator('#reading-guide');
+    const summary=guide.locator('summary');
+    await page.waitForFunction(()=>location.hash==='#reading-guide' && document.querySelector('#reading-guide')?.open && document.activeElement===document.querySelector('#reading-guide summary'));
+    assert.equal(await summary.innerText(),'需要地図の数字をどう読むか');
+    assert.ok((await guide.innerText()).includes('支出・数量・利用・導入を分けて読みます'));
+    const layout=await guide.evaluate(el=>({right:el.getBoundingClientRect().right,width:document.documentElement.clientWidth}));
+    assert.ok(layout.right<=layout.width+1,'Reading guide must stay in the viewport width');
+    return guide;
+   };
+   await page.goto(base+'#reading-guide');
+   let readingGuide=await checkReadingGuide();
+   await readingGuide.getByRole('link',{name:'学童の記事',exact:true}).click();
+   await page.waitForFunction(()=>location.hash==='#markets/jp-gakudo-ict-halfway.md' && document.querySelector('#main')?.textContent.includes('25,928か所'));
+   await page.goto(base+'#overview');
+   await page.locator('#overview a[href="#reading-guide"]').click();
+   readingGuide=await checkReadingGuide();
+   await readingGuide.getByRole('link',{name:'保育施設の記事',exact:true}).click();
+   await page.waitForFunction(()=>location.hash==='#markets/jp-nursery-ict-halfway.md' && document.querySelector('#main')?.textContent.includes('1,305施設'));
+
    await page.goto(base+'#overview');
    const overview=page.locator('#overview');
    for(const heading of ['5つの事例で、増えたものを見分ける','コーヒーの支出は増えたが、買った量はほぼ同じだった','どこまで調べたか'])
