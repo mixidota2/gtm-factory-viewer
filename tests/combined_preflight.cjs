@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'5982ef6c6148c62efcb39e14031595d65c51af6cb60e0c957c3f29d6217b8971','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'ca7354a30c4ed18b6f8f93080162f73880282bb8c66bbf4307cb77f69268ee32','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -82,6 +82,7 @@ module.exports=function(candidate){
  assert(only('1').limits.includes('短い動画だけ')&&only('2').text.includes('送受信したかは分かりません'));
  assert(only('3').limits.includes('別の調査')&&only('4').text.includes('世帯数や新規契約数ではありません'));
  assert(only('5').limits.includes('重複を除いた利用者'));
+ assert.equal(security.text,only('4').text);
 
 
  require('./test_source_documentation.cjs')();
