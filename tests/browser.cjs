@@ -530,6 +530,14 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.ok((await waste.innerText()).includes(phrase),phrase);
    for(const name of ['2026_10jwnet_toukei.pdf','2025_10jwnet_toukei.pdf','2025jwnet_toukei.pdf#page=5'])
     assert.ok(await waste.locator('a[href$="'+name+'"]').count()>0,name);
+   const reuseId='jp-reuse-quality-trust.md';
+   await page.goto(base+'#markets/'+reuseId);
+   await waitForArticle(page,data.markets.find(m=>m.id===reuseId).title);
+   const reuse=page.locator('#main');
+   for(const phrase of ['3兆4,636億円','520人','51.7%','51.2%','12.5%','11.7%','発送後180日間'])
+    assert.ok((await reuse.innerText()).includes(phrase),phrase);
+   for(const name of ['detail_13290.php','/20260714_research/','000000555.000026386.html'])
+    assert.ok(await reuse.locator('a[href$="'+name+'"]').count()>0,name);
    assert.deepEqual(errors,[]);
    await page.goto(base+'#markets/jp-care-layers-not-one.md');
    const careTitle=data.markets.find(m=>m.id==='jp-care-layers-not-one.md').title;
