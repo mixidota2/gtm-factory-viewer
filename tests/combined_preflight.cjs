@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'294fd0cadc0ef64f60adf9d789c51b647a3a2a80ee951694eb53ef49a43e2d00','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'94e59e416696d72d90c8dc76778211b11972adbd4bdc8aa84e4ed30404be6c6d','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -118,7 +118,15 @@ module.exports=function(candidate){
   ['uk-households',70,'有料契約だけの割合'],
   ['in-upi-rolling',25.09,'使い続けた人の割合'],
   ['jp-care-license',61.3,'毎月送受信する事業所数'],
-  ['jp-care-time',6.51,'導入しなかった事業所とは比べていません']
+  ['jp-care-time',6.51,'導入しなかった事業所とは比べていません'],
+  ['es-annual',366146835,'2025年に調査対象を分ける区分が変わりました'],
+  ['uk-revenue',5.17,'広告収入は含みません'],
+  ['us-commercial',3.11,'自家発電・自家消費は含まず'],
+  ['us-industrial',0.34,'天候による影響は調整していません'],
+  ['us-all',1.25,'改定によって小幅な増減の向きが変わる'],
+  ['in-upi-month',22.59,'資料の公表日と改定履歴は分かっていません'],
+  ['in-p2m',63.27,'最終消費額・付加価値・純売上は求められません'],
+  ['jp-water-sales-coastwise-quantity',7.92,'外航や旅客なども含む水運業全体の数量は未確認']
  ]){
   const o=observation(id);
   assert(Object.values(o.values).includes(v),id+' number');
