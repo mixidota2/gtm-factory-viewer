@@ -538,6 +538,14 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.ok((await reuse.innerText()).includes(phrase),phrase);
    for(const name of ['detail_13290.php','/20260714_research/','000000555.000026386.html'])
     assert.ok(await reuse.locator('a[href$="'+name+'"]').count()>0,name);
+   const constructionId='jp-construction-apps-dont-stick.md';
+   await page.goto(base+'#markets/'+constructionId);
+   await waitForArticle(page,data.markets.find(m=>m.id===constructionId).title);
+   const constructionPage=page.locator('#main');
+   for(const phrase of ['136件の回答','20.6%','5.9%','32.2%','1時点の回答'])
+    assert.ok((await constructionPage.innerText()).includes(phrase),phrase);
+   for(const name of ['survey-sekokanridx-03-modified.webp','survey-sekokanridx-04.webp','kinoyoken_rev58_kaisetsu.pdf#page=8'])
+    assert.ok(await constructionPage.locator('a[href$="'+name+'"]').count()>0,name);
    assert.deepEqual(errors,[]);
    await page.goto(base+'#markets/jp-care-layers-not-one.md');
    const careTitle=data.markets.find(m=>m.id==='jp-care-layers-not-one.md').title;
