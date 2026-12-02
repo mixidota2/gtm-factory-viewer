@@ -479,8 +479,13 @@ const server = http.createServer(require('./static_server.cjs')(html));
     await page.goto(base+'#claim/'+id);
     const detail=page.locator('#claim-'+id);await detail.waitFor({state:'visible'});
     assert.equal(await detail.evaluate(el=>el.open),true);
-    const scope={household:'2024年・2025年・2026年の9月の家計調査',shipments:'2026年10月資料1・2ページ',retail:'11月5日発表1ページ'};
-    assert.ok((await detail.innerText()).includes(scope[slug]));
+    const scope={
+     household:['2024年、2025年、2026年の9月の家計調査','2026年10月26日の確認記録'],
+     shipments:['2026年10月資料の1・2ページ','2026年10月26日の確認記録'],
+     retail:['11月5日発表資料の1ページ','エアコンの9月と10月の注文金額']
+    };
+    const body=await detail.innerText();
+    for(const phrase of scope[slug])assert.ok(body.includes(phrase),id+' keeps audit scope: '+phrase);
     const evidence=data.claims.find(c=>c.claim_id===id);
     assert.equal(evidence.verification.checked_this_pass,true);
    }
