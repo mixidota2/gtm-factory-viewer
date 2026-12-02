@@ -94,6 +94,8 @@ module.exports=function(candidate){
  assert.equal(felt.entry,felt.text.split('\n\n')[1]);
  for(const n of ['426','32.2%','103人','89.3%','144人','68.1%','63.2%','520人','51.7%','51.2%'])assert(felt.body.includes(n),n);
  assert(felt.text.includes('74ページと92ページ')&&felt.text.includes('12月2日に取得した報告'));
+ assert.equal(observation('jp-law-concerns').label,'日本：生成AIの正確性と情報漏えいへの懸念');
+ assert.equal(observation('jp-reuse-intent').label,'日本：品質保証がある場合に中古品を買う意向');
  assert.equal(observation('jp-law-concerns').verification_as_of,'2026-12-02');
  assert(observation('jp-law-concerns').population.includes('問18には144人'));
  assert.equal(observation('jp-law-concerns').source_publication_date,'未確認');

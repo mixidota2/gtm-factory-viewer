@@ -255,9 +255,11 @@ const server = http.createServer(require('./static_server.cjs')(html));
 
    // Read each repaired observation card, including the expanded numeric detail, at every viewport.
    await page.goto(base+'#question/felt-value');
-   for(const [id,title] of [['jp-law-concerns','日本：生成AIの正確性と機密への懸念'],['jp-reuse-intent','日本：中古購入と保証への意向'],['jp-food-effects','日本：シフト・勤怠ツールの効果実感']]){
+   for(const id of ['jp-law-concerns','jp-reuse-intent','jp-food-effects']){
     const expected=data.editorial.observations.find(o=>o.id===id);
-    const card=page.locator('#question-detail .observation').filter({has:page.getByRole('heading',{name:title,exact:true})});
+    assert.ok(expected?.label,id+': configured label');
+    const card=page.locator('#question-detail .observation').filter({has:page.getByRole('heading',{name:expected.label,exact:true})});
+    await card.waitFor({state:'visible'});
     assert.equal(await card.count(),1);
     await card.locator('details > summary').click();
     const text=await card.innerText();
