@@ -274,7 +274,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
 
    // Same periods do not make broad water-transport sales and coastwise cargo the same scope.
    await page.goto(base+'#question/money-and-quantity');
-   await page.waitForFunction(()=>document.querySelector('#question-detail')?.innerText.includes('水運の売上は増加'));
+   await page.waitForFunction(()=>document.querySelector('#question-detail')?.innerText.includes('水運の売上と内航貨物の量は対象が違う'));
    const waterBody=await page.locator('#question-detail').innerText();
    for(const phrase of ['2024年8月〜2025年7月','2025年8月〜2026年7月','7.92%','0.54%','0.03%減','対象が違う','2026年6〜7月売上には速報','内航船舶輸送統計月報'])assert.ok(waterBody.includes(phrase),phrase);
    const water=page.locator('#question-detail .observation').filter({has:page.getByRole('heading',{name:'日本：水運売上と内航貨物（対象範囲は異なる）',exact:true})});
