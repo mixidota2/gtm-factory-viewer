@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'d395acc53afb9de0cce27cde3deed9bf2df81251994eebf1791cb97bae1fa5ea','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'e9a81f121e2a9d3ce1937196cb4e5372b2b07786c254a32237d8aba15cda1274','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -32,6 +32,10 @@ module.exports=function(candidate){
  assert.deepEqual(epChart.rows.map(r=>r.value),[92.1,32.8,22.7,13.8]);
  assert(epClaim.source_urls.some(u=>u.includes('20261113_resources')));
  assert(ep.text.includes('800,760件')&&ep.text.includes('17,172,681件')&&ep.text.includes('全処方箋の件数にはならず'));
+ const care=d.markets.find(m=>m.id==='jp-care-layers-not-one.md');
+ assert(care.text.includes(care.summary));
+ for(const n of ['262／269（97.40%）','29／68（42.65%）','8,899','72.2%','13.2%','53.8%'])assert(care.text.includes(n),n);
+ assert(care.text.includes('音声入力だけの効果や、実際に短くなった時間は分かりません'));
  require('child_process').execFileSync(process.execPath,[path.join(__dirname,'test_card.cjs'),candidate],{stdio:'inherit'});
  require('./test_water_quantity.cjs')(candidate);
  require('./test_fastfood.cjs')(candidate);
