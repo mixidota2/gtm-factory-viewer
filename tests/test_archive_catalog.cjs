@@ -77,13 +77,19 @@ const archivedPurchaseComparisons=[
 for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  const entry=catalog.files.find(e=>e.path===file);
  assert.equal(entry.editorial_previous_sha256,originalHash);
- const later=entry.path==='README.md' ? [{"date": "2026-12-03", "previous_bytes": 6323, "previous_sha256": "5f2288d75f360b3be4ad88dd5f4db64e26a830146b7372b8eafe3c7342c525af"}] : [];
+ const later=entry.path==='README.md' ? [{"date": "2026-12-03", "previous_bytes": 6323, "previous_sha256": "5f2288d75f360b3be4ad88dd5f4db64e26a830146b7372b8eafe3c7342c525af"},{"date": "2026-12-03", "previous_bytes": 6617, "previous_sha256": "b71c3ec073daebc3c6ea75e75d21f13c7b226b58f48b5c15a28d4cd7f31b035d"}] : [];
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
 assert.equal(gameReport.editorial_previous_sha256,'4f27cf055af2ef45d4caab476656e7012a42efaa0eb4e3fab9268119401c60de');
 assert.deepEqual(gameReport.editorial_later_revisions,[{"date": "2026-12-03", "previous_bytes": 8924, "previous_sha256": "780fbe3570bf7b3a122446258a4dfa16e1547cddf9655dab073a4b4af3ab39c4"}]);
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+gameReport.path+')'));
+const appStoreReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/people/report-ja.md");
+assert.equal(appStoreReport.editorial_previous_sha256,'02d3dbc8bb857810606caa772c681429f1c54daacedd4acfbc97b0ed2c14416a');
+assert.deepEqual(appStoreReport.editorial_later_revisions,[{"date": "2026-12-03", "previous_bytes": 5946, "previous_sha256": "67e7e576e89c4a55e8e22fb2161308e4606db04a738f2815acd445e57577bd0f"}]);
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+appStoreReport.path+')'));
+const appStoreText=fs.readFileSync(path.join(root,appStoreReport.path),'utf8');
+for(const link of appStoreText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(appStoreReport.path),link[1])));
 const archivedLateOctoberReports=[
   [
     "reports/daily-2026-10-29.md",
