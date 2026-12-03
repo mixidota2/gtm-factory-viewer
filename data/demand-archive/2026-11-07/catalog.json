@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 9126,
-      "sha256": "7b7bd0f56a3bda890e00cacf159b3710a12f1297bc0f699bb85b8f310f802894",
+      "bytes": 9413,
+      "sha256": "9e415d85ef6f4c52402bcd24b8d55e98abb0e8937f82955cebe3b47323ef1fbe",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -70,6 +70,11 @@
           "date": "2026-12-03",
           "previous_bytes": 8940,
           "previous_sha256": "2d6c1b8ddeb73a048dc569d3bdd2ec86a09b2c3f945cbac2c7668dbae6ad9de8"
+        },
+        {
+          "date": "2026-12-03",
+          "previous_bytes": 9126,
+          "previous_sha256": "7b7bd0f56a3bda890e00cacf159b3710a12f1297bc0f699bb85b8f310f802894"
         }
       ]
     },
@@ -189,11 +194,18 @@
     },
     {
       "path": "artifacts/series/2026-10-17/sellers/conclusions-ja.md",
-      "bytes": 12152,
-      "sha256": "dec5cad9a39ccf5fea40e0ff152390acc8de93d2c2eb104ffb86d0a119756e89",
+      "bytes": 10654,
+      "sha256": "a639e011f722511f8ebb1f79a7e45a9a1633b5965157fde63e3a0fb00e28cfc4",
       "editorial_previous_sha256": "d2d924174cb8caf685c349e4618ef3e293007151f0eafb85cd22f499424bbd86",
       "editorial_previous_bytes": 12125,
-      "editorial_revision_date": "2026-11-18"
+      "editorial_revision_date": "2026-11-18",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-03",
+          "previous_bytes": 12152,
+          "previous_sha256": "dec5cad9a39ccf5fea40e0ff152390acc8de93d2c2eb104ffb86d0a119756e89"
+        }
+      ]
     },
     {
       "path": "artifacts/series/2026-10-18/2026-10-18.json",
