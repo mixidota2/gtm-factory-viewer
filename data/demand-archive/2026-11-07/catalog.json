@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 6899,
-      "sha256": "8f2d38c7cae300401330e039265cfbf295aacc64751a69e99acc18fd81fb933e",
+      "bytes": 7122,
+      "sha256": "989342eb99208332676f2c16fff6899d9e71da9b0f830105037d43997aeecaf0",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -25,6 +25,11 @@
           "date": "2026-12-03",
           "previous_bytes": 6617,
           "previous_sha256": "b71c3ec073daebc3c6ea75e75d21f13c7b226b58f48b5c15a28d4cd7f31b035d"
+        },
+        {
+          "date": "2026-12-03",
+          "previous_bytes": 6899,
+          "previous_sha256": "8f2d38c7cae300401330e039265cfbf295aacc64751a69e99acc18fd81fb933e"
         }
       ]
     },
@@ -463,11 +468,18 @@
     },
     {
       "path": "artifacts/series/2026-10-27/eprescription/public-draft.md",
-      "bytes": 4391,
-      "sha256": "a92425669c98c8a69829abac4f11bc6b1672e647a00002b6f8465f43070ad1dd",
+      "bytes": 6227,
+      "sha256": "8dad8c06979366886bc8aefbb68b6b7846dd68bb26c2c463cc2e51448676f6c7",
       "editorial_previous_sha256": "a0272b27c07a2f8a4d797c0821c174192ed29a9b0764d266c400d1a301eeeef7",
       "editorial_previous_bytes": 4394,
-      "editorial_revision_date": "2026-11-18"
+      "editorial_revision_date": "2026-11-18",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-03",
+          "previous_bytes": 4391,
+          "previous_sha256": "a92425669c98c8a69829abac4f11bc6b1672e647a00002b6f8465f43070ad1dd"
+        }
+      ]
     },
     {
       "path": "artifacts/series/2026-10-27/household/calculation.json",
