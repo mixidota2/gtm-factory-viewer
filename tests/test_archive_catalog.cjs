@@ -77,7 +77,7 @@ const archivedPurchaseComparisons=[
 for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  const entry=catalog.files.find(e=>e.path===file);
  assert.equal(entry.editorial_previous_sha256,originalHash);
- const later=entry.path==='README.md' ? [{"date": "2026-12-03", "previous_bytes": 6323, "previous_sha256": "5f2288d75f360b3be4ad88dd5f4db64e26a830146b7372b8eafe3c7342c525af"},{"date": "2026-12-03", "previous_bytes": 6617, "previous_sha256": "b71c3ec073daebc3c6ea75e75d21f13c7b226b58f48b5c15a28d4cd7f31b035d"},{"date": "2026-12-03", "previous_bytes": 6899, "previous_sha256": "8f2d38c7cae300401330e039265cfbf295aacc64751a69e99acc18fd81fb933e"},{"date": "2026-12-03", "previous_bytes": 7122, "previous_sha256": "989342eb99208332676f2c16fff6899d9e71da9b0f830105037d43997aeecaf0"},{"date": "2026-12-03", "previous_bytes": 7409, "previous_sha256": "e79216e94705ab33377643fbc79d6cf684d5a7d75fd97787da43f0e24cd5bc5a"},{"date": "2026-12-03", "previous_bytes": 7639, "previous_sha256": "7cf7ae563c5859ee3daa6f0d865c546985574f6d97c647f2ba49b2aabb13f9fb"},{"date": "2026-12-03", "previous_bytes": 7894, "previous_sha256": "c996b9bdf700a317f62b09d7c8e9881cd77ff901173a8abd66950b5689809296"}] : [];
+ const later=entry.path==='README.md' ? [{"date": "2026-12-03", "previous_bytes": 6323, "previous_sha256": "5f2288d75f360b3be4ad88dd5f4db64e26a830146b7372b8eafe3c7342c525af"},{"date": "2026-12-03", "previous_bytes": 6617, "previous_sha256": "b71c3ec073daebc3c6ea75e75d21f13c7b226b58f48b5c15a28d4cd7f31b035d"},{"date": "2026-12-03", "previous_bytes": 6899, "previous_sha256": "8f2d38c7cae300401330e039265cfbf295aacc64751a69e99acc18fd81fb933e"},{"date": "2026-12-03", "previous_bytes": 7122, "previous_sha256": "989342eb99208332676f2c16fff6899d9e71da9b0f830105037d43997aeecaf0"},{"date": "2026-12-03", "previous_bytes": 7409, "previous_sha256": "e79216e94705ab33377643fbc79d6cf684d5a7d75fd97787da43f0e24cd5bc5a"},{"date": "2026-12-03", "previous_bytes": 7639, "previous_sha256": "7cf7ae563c5859ee3daa6f0d865c546985574f6d97c647f2ba49b2aabb13f9fb"},{"date": "2026-12-03", "previous_bytes": 7894, "previous_sha256": "c996b9bdf700a317f62b09d7c8e9881cd77ff901173a8abd66950b5689809296"},{"date": "2026-12-03", "previous_bytes": 8203, "previous_sha256": "11ae2d54319c0cb65a88837b94a68f48a58c4af17c09916e7291aa37d2592083"}] : [];
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -262,6 +262,9 @@ assert.deepEqual(archivedJewelrySales.editorial_later_revisions,[{
  date:'2026-11-24',previous_bytes:6016,previous_sha256:'dbf6978d9c736e3b68b7e1b670151d25c449fca368e723b54b18bf1ab11d08c9'
 },{
  date:'2026-11-24',previous_bytes:6748,previous_sha256:'ad684f6fb225221b458c960a670f7441978374abeef981e90cbb5d5b51d5f3cf'
-}]);
-assert.equal(archivedJewelrySales.sha256,'dfa1844481e22d4a76cb8f9ac85464a18bc5269a71c891790e1f75c17c012429');
+},{"date": "2026-12-03", "previous_bytes": 8122, "previous_sha256": "dfa1844481e22d4a76cb8f9ac85464a18bc5269a71c891790e1f75c17c012429"}]);
+assert.equal(archivedJewelrySales.sha256,'17206b5a06d393e41c8a692bd7c1e397be621c893356aff2df1b5d6e9916abad');
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedJewelrySales.path+')'));
+const jewelryText=fs.readFileSync(path.join(root,archivedJewelrySales.path),'utf8');
+for(const link of jewelryText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archivedJewelrySales.path),link[1])));
 console.log('PASS archive catalog: '+seen.size+' unique paths, exact bytes and SHA-256');
