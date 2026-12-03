@@ -13,6 +13,22 @@ module.exports = function checkSourceDocumentation() {
     assert.ok(text.includes('ブラウザーで画面を開いたり操作したりする検査ではありません。'));
   };
   check(single);
+  const requiredPdfFlags = ['--gakudo-pdf', '--nursery-pdf', '--closing-pdf', '--subsidy-pdf'];
+  const checkOffline = (text) => {
+    const command = text.match(/```sh\n(python3 tools\/demand\/demand-integrated\/verify\.py[^`]+)```/)?.[1];
+    assert.ok(command, 'The guide needs a runnable offline command');
+    for (const flag of requiredPdfFlags) assert.ok(command.split(/\s+/).includes(flag), flag);
+    assert.ok(text.includes('補足のPDFを省くと、現行記事の追記を確かめられません。'));
+    assert.ok(text.includes('`registered_childcare_amendments`'));
+  };
+  checkOffline(single);
+  for (const flag of requiredPdfFlags) {
+    const commandMarker = ` ${flag} /path/to/`;
+    assert.throws(() => checkOffline(single.replace(commandMarker, ' --missing-pdf /path/to/')));
+  }
+  const entry = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  assert.ok(entry.includes('[出典を照合する手順](tools/demand/README.md)'));
+  assert.ok(entry.includes('公表元から取り直す方法と、学童・保育のPDFを手元で照合する方法'));
   for (const phrase of ['公表元の一覧は取り直さず、機械警備も対象外です。', '`integration.json`', 'ブラウザーで画面を開いたり操作したりする検査ではありません。']) {
     assert.throws(() => check(single.replace(phrase, '確認済み')));
   }
