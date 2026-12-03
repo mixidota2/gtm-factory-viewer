@@ -77,7 +77,7 @@ const archivedPurchaseComparisons=[
 for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  const entry=catalog.files.find(e=>e.path===file);
  assert.equal(entry.editorial_previous_sha256,originalHash);
- const later=entry.path==='README.md' ? [{"date": "2026-12-03", "previous_bytes": 6323, "previous_sha256": "5f2288d75f360b3be4ad88dd5f4db64e26a830146b7372b8eafe3c7342c525af"},{"date": "2026-12-03", "previous_bytes": 6617, "previous_sha256": "b71c3ec073daebc3c6ea75e75d21f13c7b226b58f48b5c15a28d4cd7f31b035d"}] : [];
+ const later=entry.path==='README.md' ? [{"date": "2026-12-03", "previous_bytes": 6323, "previous_sha256": "5f2288d75f360b3be4ad88dd5f4db64e26a830146b7372b8eafe3c7342c525af"},{"date": "2026-12-03", "previous_bytes": 6617, "previous_sha256": "b71c3ec073daebc3c6ea75e75d21f13c7b226b58f48b5c15a28d4cd7f31b035d"},{"date": "2026-12-03", "previous_bytes": 6899, "previous_sha256": "8f2d38c7cae300401330e039265cfbf295aacc64751a69e99acc18fd81fb933e"}] : [];
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -90,6 +90,12 @@ assert.deepEqual(appStoreReport.editorial_later_revisions,[{"date": "2026-12-03"
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+appStoreReport.path+')'));
 const appStoreText=fs.readFileSync(path.join(root,appStoreReport.path),'utf8');
 for(const link of appStoreText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(appStoreReport.path),link[1])));
+const epReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-27/eprescription/public-draft.md");
+assert.equal(epReport.editorial_previous_sha256,'a0272b27c07a2f8a4d797c0821c174192ed29a9b0764d266c400d1a301eeeef7');
+assert.deepEqual(epReport.editorial_later_revisions,[{"date": "2026-12-03", "previous_bytes": 4391, "previous_sha256": "a92425669c98c8a69829abac4f11bc6b1672e647a00002b6f8465f43070ad1dd"}]);
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+epReport.path+')'));
+const epText=fs.readFileSync(path.join(root,epReport.path),'utf8');
+for(const link of epText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(epReport.path),link[1])));
 const archivedLateOctoberReports=[
   [
     "reports/daily-2026-10-29.md",
