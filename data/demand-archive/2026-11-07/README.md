@@ -24,7 +24,7 @@
 - [原典リンクの索引](sources.json)
 - [資料を移したときのデータ検査結果](validation.json)
 
-支出と数量を分けて読んだ当時の例に、[照明器具の家計支出と出荷](markets/lighting.md)と[海外パック旅行の家計支出と取扱人数](markets/foreign-package-travel.md)があります。どちらも現在の需要を確認した資料ではありません。
+支出と数量を分けて読んだ当時の例に、[照明器具の家計支出と出荷](markets/lighting.md)、[海外パック旅行の家計支出と取扱人数](markets/foreign-package-travel.md)、[ゲームソフトの家計支出・販売本数・利用者数](artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md)があります。いずれも当時の記録です。ゲームソフトの記事では、誰がいくら使ったか、メーカーが何本売ったか、何人が遊んだかを同じ数字として扱わない理由を説明しています。
 
 ## 読み方と限界
 

@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 6323,
-      "sha256": "5f2288d75f360b3be4ad88dd5f4db64e26a830146b7372b8eafe3c7342c525af",
+      "bytes": 6617,
+      "sha256": "b71c3ec073daebc3c6ea75e75d21f13c7b226b58f48b5c15a28d4cd7f31b035d",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -15,6 +15,11 @@
           "date": "2026-11-23",
           "previous_bytes": 5208,
           "previous_sha256": "396e772bcdac358f029b2ef0c8d2f6153cfc656f4e07bb9e6e282ee837f5af61"
+        },
+        {
+          "date": "2026-12-03",
+          "previous_bytes": 6323,
+          "previous_sha256": "5f2288d75f360b3be4ad88dd5f4db64e26a830146b7372b8eafe3c7342c525af"
         }
       ]
     },
@@ -210,11 +215,18 @@
     },
     {
       "path": "artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md",
-      "bytes": 8924,
-      "sha256": "780fbe3570bf7b3a122446258a4dfa16e1547cddf9655dab073a4b4af3ab39c4",
+      "bytes": 8612,
+      "sha256": "9cab6eccefa8d70fe3aadc84984c18ca2cf13fd6f37478544195ff299c7e005d",
       "editorial_previous_sha256": "4f27cf055af2ef45d4caab476656e7012a42efaa0eb4e3fab9268119401c60de",
       "editorial_previous_bytes": 8906,
-      "editorial_revision_date": "2026-11-18"
+      "editorial_revision_date": "2026-11-18",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-03",
+          "previous_bytes": 8924,
+          "previous_sha256": "780fbe3570bf7b3a122446258a4dfa16e1547cddf9655dab073a4b4af3ab39c4"
+        }
+      ]
     },
     {
       "path": "artifacts/series/2026-10-20/sellers/evidence-gap-review/source-ledger.json",
