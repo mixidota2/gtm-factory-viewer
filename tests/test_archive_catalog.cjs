@@ -313,4 +313,11 @@ assert.equal(archivedJewelrySales.sha256,'17206b5a06d393e41c8a692bd7c1e397be621c
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedJewelrySales.path+')'));
 const jewelryText=fs.readFileSync(path.join(root,archivedJewelrySales.path),'utf8');
 for(const link of jewelryText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archivedJewelrySales.path),link[1])));
+const archiveTravelHousehold=catalog.files.find(e=>e.path==='artifacts/series/2026-10-19/household/report-ja.md');
+assert.deepEqual(archiveTravelHousehold.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 4337, "previous_sha256": "83f8b827f34c529dc85819d87db9472fad6fb4309187cd0900087c87d7fc1959"}]);
+assert.equal(archiveTravelHousehold.sha256,'e47c564c596f6053189ed293c6f3764a5ba1f471792e32a76d9d8c2b222f48db');
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archiveTravelHousehold.path+')'));
+const archivedTravelText=fs.readFileSync(path.join(root,archiveTravelHousehold.path),'utf8');
+for(const link of archivedTravelText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archiveTravelHousehold.path),link[1])));
+for(const value of ['45.6%増','58,895人から54,637人','9,238円','13,386円','対象と比較期間が異なり']) assert.ok(archivedTravelText.includes(value));
 console.log('PASS archive catalog: '+seen.size+' unique paths, exact bytes and SHA-256');
