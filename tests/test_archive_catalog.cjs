@@ -77,7 +77,7 @@ const archivedPurchaseComparisons=[
 for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  const entry=catalog.files.find(e=>e.path===file);
  assert.equal(entry.editorial_previous_sha256,originalHash);
- const later=entry.path==='README.md' ? [{"date": "2026-12-03", "previous_bytes": 6323, "previous_sha256": "5f2288d75f360b3be4ad88dd5f4db64e26a830146b7372b8eafe3c7342c525af"},{"date": "2026-12-03", "previous_bytes": 6617, "previous_sha256": "b71c3ec073daebc3c6ea75e75d21f13c7b226b58f48b5c15a28d4cd7f31b035d"},{"date": "2026-12-03", "previous_bytes": 6899, "previous_sha256": "8f2d38c7cae300401330e039265cfbf295aacc64751a69e99acc18fd81fb933e"},{"date": "2026-12-03", "previous_bytes": 7122, "previous_sha256": "989342eb99208332676f2c16fff6899d9e71da9b0f830105037d43997aeecaf0"},{"date": "2026-12-03", "previous_bytes": 7409, "previous_sha256": "e79216e94705ab33377643fbc79d6cf684d5a7d75fd97787da43f0e24cd5bc5a"},{"date": "2026-12-03", "previous_bytes": 7639, "previous_sha256": "7cf7ae563c5859ee3daa6f0d865c546985574f6d97c647f2ba49b2aabb13f9fb"}] : [];
+ const later=entry.path==='README.md' ? [{"date": "2026-12-03", "previous_bytes": 6323, "previous_sha256": "5f2288d75f360b3be4ad88dd5f4db64e26a830146b7372b8eafe3c7342c525af"},{"date": "2026-12-03", "previous_bytes": 6617, "previous_sha256": "b71c3ec073daebc3c6ea75e75d21f13c7b226b58f48b5c15a28d4cd7f31b035d"},{"date": "2026-12-03", "previous_bytes": 6899, "previous_sha256": "8f2d38c7cae300401330e039265cfbf295aacc64751a69e99acc18fd81fb933e"},{"date": "2026-12-03", "previous_bytes": 7122, "previous_sha256": "989342eb99208332676f2c16fff6899d9e71da9b0f830105037d43997aeecaf0"},{"date": "2026-12-03", "previous_bytes": 7409, "previous_sha256": "e79216e94705ab33377643fbc79d6cf684d5a7d75fd97787da43f0e24cd5bc5a"},{"date": "2026-12-03", "previous_bytes": 7639, "previous_sha256": "7cf7ae563c5859ee3daa6f0d865c546985574f6d97c647f2ba49b2aabb13f9fb"},{"date": "2026-12-03", "previous_bytes": 7894, "previous_sha256": "c996b9bdf700a317f62b09d7c8e9881cd77ff901173a8abd66950b5689809296"}] : [];
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -250,8 +250,11 @@ assert.equal(archivedHousingOrders.editorial_previous_sha256,'92fdf30ed4d7a493a1
 assert.equal(archivedHousingOrders.editorial_previous_bytes,3647);
 assert.deepEqual(archivedHousingOrders.editorial_later_revisions,[{
  date:'2026-11-24',previous_bytes:3650,previous_sha256:'7cd17b81322b82b0cd8e30d86bea04253b95fa84d4770f8416f0db131e9fc7b3'
-}]);
-assert.equal(archivedHousingOrders.sha256,'b9b378133b248c25b061d69232557f75b090cb6f1d0b605378a7b88dd5f3dd11');
+},{"date": "2026-12-03", "previous_bytes": 4342, "previous_sha256": "b9b378133b248c25b061d69232557f75b090cb6f1d0b605378a7b88dd5f3dd11"}]);
+assert.equal(archivedHousingOrders.sha256,'654d45e6c381dbd7c9f257578c6a08671e47ac244968d263f713aa997b097664');
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedHousingOrders.path+')'));
+const housingOrdersText=fs.readFileSync(path.join(root,archivedHousingOrders.path),'utf8');
+for(const link of housingOrdersText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archivedHousingOrders.path),link[1])));
 const archivedJewelrySales=catalog.files.find(e=>e.path==='artifacts/series/2026-10-28/sellers/expanded/report-ja.md');
 assert.equal(archivedJewelrySales.editorial_previous_sha256,'7cb89987358de5a0e8d6b5726e977237f1aa9696856bd9939a200159f6728cef');
 assert.equal(archivedJewelrySales.editorial_previous_bytes,5992);
