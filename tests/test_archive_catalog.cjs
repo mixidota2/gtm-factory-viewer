@@ -77,7 +77,7 @@ const archivedPurchaseComparisons=[
 for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  const entry=catalog.files.find(e=>e.path===file);
  assert.equal(entry.editorial_previous_sha256,originalHash);
- const later=entry.path==='README.md' ? [{"date": "2026-12-03", "previous_bytes": 6323, "previous_sha256": "5f2288d75f360b3be4ad88dd5f4db64e26a830146b7372b8eafe3c7342c525af"},{"date": "2026-12-03", "previous_bytes": 6617, "previous_sha256": "b71c3ec073daebc3c6ea75e75d21f13c7b226b58f48b5c15a28d4cd7f31b035d"},{"date": "2026-12-03", "previous_bytes": 6899, "previous_sha256": "8f2d38c7cae300401330e039265cfbf295aacc64751a69e99acc18fd81fb933e"},{"date": "2026-12-03", "previous_bytes": 7122, "previous_sha256": "989342eb99208332676f2c16fff6899d9e71da9b0f830105037d43997aeecaf0"}] : [];
+ const later=entry.path==='README.md' ? [{"date": "2026-12-03", "previous_bytes": 6323, "previous_sha256": "5f2288d75f360b3be4ad88dd5f4db64e26a830146b7372b8eafe3c7342c525af"},{"date": "2026-12-03", "previous_bytes": 6617, "previous_sha256": "b71c3ec073daebc3c6ea75e75d21f13c7b226b58f48b5c15a28d4cd7f31b035d"},{"date": "2026-12-03", "previous_bytes": 6899, "previous_sha256": "8f2d38c7cae300401330e039265cfbf295aacc64751a69e99acc18fd81fb933e"},{"date": "2026-12-03", "previous_bytes": 7122, "previous_sha256": "989342eb99208332676f2c16fff6899d9e71da9b0f830105037d43997aeecaf0"},{"date": "2026-12-03", "previous_bytes": 7409, "previous_sha256": "e79216e94705ab33377643fbc79d6cf684d5a7d75fd97787da43f0e24cd5bc5a"}] : [];
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -102,6 +102,12 @@ assert.deepEqual(dentalReport.editorial_later_revisions,[{"date": "2026-12-03", 
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+dentalReport.path+')'));
 const dentalText=fs.readFileSync(path.join(root,dentalReport.path),'utf8');
 for(const link of dentalText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(dentalReport.path),link[1])));
+const jobsReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-31/people/expanded/report-ja.md");
+assert.equal(jobsReport.editorial_previous_sha256,'32aeea38c367c807e1d38a0d0b7d12760724159eec678c6e6951caa0c63d4588');
+assert.deepEqual(jobsReport.editorial_later_revisions,[{"date": "2026-12-03", "previous_bytes": 4813, "previous_sha256": "b7c64449cecb3610103cdd46abc8957ca93588694391d8e714bb12844b9431b6"}]);
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+jobsReport.path+')'));
+const jobsText=fs.readFileSync(path.join(root,jobsReport.path),'utf8');
+for(const link of jobsText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(jobsReport.path),link[1])));
 const archivedLateOctoberReports=[
   [
     "reports/daily-2026-10-29.md",
