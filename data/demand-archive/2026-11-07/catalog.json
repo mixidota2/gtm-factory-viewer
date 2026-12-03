@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 8470,
-      "sha256": "f25d9ed9bbda7be356bd95ecb0b2a77cc9707c9f3cc4ab8f326c85982dd1ff7d",
+      "bytes": 8712,
+      "sha256": "f6288f6aae8f70b8403b4f7de38a353e6246b088a72cf375871cbb55fab847eb",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -55,6 +55,11 @@
           "date": "2026-12-03",
           "previous_bytes": 8203,
           "previous_sha256": "11ae2d54319c0cb65a88837b94a68f48a58c4af17c09916e7291aa37d2592083"
+        },
+        {
+          "date": "2026-12-03",
+          "previous_bytes": 8470,
+          "previous_sha256": "f25d9ed9bbda7be356bd95ecb0b2a77cc9707c9f3cc4ab8f326c85982dd1ff7d"
         }
       ]
     },
@@ -80,11 +85,18 @@
     },
     {
       "path": "artifacts/series/2026-10-16/household-report.md",
-      "bytes": 6313,
-      "sha256": "9b751314221fde6d7b097e48de05271db1c8d65656cb479687a03fa22e011ff2",
+      "bytes": 8063,
+      "sha256": "cba6f0d57ad0b010892e745a8896f0de4e480f1cccc60d2f289d3bd6f6c8d50b",
       "editorial_previous_sha256": "f81c27a7ba7e3bd9d3d546d41308c6067c6fed5cae3648b530eefd46b5469597",
       "editorial_previous_bytes": 6292,
-      "editorial_revision_date": "2026-11-18"
+      "editorial_revision_date": "2026-11-18",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-03",
+          "previous_bytes": 6313,
+          "previous_sha256": "9b751314221fde6d7b097e48de05271db1c8d65656cb479687a03fa22e011ff2"
+        }
+      ]
     },
     {
       "path": "artifacts/series/2026-10-16/people/2026-10-16-people-time-report.md",
