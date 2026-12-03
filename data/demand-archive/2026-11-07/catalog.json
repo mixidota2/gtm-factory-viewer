@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 10141,
-      "sha256": "0cb931c46f4cd2da78c36c3b68818945fc1f6f34acffa8d704e1625cd8b02eda",
+      "bytes": 10372,
+      "sha256": "84d40ec445bc6492b21bbbbd402c6377f2cb2f18721c2c54bbe18e56d331d30b",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -90,6 +90,11 @@
           "date": "2026-12-04",
           "previous_bytes": 9920,
           "previous_sha256": "a06b9411e6e29758b3b461937a0741ace448054c48ec191398c17fe8cd7c7e00"
+        },
+        {
+          "date": "2026-12-04",
+          "previous_bytes": 10141,
+          "previous_sha256": "0cb931c46f4cd2da78c36c3b68818945fc1f6f34acffa8d704e1625cd8b02eda"
         }
       ]
     },
@@ -196,11 +201,18 @@
     },
     {
       "path": "artifacts/series/2026-10-17/household/report-ja.md",
-      "bytes": 8200,
-      "sha256": "5b58d6ceeba97a75d8f6d4ba6504088ab3c3399705aaebc34b5ccf8c5c3a883d",
+      "bytes": 8300,
+      "sha256": "625289ace97c9d82778331735b06d5f40f906fd0c8003a2790fda503c2531a81",
       "editorial_previous_sha256": "c88c74be761e2661b1c01f9b852f283f88a9ead18e45d02da65e19b06faef363",
       "editorial_previous_bytes": 8203,
-      "editorial_revision_date": "2026-11-18"
+      "editorial_revision_date": "2026-11-18",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-04",
+          "previous_bytes": 8200,
+          "previous_sha256": "5b58d6ceeba97a75d8f6d4ba6504088ab3c3399705aaebc34b5ccf8c5c3a883d"
+        }
+      ]
     },
     {
       "path": "artifacts/series/2026-10-17/people/ofcom-discrepancy-audit.json",
