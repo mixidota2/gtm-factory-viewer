@@ -129,9 +129,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.equal(await page.locator('#result-count').innerText(),'18記事のうち18記事を表示しています');
    assert.equal(await page.locator('#candidate-results article').count(),5);
    for(const [id,query,claim,limit,sourceCount] of [
-    ['foreign-package-travel','代表的なフリープラン','45.6%','「利用量まで確かめられた伸び」には加えません',7],
+    ['foreign-package-travel','代表的なフリープラン','45.6%','旅行人数の増加まで確認できた項目には加えません',10],
     ['lighting','参加37社','2026年4〜8月','同じ範囲で購入量も増えたと確認できた項目には加えません',6],
-    ['accommodation','宿泊条件を揃えて比較できる購入泊数','41,543円','成長項目への追加は見送っています',5]
+    ['accommodation','同じ対象・期間で比べられる有料宿泊の泊数','41,543円','利用量が増えたと確認できた項目には加えません',5]
    ]){
     await page.locator('#editorial-search').fill(query);
     assert.equal(await page.locator('#candidate-results article').count(),1);
@@ -144,10 +144,13 @@ const server = http.createServer(require('./static_server.cjs')(html));
     for(const text of ['調査候補：利用量が増えたかは未確認','二人以上世帯',id==='lighting'?'2025年10月〜2026年9月':'2025年9月〜2026年8月',claim,limit,id==='accommodation'?'家計調査・2020〜2024年':'家計調査・月次（2020〜2024年）'])assert.ok(body.includes(text),id+': '+text);
 
     if(id==='lighting'){
-     for(const fact of ['1,293円','1,841円','42.4%','参加36社','同じ企業だけで集計し直した比較かどうかは確認できず','2026年11月18日'])assert.ok(body.includes(fact),fact);
+     for(const fact of ['1,293円','1,841円','42.4%','参加36社','前年と今年を同じ企業だけにそろえて比較したかは確認できていません','2026年11月18日','2026年4〜10月','1,875万台','6.4%','11.8%','家計と同じ12か月の出荷は確認できていません'])assert.ok(body.includes(fact),fact);
+    }
+    if(id==='foreign-package-travel'){
+     for(const fact of ['58,895人','54,637人','87,432人','85,294人','23.7%','2026年9月まで'])assert.ok(body.includes(fact),fact);
     }
     if(id==='accommodation'){
-     for(const caveat of ['どの条件なら合算できるかは未確認','速報・確報の表示が異なる','親族宅での宿泊','帰宅した時期','有料宿泊の泊数が増えた、あるいは滞在が短くなったとは判断しません'])assert.ok(body.includes(caveat),caveat);
+     for(const caveat of ['どの条件なら足し合わせられるかは分かっていません','速報・確報の表示が一致せず','親族宅での宿泊','帰宅した時期','同じ人が2泊すれば延べ2人','泊数が増えたか、滞在が短くなったかは判断できません'])assert.ok(body.includes(caveat),caveat);
      assert.equal(await page.locator('#main a[href="https://www.mlit.go.jp/kankocho/content/001858808.pdf"]').count(),1);
     }
     assert.equal(await page.locator('#main a[href^="http"]').count(),sourceCount);
@@ -163,15 +166,29 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.equal(await page.locator('#candidate-results article').count(),0);
    await page.locator('#reset').click();
    assert.equal(await page.locator('#candidate-results article').count(),5);
+   await page.goto(base);
+   await page.locator('#editorial-search').fill('3月の増加額が12か月全体の増加額');
+   assert.equal(await page.locator('#candidate-results article').count(),1);
+   await page.locator('#candidate-results h3 a[href="#candidate/ritual-goods-gravestones"]').click();
+   await page.waitForFunction(()=>location.hash==='#candidate/ritual-goods-gravestones' && document.querySelector('#main h1')?.textContent.includes('祭具・墓石'));
+   const ritualText=await page.locator('#main').innerText();
+   for(const fact of ['2,993円','2,619円','14.3%','1,109円','543円','51.0%','452円','33.2%','専用の価格指数はありません','購入量が増え続けていると確認できた項目には加えません'])assert.ok(ritualText.includes(fact),fact);
+   assert.equal(await page.locator('#main a[href^="http"]').count(),4);
+   assert.ok(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth),'ritual article must not overflow page');
+   await page.screenshot({path:`browser-evidence/candidate-ritual-goods-gravestones-${viewport.width}.png`,fullPage:true});
+   await page.locator('#main aside a[href="#candidates"]').click();
+   await page.waitForFunction(()=>!!document.getElementById('candidate-results'));
+   await page.locator('#reset').click();
+   assert.equal(await page.locator('#candidate-results article').count(),5);
    // Cooking appliances remain a spending candidate, not a growth theme or regular article.
    await page.goto(base);
-   for(const query of ['炊事用電気器具','3,693','3,273','000040270649']){
+   for(const query of ['炊事用電気器具','3,669','3,693','3,273','000040270649']){
     await page.locator('#search').fill(query);
     assert.equal(await page.locator('#candidate-results a[href="#candidate/cooking-appliances"]').count(),2);
     await page.locator('#candidate-results a[href="#candidate/cooking-appliances"]').first().click();
     await page.waitForFunction(()=>document.querySelector('#main h1')?.textContent.includes('炊事用電気器具'));
     const cookingText=await page.locator('#main').innerText();
-    for(const phrase of ['調査候補：利用量が増えたかは未確認','2025年9月〜2026年8月','3,693円','3,195円','15.6%','2026年6〜8月','782円','540円','44.8%','購入しなかった世帯も含む平均','2025年の支出は3,273円','2019年の3,446円','5.0%','月次表示値の合計です','その年の公表値を足して暦年で比べると','電子レンジは別品目','この品目全体の価格変化を表せません','購入数量を推定していません','組合せの変化は未確認','2026年11月4日','最新の家計対象月は2026年8月'])assert.ok(cookingText.includes(phrase),phrase);
+    for(const phrase of ["調査候補：利用量が増えたかは未確認", "2025年10月〜2026年9月", "3,669円", "3,145円", "16.7%", "2026年7〜9月", "783円", "573円", "36.6%", "3,693円", "3,195円", "15.6%", "6〜8月", "782円", "540円", "44.8%", "買わなかった世帯も平均に含む", "2025年は3,273円", "2019年の3,446円", "5.0%", "月ごとの1世帯当たり支出を足しています", "電子レンジは別品目", "電気炊飯器", "品目全体の購入台数を推定することはしません", "買った商品の組み合わせのどれにあるかは確認できていません", "2026年11月4日", "2026年12月3日"])assert.ok(cookingText.includes(phrase),phrase);
     for(const url of ["https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040270651","https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040270650","https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040270649","https://www.stat.go.jp/data/kakei/kou2025/zuhyou/kouh2025.xlsx","https://www.stat.go.jp/data/cpi/2025/kaisetsu/pdf/4-61.pdf"])assert.ok(await page.locator('#main a').evaluateAll((links,url)=>links.some(a=>a.href===url),url),url);
     await page.locator('#main').getByText('調査を続ける候補の一覧へ戻る',{exact:true}).first().click();
     await page.waitForFunction(()=>!!document.querySelector('#candidate-results'));
@@ -445,7 +462,10 @@ const server = http.createServer(require('./static_server.cjs')(html));
     const detail=page.locator('#claim-jp-merihari-consumption-seller-2026-08-'+id);
     await detail.waitFor({state:'visible'});
     assert.equal(await detail.evaluate(el=>el.open),true);
-    assert.ok((await detail.innerText()).includes('2026年10月23日に保存した独立確認の記録'));
+    const claimText=await detail.innerText();
+    assert.ok(claimText.includes('2026年10月23日に保存した照合記録'));
+    assert.ok(claimText.includes('公式PDFの1・4・5ページを画像で確認'));
+    assert.ok(claimText.includes('元のPDFを取り直して確認していません'));
     assert.ok(await detail.locator('a[href="https://www.stat.go.jp/data/mbss/kekka/pdf/m202608.pdf"]').count()>0);
    }
    console.log('PASS dated August addendum, source, search, article/back/reset and claim navigation at '+viewport.width);
@@ -476,8 +496,13 @@ const server = http.createServer(require('./static_server.cjs')(html));
     await page.goto(base+'#claim/'+id);
     const detail=page.locator('#claim-'+id);await detail.waitFor({state:'visible'});
     assert.equal(await detail.evaluate(el=>el.open),true);
-    const scope={household:'2024年・2025年・2026年の9月の家計調査',shipments:'2026年10月資料1・2ページ',retail:'11月5日発表1ページ'};
-    assert.ok((await detail.innerText()).includes(scope[slug]));
+    const scope={
+     household:['2024年、2025年、2026年の9月の家計調査','2026年10月26日の確認記録'],
+     shipments:['2026年10月資料の1・2ページ','2026年10月26日の確認記録'],
+     retail:['11月5日発表資料の1ページ','エアコンの9月と10月の注文金額']
+    };
+    const body=await detail.innerText();
+    for(const phrase of scope[slug])assert.ok(body.includes(phrase),id+' keeps audit scope: '+phrase);
     const evidence=data.claims.find(c=>c.claim_id===id);
     assert.equal(evidence.verification.checked_this_pass,true);
    }

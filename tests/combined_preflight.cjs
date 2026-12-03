@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'94e59e416696d72d90c8dc76778211b11972adbd4bdc8aa84e4ed30404be6c6d','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'f096f22424075e32d25b984da2c4179cb87c3c09236e2019aac463f4a78d8e90','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -139,6 +139,19 @@ module.exports=function(candidate){
 
 
 
+
+ const sellerCases=[
+  ['jp-merihari-consumption-seller-2026-08-lodging','718,854','2025年8月より2.3%','客数や利用量が増えたか'],
+  ['jp-merihari-consumption-seller-2026-08-restaurants','1,833,150','2025年8月より3.7%','客数や利用量が増えたか'],
+  ['jp-aircon-rebound-divergence-household','18,689円','0.009台から0.006台','買わなかった世帯を含む平均'],
+  ['jp-aircon-rebound-divergence-shipments','75.1万台','711億円','家計が購入した台数は、この集計では分かりません'],
+  ['jp-aircon-rebound-divergence-retail','64.7%','94.7%','全国の小売店が売った台数は分かりません']
+ ];
+ for(const [id,...phrases] of sellerCases){
+  const c=d.claims.find(x=>x.claim_id===id);assert(c,id);
+  for(const phrase of phrases)assert(c.text.includes(phrase),id+' keeps '+phrase);
+  assert(c.source_urls.length&&c.verification.read_scope&&c.verification.unread,id+' source');
+ }
  require('./test_source_documentation.cjs')();
  console.log('PASS combined fixed-content contract, construction displays, security sources');return html;
 };
