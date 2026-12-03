@@ -107,8 +107,8 @@
     {
       "json_pointer": "/comparison",
       "historical_hash": "1dc1a99d777db38f5fbd08fb02562e977f0bfedcc51ba1e822d82af14d491536",
-      "current_hash": "d59ac045b9420ac1f34bc991f06378ef4af3a4e43a7911596341d6f2ea78b94f",
-      "review_id": "yomiyasu-care-plan-dated-comparison-comparison-2026-11-23"
+      "current_hash": "35bf68d93168e4cec69b85113fd5b65fce346a6736c58270c38a5f098b9ccbaf",
+      "review_id": "yomiyasu-three-sector-comparison-full-prose-2026-12-03"
     },
     {
       "json_pointer": "/editorial/scope_text",

@@ -1,5 +1,5 @@
 {
-  "demand-integrated/verify.py": "b2a8a76a55afd9d997a4f8a3fff4fd4f75acc04d9e790e46aa4dbe3afba96bc0",
+  "demand-integrated/verify.py": "8bc3fab60917d834f0aee7010a8bfb4e666fb4e290415f1bded48b87e24bdb82",
   "demand-integrated/discover.py": "339a8861044e4a294fc5aa1f2807ecde64f9715ce2768560706f7d4627a4cfbf",
   "demand-integrated/refresh.py": "323c5ca33edac073193b532ca003aa46fe930a1840470bbc90ced149a490e5e9",
   "demand-integrated/check_current.py": "34266560ec94477498780fa261f4378aa55eb37a7be6a31a724cd403cd0de824",
@@ -16,7 +16,7 @@
   "demand-security-refresh/check.py": "932be1340796d6ef2bf4df015a8fe1599c60dd45383570d070d78101bc295290",
   "test_contract.py": "c23771f463e261ac790f4a3619d89f72e481774466be38e707c3e5ad4150454d",
   "test_security_transport.py": "093e21c6b0b24d91e57e638ad652ebd1523250444f09308931b0119de405254b",
-  "demand-integrated/reviewed-prose.json": "6b577d53bcc2a7c39fb99b86de547cc6968eb9f983b695d2fe12100c8a6264a2",
+  "demand-integrated/reviewed-prose.json": "c2d3c7ea51896d348a7c4e4c76e63dd6aa1a884937f477f2aa276d143ce2b489",
   "demand-integrated/reviewed-prose-history/2026-11-23.json": "c855eb8b8e06cf1849d9846b0c18524a418e33246575749ca02cea834139bc07",
   "demand-integrated/nursery-dx-review/2026-12-02.md": "ed82caf34747c03e384e0496690573ffb9ca8dc2fb22cdcca5fa9a62d703a075"
 }

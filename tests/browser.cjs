@@ -105,7 +105,8 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.ok((await page.locator('#comparison tbody').innerText()).includes('今後の検証で比べること'));
    const compareDetail=page.locator('#comparison > details > summary');
    await compareDetail.click();
-   assert.ok((await page.locator('#comparison > details .prose').innerText()).includes('対策の効果を示すランキングではありません。'));
+   const comparisonDetailText=await page.locator('#comparison > details .prose').innerText();
+   for(const fact of ['需要や対策の効果を順位づけることはできません','426件','16,709施設','53.1%','月15.62時間','月9.11時間','6.51時間減りました','効果を示すランキングではありません'])assert.ok(comparisonDetailText.includes(fact),fact);
    await compareDetail.click();
    if(viewport.width===390){
     const region=page.locator('#comparison .table-scroll');
