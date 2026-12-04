@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'8017816ee116a710b01f539a11551ff7a3a45306df39049780fc615956f1d769','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c9bb5d89e32869566903e9e04bbf4afcc3f11ba1456486ce42962e7c13084b84','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -69,10 +69,11 @@ module.exports=function(candidate){
  const guide=home.match(/<details class="overview" id="reading-guide">([\s\S]*?)<\/details>/);
  assert(guide,'Current reading guide renders separately from the archived sources');
  const guideText=guide[1];
- for(const heading of ['同じ対象を、同じ単位と期間で比べる','売った数、買った数、使った回数を分ける','背景と、すでに確認できた効果を分ける','根拠をたどる'])assert(guideText.includes(heading),heading);
+ for(const heading of ['対象・分母・期間・単位の確認','出荷・購入・利用の違い','利用が増えるきっかけと実際の効果','出典と確認した範囲','値がない場合とゼロの場合'])assert(guideText.includes(heading),heading);
  for(const article of ['jp-gakudo-ict-halfway.md','jp-nursery-ict-halfway.md'])assert(guideText.includes('href="#markets/'+article+'"'),article);
  assert.equal(home.split('href="#reading-guide"').length,2);
  assert(!guideText.includes('data/demand-archive/'));
+ for(const distinction of ['資料の公表日と、資料が数えた期間は別','別の調査で結果を確かめたことにはなりません','掲載アプリがゼロだったとは判断しません'])assert(guideText.includes(distinction),distinction);
  const themes=d.themes, only=id=>themes.find(t=>t.id===id);
  assert.deepEqual(themes.map(t=>t.text.split('\n\n').length),[2,1,1,1,2]);
  for(const [id,figures] of [['1',['14.9%','36.7%','36.1%','54.8%','68.97分','76.12分','97.94分','104.58分']],['2',['5.3%','61.3%']],['3',['581円','1,262円','12,854円','13,457円']],['4',['1,611,522か所','1,847,062か所','1,950,261か所','21.0%','5.6%','7.64%','5.94%']],['5',['19.8%','43.1%','4,460万','443億円','805億円']]]){
