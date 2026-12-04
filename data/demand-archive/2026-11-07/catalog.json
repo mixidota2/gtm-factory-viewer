@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 12042,
-      "sha256": "91ca0137c55fcbb4ab990ec2c1b720698fbc9b02ba4323f5dcdb8e921b6d47aa",
+      "bytes": 11860,
+      "sha256": "89ebfaed163211b64570acd28284874b8456f59212273fd148e5b190f3985ed4",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -105,6 +105,11 @@
           "date": "2026-12-04",
           "previous_bytes": 10859,
           "previous_sha256": "1ad876081390ae677e516a8674e912e841be587264995ada826d48223c90aca6"
+        },
+        {
+          "date": "2026-12-04",
+          "previous_bytes": 12042,
+          "previous_sha256": "91ca0137c55fcbb4ab990ec2c1b720698fbc9b02ba4323f5dcdb8e921b6d47aa"
         }
       ]
     },
