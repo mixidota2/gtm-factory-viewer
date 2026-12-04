@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 12105,
-      "sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b",
+      "bytes": 12327,
+      "sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -115,6 +115,11 @@
           "date": "2026-12-04",
           "previous_bytes": 11860,
           "previous_sha256": "89ebfaed163211b64570acd28284874b8456f59212273fd148e5b190f3985ed4"
+        },
+        {
+          "date": "2026-12-05",
+          "previous_bytes": 12105,
+          "previous_sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b"
         }
       ]
     },
@@ -792,11 +797,18 @@
     },
     {
       "path": "artifacts/series/2026-10-28/people/expanded/report-ja.md",
-      "bytes": 4353,
-      "sha256": "2383993dd405601525b354a8e2f75c2022f1310deb9dec7bdd0fa212753a020e",
+      "bytes": 5679,
+      "sha256": "11e7d5204583b6067f5c2491a944b7353a92d10272b02caadeb6a214298fb770",
       "editorial_previous_sha256": "f9c9190e87081e2013666c07d655c36b4cac168e12c9c42f9a20af2cfcef0dbf",
       "editorial_previous_bytes": 4320,
-      "editorial_revision_date": "2026-11-18"
+      "editorial_revision_date": "2026-11-18",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-05",
+          "previous_bytes": 4353,
+          "previous_sha256": "2383993dd405601525b354a8e2f75c2022f1310deb9dec7bdd0fa212753a020e"
+        }
+      ]
     },
     {
       "path": "artifacts/series/2026-10-28/people/expanded/source-ledger.json",

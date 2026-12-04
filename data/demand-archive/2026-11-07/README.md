@@ -54,6 +54,7 @@
 | [10月18日のApp Store順位と日英の視聴時間](artifacts/series/2026-10-18/report-ja.md) | 順位を取得した4日分を示し、日本と英国で視聴時間の対象が異なることを説明します。 |
 | [10月20日のApp Store順位](artifacts/series/2026-10-20/people/report-ja.md) | 前日と順位一覧を比べ、取得できなかった日をどう扱ったかを説明します。 |
 | [10月21日のApp Store順位と求人・視聴時間](artifacts/series/2026-10-21/report-ja.md) | 取得できた7日分の順位を比較し、前日だけ一覧に載ったアプリの読み方を示します。 |
+| [10月28日のApp Store順位を前日と比べる](artifacts/series/2026-10-28/people/expanded/report-ja.md) | 両日で一覧に載ったアプリの数を比べ、順位と利用者数の違いを説明します。 |
 | [10月29日のApp Store順位と前日からの変化](artifacts/series/2026-10-29/people/expanded/report-ja.md) | 両日の一覧に載ったアプリと片方だけに載ったアプリを分けて数えています。 |
 | [10月30日にApp Store順位を取得できなかった記録](artifacts/series/2026-10-30/people/expanded/report-ja.md) | 取得できなかった日を「掲載0件」と区別し、翌日の求人分析に案内します。 |
 
