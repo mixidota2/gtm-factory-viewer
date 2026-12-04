@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 10859,
-      "sha256": "1ad876081390ae677e516a8674e912e841be587264995ada826d48223c90aca6",
+      "bytes": 11112,
+      "sha256": "79f7eef4d8f5579067c90627c0bd38ac14a8f84e3ca69f2a294bde7d72c1cdb9",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -100,6 +100,11 @@
           "date": "2026-12-04",
           "previous_bytes": 10608,
           "previous_sha256": "083e3ec58730f3d1c60af9bc15ff6e11056563ef0c2ccbe7e55c2f5bdcb3ab33"
+        },
+        {
+          "date": "2026-12-04",
+          "previous_bytes": 10859,
+          "previous_sha256": "1ad876081390ae677e516a8674e912e841be587264995ada826d48223c90aca6"
         }
       ]
     },
@@ -140,11 +145,18 @@
     },
     {
       "path": "artifacts/series/2026-10-16/people/2026-10-16-people-time-report.md",
-      "bytes": 10903,
-      "sha256": "9b331f5e50e364c8576b8413f74be790f9ef0435a3165bbad0766bf07798eaf5",
+      "bytes": 11229,
+      "sha256": "b3ab6ec2786dd71886ae36539055db705aad6200012d4d9903df52b10dec2666",
       "editorial_previous_sha256": "53589bcd2dc8f499c60022e56d40a0d855ebc93c46925abbfd1e848b6707c7bb",
       "editorial_previous_bytes": 10903,
-      "editorial_revision_date": "2026-11-18"
+      "editorial_revision_date": "2026-11-18",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-04",
+          "previous_bytes": 10903,
+          "previous_sha256": "9b331f5e50e364c8576b8413f74be790f9ef0435a3165bbad0766bf07798eaf5"
+        }
+      ]
     },
     {
       "path": "artifacts/series/2026-10-16/people/jobs-ranked-active_vacancies-2026-10-16.csv",
