@@ -350,3 +350,21 @@ assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+oct3
 const oct30Text=fs.readFileSync(path.join(root,oct30Article.path),'utf8');
 for(const link of oct30Text.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(oct30Article.path),link[1])),link[1]);
 for(const marker of ['「順位0件」という意味ではありません','15日で、そのうち最後の14日','4週間の条件には届きませんでした','午前8時30分（日本時間）に公表予定','件数は不明（`null`）','計13ケース']) assert.ok(oct30Text.includes(marker),marker);
+
+const oct29Article=catalog.files.find(e=>e.path==="artifacts/series/2026-10-29/people/expanded/report-ja.md");
+assert.equal(oct29Article.editorial_previous_sha256,"4d4875922e4c1d546a128901507eaad7c42c637171c096345224d2c4ee72c7ef");
+assert.deepEqual(oct29Article.editorial_later_revisions,[{"date":"2026-12-04","previous_bytes":3132,"previous_sha256":"4f7698ea123f68df542e75d7ac04f5f9486e83ddb635222e3d0367b4e7585411"}]);
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+oct29Article.path+')'));
+const oct29Text=fs.readFileSync(path.join(root,oct29Article.path),'utf8');
+const oct29Dir=path.dirname(oct29Article.path);
+for(const link of oct29Text.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,oct29Dir,link[1])),link[1]);
+const readOct29=(name)=>JSON.parse(fs.readFileSync(path.resolve(root,oct29Dir,name),'utf8'));
+const currentOct29=readOct29('app-ranks-2026-10-29.compact.json');
+const previousOct28=readOct29('../../../2026-10-28/people/expanded/app-ranks-2026-10-28.compact.json');
+for(const [key,label] of Object.entries({free:'無料',grossing:'売上',paid:'有料'})){
+ const current=new Set(currentOct29[key].map(row=>row[1]));
+ const previous=new Set(previousOct28[key].map(row=>row[1]));
+ const common=[...current].filter(id=>previous.has(id)).length;
+ assert.ok(oct29Text.includes(`| ${label} | ${previous.size} | ${current.size} | ${common} | ${current.size-common} | ${previous.size-common} |`));
+}
+for(const marker of ['計299件','10月8日と16〜29日の15日','連続観測は14日','推定で埋めていません','4週間の連続観測','Appleから受け取った応答本文は収録していない']) assert.ok(oct29Text.includes(marker),marker);
