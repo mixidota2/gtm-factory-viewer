@@ -342,3 +342,11 @@ assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+medi
 const mediaFullText=fs.readFileSync(path.join(root,mediaFullPath),'utf8');
 for(const link of mediaFullText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(mediaFullPath),link[1])));
 console.log('PASS archive catalog: '+seen.size+' unique paths, exact bytes and SHA-256');
+
+const oct30Article=catalog.files.find(e=>e.path==="artifacts/series/2026-10-30/people/expanded/report-ja.md");
+assert.equal(oct30Article.editorial_previous_sha256,"0c8dbf9060080b783c50baa1cb51c7bdbdcae55471b5efc5e8c7900abaee2590");
+assert.deepEqual(oct30Article.editorial_later_revisions,[{"date":"2026-12-04","previous_bytes":2385,"previous_sha256":"25c8a64f6f411f02eec2936ce5c1227b59bad473934f392f9b4f733d4a882790"}]);
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+oct30Article.path+')'));
+const oct30Text=fs.readFileSync(path.join(root,oct30Article.path),'utf8');
+for(const link of oct30Text.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(oct30Article.path),link[1])),link[1]);
+for(const marker of ['「順位0件」という意味ではありません','15日で、そのうち最後の14日','4週間の条件には届きませんでした','午前8時30分（日本時間）に公表予定','件数は不明（`null`）','計13ケース']) assert.ok(oct30Text.includes(marker),marker);

@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 11339,
-      "sha256": "13cc106dc1e1753bebd7b5d32aff3e428d20fdd56b3d44f2db0aded7342f9948",
+      "bytes": 11592,
+      "sha256": "f796e057ba6dc7757469f237b06b4eeb3c46877977359144bd8b4e5c0849297c",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -1011,11 +1011,18 @@
     },
     {
       "path": "artifacts/series/2026-10-30/people/expanded/report-ja.md",
-      "bytes": 2385,
-      "sha256": "25c8a64f6f411f02eec2936ce5c1227b59bad473934f392f9b4f733d4a882790",
+      "bytes": 3968,
+      "sha256": "29dc69e1e65f5aad0a0e66523caab31c692d394fe0a6456548d98b86cd562a34",
       "editorial_previous_sha256": "0c8dbf9060080b783c50baa1cb51c7bdbdcae55471b5efc5e8c7900abaee2590",
       "editorial_previous_bytes": 2367,
-      "editorial_revision_date": "2026-11-18"
+      "editorial_revision_date": "2026-11-18",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-04",
+          "previous_bytes": 2385,
+          "previous_sha256": "25c8a64f6f411f02eec2936ce5c1227b59bad473934f392f9b4f733d4a882790"
+        }
+      ]
     },
     {
       "path": "artifacts/series/2026-10-30/people/expanded/source-ledger-and-resume.json",
