@@ -90,6 +90,13 @@ assert.deepEqual(appStoreReport.editorial_later_revisions,[{"date": "2026-12-03"
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+appStoreReport.path+')'));
 const appStoreText=fs.readFileSync(path.join(root,appStoreReport.path),'utf8');
 for(const link of appStoreText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(appStoreReport.path),link[1])));
+const oct18Report=catalog.files.find(e=>e.path==="artifacts/series/2026-10-18/report-ja.md");
+assert.equal(oct18Report.editorial_previous_sha256,"2cd99487335c1cdacb292d47fb94f7a4b56b1478baa3f75c2dc041a0068a84a8");
+assert.deepEqual(oct18Report.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 5652, "previous_sha256": "f0f030b50dced7ef2c90fcebde740c08c726917e0ebc057ba6b02a4c9ff8e17f"}]);
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+oct18Report.path+')'));
+const oct18Text=fs.readFileSync(path.join(root,oct18Report.path),'utf8');
+for(const link of oct18Text.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(oct18Report.path),link[1])));
+for(const marker of ['計299件','10月16〜18日の3日','68.97分から76.12分','概要は267分、本文と詳細図は263分','70.3%']) assert.ok(oct18Text.includes(marker),marker);
 const oct21Report=catalog.files.find(e=>e.path==="artifacts/series/2026-10-21/report-ja.md");
 assert.equal(oct21Report.editorial_previous_sha256,"72a00dd537446736357930ed2faa5cea858212fb55602c97ef0c35148dfadf13");
 assert.deepEqual(oct21Report.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 7501, "previous_sha256": "94f338414b79f74d4eda584f60d49a670cbf9d59aa7d3c6576e2eb3be4fd6b58"}]);
