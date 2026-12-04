@@ -397,3 +397,13 @@ for(const m of archiveHome.matchAll(/]\((?!https?:)([^)]+)\)/g)){
  assert.ok(m[1]==='catalog.json'||seen.has(m[1]),'unlisted archive link: '+m[1]);
  assert.ok(fs.statSync(path.join(root,m[1])).isFile(),m[1]);
 }
+
+const oct20SellerInterim=catalog.files.find(e=>e.path==='artifacts/series/2026-10-20/sellers/report-ja.md');
+assert.equal(oct20SellerInterim.editorial_previous_sha256,'967051a255979106dd5e33c5421b5a433eb13056295e9dfcd3f2ab716202113b');
+assert.deepEqual(oct20SellerInterim.editorial_later_revisions,[
+ {date:'2026-12-05',previous_bytes:2534,previous_sha256:'0007369d3cb2f14aae983e02db8520ac769c3a26cd33a0d08a79321af2665c1b'}
+]);
+const oct20SellerText=fs.readFileSync(path.join(root,oct20SellerInterim.path),'utf8');
+for(const distinction of ['2025年4〜6月と2026年4〜6月','720万本から1,154万本','消費者が店頭で買った本数だけを数えたものではありません','2025年の図ではさらに潜在ユーザー217.2万人','0.97%減も、ゲーム人口の正しい増減率と断定しません','需要の伸びが確認できた項目には加えていません'])assert.ok(oct20SellerText.includes(distinction),distinction);
+assert.ok(oct20SellerText.includes('[後日の照合記事](evidence-gap-review/report-ja.md)'));
+assert.ok(seen.has(path.posix.join(path.posix.dirname(oct20SellerInterim.path),'evidence-gap-review/report-ja.md')));
