@@ -20,6 +20,7 @@
 - [家計398品目の物価調整前の順位](artifacts/series/2026-10-16/household-nominal-ranking-provisional.csv)
 - [9月求人の詳細](artifacts/series/2026-10-31/people/expanded/jobs-analysis.json)
 - [求人の旧分類と新分類の月次比較](artifacts/series/2026-11-01/jobs-overlap.json)
+- [10月8日の調査で分かったこと](historical/markets/overview-rising-demand.md)。利用率、導入数、支払額を分け、レンタカーなどで当時の判断を見直した記録にも案内します。
 - [分野別の歴史的な調査候補](historical/sector-evidence-inventory.json)
 - [調査結果を読むときの注意](historical/interpretation-limitations.md)
 - [原典リンクの索引](sources.json)

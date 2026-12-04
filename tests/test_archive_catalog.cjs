@@ -368,3 +368,11 @@ for(const [key,label] of Object.entries({free:'無料',grossing:'売上',paid:'�
  assert.ok(oct29Text.includes(`| ${label} | ${previous.size} | ${current.size} | ${common} | ${current.size-common} | ${previous.size-common} |`));
 }
 for(const marker of ['計299件','10月8日と16〜29日の15日','連続観測は14日','推定で埋めていません','4週間の連続観測','Appleから受け取った応答本文は収録していない']) assert.ok(oct29Text.includes(marker),marker);
+
+const octoberOverview=catalog.files.find(e=>e.path==='historical/markets/overview-rising-demand.md');
+assert.equal(octoberOverview.editorial_previous_sha256,'f09878212a79269a25669a5b1bab465f993194aeb506642c5aa532ca7f406678');
+assert.deepEqual(octoberOverview.editorial_later_revisions,[{date:'2026-12-04',previous_bytes:10001,previous_sha256:'06ed6e3a32f979b8386067f809b452be1ccb79d32101a37e877b9011d4d5cff1'}]);
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+octoberOverview.path+')'));
+const overviewText=fs.readFileSync(path.join(root,octoberOverview.path),'utf8');
+for(const link of overviewText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(octoberOverview.path),link[1])),link[1]);
+for(const marker of ['短い動画を見た時間ではありません','同じ世帯が窓口からネットへ切り替えたとも判断しません','見逃し配信だけの割合ではありません','月平均393.75円','支払いは横ばい']) assert.ok(overviewText.includes(marker),marker);
