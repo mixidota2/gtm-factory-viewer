@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 10608,
-      "sha256": "083e3ec58730f3d1c60af9bc15ff6e11056563ef0c2ccbe7e55c2f5bdcb3ab33",
+      "bytes": 10859,
+      "sha256": "1ad876081390ae677e516a8674e912e841be587264995ada826d48223c90aca6",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -95,6 +95,11 @@
           "date": "2026-12-04",
           "previous_bytes": 10141,
           "previous_sha256": "0cb931c46f4cd2da78c36c3b68818945fc1f6f34acffa8d704e1625cd8b02eda"
+        },
+        {
+          "date": "2026-12-04",
+          "previous_bytes": 10608,
+          "previous_sha256": "083e3ec58730f3d1c60af9bc15ff6e11056563ef0c2ccbe7e55c2f5bdcb3ab33"
         }
       ]
     },
@@ -299,11 +304,18 @@
     },
     {
       "path": "artifacts/series/2026-10-20/household/report-ja.md",
-      "bytes": 6723,
-      "sha256": "29c886ebc756ff42c22940b2946dc41784687590ad7de9c6f4d29161d86e4d14",
+      "bytes": 8604,
+      "sha256": "c909028736f80d248bc47c5e83821158fc2c00420c7e8374a0c3c88bf5b30b31",
       "editorial_previous_sha256": "8168e65ec6940068b40869817c93b2eecb6e60e33d5e0ed5e22d481f26970b32",
       "editorial_previous_bytes": 6693,
-      "editorial_revision_date": "2026-11-18"
+      "editorial_revision_date": "2026-11-18",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-04",
+          "previous_bytes": 6723,
+          "previous_sha256": "29c886ebc756ff42c22940b2946dc41784687590ad7de9c6f4d29161d86e4d14"
+        }
+      ]
     },
     {
       "path": "artifacts/series/2026-10-20/people/app-ranks-2026-10-20.json",
