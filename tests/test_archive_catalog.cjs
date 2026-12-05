@@ -84,6 +84,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12546, "previous_sha256": "72fed1012980646741e5615ad0c95a54dc7b52ca91f1c696ad91c4a514b4afeb"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12812, "previous_sha256": "f59d2034d34b9b686bea75f8eab530139c6da519032ca1f1871dc1f9963d92ce"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13064, "previous_sha256": "1c7c638990e530e1ac6e88640ed998e84b25e9942fc06a17e1b8bdd0eab0acba"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -188,7 +189,20 @@ const archivedLateOctoberReports=[
 for(const [file,originalHash,earlier] of archivedLateOctoberReports){
  const entry=catalog.files.find(e=>e.path===file);
  assert.equal(entry.editorial_previous_sha256,originalHash);
- assert.deepEqual(entry.editorial_later_revisions,[earlier]);
+ const revisions=[earlier];
+ if (file==='reports/daily-2026-10-30.md') {
+  revisions.push({"date": "2026-12-05", "previous_bytes": 1714, "previous_sha256": "32dd724ba2d18f6e079330b30c5577c7274c1430a5172b5ee1ced882a875f335"});
+  assert.equal(entry.sha256,"29232a97eca670d812977522f1a8fd86b961fd1fefdd11e8db003a99b58e0b34");
+  assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
+  const article=fs.readFileSync(path.join(root,file),'utf8');
+  for(const match of article.matchAll(/]\((?!https?:)([^)]+)\)/g)) {
+   assert.ok(fs.existsSync(path.resolve(root,path.dirname(file),match[1])));
+  }
+  for(const marker of ['9,714円','10,467円','7.8%','13.3%','231,477トン','210,736トン','購入数量の減少率とはみなしません']) {
+   assert.ok(article.includes(marker),marker);
+  }
+ }
+ assert.deepEqual(entry.editorial_later_revisions,revisions);
 }
 const archivedInstrumentsAndRepairs=[
   [
@@ -223,6 +237,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12546, "previous_sha256": "72fed1012980646741e5615ad0c95a54dc7b52ca91f1c696ad91c4a514b4afeb"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12812, "previous_sha256": "f59d2034d34b9b686bea75f8eab530139c6da519032ca1f1871dc1f9963d92ce"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13064, "previous_sha256": "1c7c638990e530e1ac6e88640ed998e84b25e9942fc06a17e1b8bdd0eab0acba"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -251,6 +266,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12546, "previous_sha256": "72fed1012980646741e5615ad0c95a54dc7b52ca91f1c696ad91c4a514b4afeb"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12812, "previous_sha256": "f59d2034d34b9b686bea75f8eab530139c6da519032ca1f1871dc1f9963d92ce"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13064, "previous_sha256": "1c7c638990e530e1ac6e88640ed998e84b25e9942fc06a17e1b8bdd0eab0acba"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
