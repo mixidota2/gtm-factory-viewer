@@ -83,6 +83,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12105, "previous_sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12546, "previous_sha256": "72fed1012980646741e5615ad0c95a54dc7b52ca91f1c696ad91c4a514b4afeb"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12812, "previous_sha256": "f59d2034d34b9b686bea75f8eab530139c6da519032ca1f1871dc1f9963d92ce"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -221,6 +222,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12105, "previous_sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12546, "previous_sha256": "72fed1012980646741e5615ad0c95a54dc7b52ca91f1c696ad91c4a514b4afeb"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12812, "previous_sha256": "f59d2034d34b9b686bea75f8eab530139c6da519032ca1f1871dc1f9963d92ce"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -248,6 +250,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12105, "previous_sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12546, "previous_sha256": "72fed1012980646741e5615ad0c95a54dc7b52ca91f1c696ad91c4a514b4afeb"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12812, "previous_sha256": "f59d2034d34b9b686bea75f8eab530139c6da519032ca1f1871dc1f9963d92ce"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -274,13 +277,25 @@ const archivedSpending = [
       "previous_bytes": 2778,
       "previous_sha256": "bee5c93cda7eb082abf6e2c16d912399e761d39354bfe7af8d95b30057b9d5d0"
     },
-    "bc6fd845118eafe25344da80f877710060a89c238d3021948175256666e2206a"
+    "031c3386e00b1b6b4fde024a9e078ec99b98b9b80cea6fa9b395b5a30e159619"
   ]
 ];
 for(const [file,originalHash,previous,newHash] of archivedSpending){
  const entry=catalog.files.find(e=>e.path===file);
  assert.equal(entry.editorial_previous_sha256,originalHash);
- assert.deepEqual(entry.editorial_later_revisions,[previous]);
+ const revisions=[previous];
+ if (file==='reports/daily-2026-11-01.md') {
+  revisions.push({"date": "2026-12-05", "previous_bytes": 2910, "previous_sha256": "bc6fd845118eafe25344da80f877710060a89c238d3021948175256666e2206a"});
+  assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
+  const article=fs.readFileSync(path.join(root,file),'utf8');
+  for(const link of article.matchAll(/]\((?!https?:)([^)]+)\)/g)) {
+   assert.ok(fs.existsSync(path.resolve(root,path.dirname(file),link[1])));
+  }
+  for(const marker of ['1,608円','1,370円','17.4%','14.4%','5.9%減','購入数量を測ったわけではありません']) {
+   assert.ok(article.includes(marker),marker);
+  }
+ }
+ assert.deepEqual(entry.editorial_later_revisions,revisions);
  assert.equal(entry.sha256,newHash);
 }
 const archivedMedicalReport=catalog.files.find(e=>e.path==='reports/daily-2026-10-27.md');
