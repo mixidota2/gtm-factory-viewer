@@ -99,3 +99,15 @@ assert.deepEqual(searchLibrary(summaryTerm,anotherTheme.id),[]);
 assert.deepEqual(searchLibrary(summaryTerm,'all','proxy'),[]);
 assert.deepEqual(searchLibrary(summaryTerm+' 存在しない検索語'),[]);
 console.log('PASS actual domestic search: matches displayed summary and respects AND/theme/type filters');
+
+// Numeric values and units shown in the observation details are searchable.
+const numericSearchCases=[
+ ['48798426','es-nights'],
+ ['４８７９８４２６','es-nights'],
+ ['es-nights 48798426','es-nights'],
+ ['平均購入単価は100g当たりの円','jp-coffee'],
+ ['149258 百万トンキロ',water],
+];
+for(const [query,id] of numericSearchCases)assert.ok(search(query).includes(id),query);
+assert.deepEqual(search('es-nights 149258'),[]);
+console.log('PASS actual observation search: displayed numeric values and units, fullwidth normalization and AND');
