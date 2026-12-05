@@ -89,6 +89,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13493, "previous_sha256": "2a9f7aedecfe3c2ca002a40b95346143051853b21840b784e556e4436166b0e9"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13718, "previous_sha256": "b588499556c64893af9d28c82f64f72e2efe26749d2b399012d2a30e3e4e41d9"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13982, "previous_sha256": "cd58f49d49ebdfa92372515e726db5c31b0da12f992035d900bf12a3802a5afc"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 14298, "previous_sha256": "7a01e55774d1beab891c356d892927fdad2e8d3df1b10999335fcaa21ca3a9f0"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -270,6 +271,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13493, "previous_sha256": "2a9f7aedecfe3c2ca002a40b95346143051853b21840b784e556e4436166b0e9"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13718, "previous_sha256": "b588499556c64893af9d28c82f64f72e2efe26749d2b399012d2a30e3e4e41d9"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13982, "previous_sha256": "cd58f49d49ebdfa92372515e726db5c31b0da12f992035d900bf12a3802a5afc"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 14298, "previous_sha256": "7a01e55774d1beab891c356d892927fdad2e8d3df1b10999335fcaa21ca3a9f0"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -303,6 +305,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13493, "previous_sha256": "2a9f7aedecfe3c2ca002a40b95346143051853b21840b784e556e4436166b0e9"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13718, "previous_sha256": "b588499556c64893af9d28c82f64f72e2efe26749d2b399012d2a30e3e4e41d9"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13982, "previous_sha256": "cd58f49d49ebdfa92372515e726db5c31b0da12f992035d900bf12a3802a5afc"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 14298, "previous_sha256": "7a01e55774d1beab891c356d892927fdad2e8d3df1b10999335fcaa21ca3a9f0"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -561,4 +564,22 @@ const householdSource=JSON.parse(fs.readFileSync(path.join(root,householdOrigina
 for(const id of Object.values(householdSource.source_identifiers)) assert.ok(householdCompanionText.includes(id),id);
 for(const marker of ['12,854円','13,457円','購入量は35%増','購入量は39%増','発泡酒32%減、焼酎15%減','5.5%少なく','約31%増','約3%減','80.6%','76.2%','宿泊で16%','パック旅行で18%','32%を利用回数の増加率には使いません','全国539万人','4〜5倍','1日に約30件、7日分','所在不明']){
  assert.ok(householdCompanionText.includes(marker),marker);
+}
+
+const sellerMemoPath='historical/seller-findings-2026-10-08.json';
+const sellerArticlePath='historical/seller-findings-2026-10-08.md';
+assert.equal(catalog.files.find(e=>e.path===sellerMemoPath).sha256,'656c5486a7b5a687e67101033788058ab8d0441053f597a82a6d46215aed2b93');
+assert.ok(archiveHome.includes(']('+sellerArticlePath+')'));
+const sellerArticle=fs.readFileSync(path.join(root,sellerArticlePath),'utf8');
+assert.ok(sellerArticle.includes(']('+path.basename(sellerMemoPath)+')'));
+for(const link of sellerArticle.matchAll(/]\((?!https?:)([^)]+)\)/g)){
+ assert.ok(fs.existsSync(path.resolve(root,path.dirname(sellerArticlePath),link[1])),link[1]);
+}
+const sellerOriginal=JSON.parse(fs.readFileSync(path.join(root,sellerMemoPath),'utf8'));
+for(const group of ['METI_2024_sales_growth_pct','quantity_comparisons_as_recorded','MIC_2025_nominal_sales_growth_pct']){
+ for(const rate of Object.values(sellerOriginal[group])) assert.ok(sellerArticle.includes(Math.abs(rate)+'%'),rate);
+}
+assert.ok(sellerArticle.includes(Math.abs(sellerOriginal.driving_school_graduates_2019_2025_change_pct)+'%'));
+for(const marker of ['2024年12月','リンク係数','事業従事者数','比較期間は記録されていません','2022年の受験条件','再現することはできません']){
+ assert.ok(sellerArticle.includes(marker),marker);
 }
