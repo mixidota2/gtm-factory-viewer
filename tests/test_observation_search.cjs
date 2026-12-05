@@ -69,3 +69,33 @@ for(const id of ['example','missing']){
  assert.ok(main.innerHTML.includes(id==='example'?'Example':'記事が見つかりません'));
 }
 console.log('PASS overseas reader focuses main for known and missing articles');
+
+// The domestic search label includes the summary displayed on each result card.
+const libraryData=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const libraryStart=html.indexOf('function drawCards(){');
+const libraryEnd=html.indexOf('const editorial=data.editorial;',libraryStart);
+assert.ok(libraryStart>=0&&libraryEnd>libraryStart);
+const libraryNodes=Object.fromEntries(['result-count','card-results','filter'].map(id=>[id,{}]));
+const libraryState={query:'',filter:'all',kind:'all'};
+const libraryContext=vm.createContext({
+ data:libraryData,state:libraryState,document:{getElementById:id=>libraryNodes[id],querySelectorAll:()=>[]},
+ drawClaims:()=>false,drawEditorialSearch:()=>{},drawCandidateUpdates:()=>{},card:m=>'<i data-memo="'+m.id+'"></i>'
+});
+vm.runInContext(html.slice(libraryStart,libraryEnd),libraryContext);
+function searchLibrary(query,filter='all',kind='all'){
+ Object.assign(libraryState,{query,filter,kind});
+ libraryContext.drawCards();
+ return [...libraryNodes['card-results'].innerHTML.matchAll(/data-memo="([^"]+)"/g)].map(m=>m[1]);
+}
+const summaryMemo=libraryData.markets.find(m=>m.id==='jp-careplan-link-surge.md');
+const summaryTerm='有効ライセンスをもとにした導入率は';
+assert.ok(summaryMemo.summary.includes(summaryTerm));
+assert.ok(!summaryMemo.text.includes(summaryTerm));
+const ownTheme=libraryData.themes.find(t=>t.memos.includes(summaryMemo.id));
+const anotherTheme=libraryData.themes.find(t=>!t.memos.includes(summaryMemo.id));
+assert.deepEqual(searchLibrary(summaryTerm),[summaryMemo.id]);
+assert.deepEqual(searchLibrary(summaryTerm+' '+summaryMemo.id,ownTheme.id,'regular'),[summaryMemo.id]);
+assert.deepEqual(searchLibrary(summaryTerm,anotherTheme.id),[]);
+assert.deepEqual(searchLibrary(summaryTerm,'all','proxy'),[]);
+assert.deepEqual(searchLibrary(summaryTerm+' 存在しない検索語'),[]);
+console.log('PASS actual domestic search: matches displayed summary and respects AND/theme/type filters');

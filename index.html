@@ -135,7 +135,7 @@ function drawCards(){
  const q=state.query.normalize('NFKC').toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
  const selectedTheme=data.themes.find(t=>t.id===state.filter);
  if(state.filter!=='all'&&!selectedTheme){state.filter='all';document.getElementById('filter').value='all';}
- const rows=data.markets.filter(m=>q.every(word=>(m.title+' '+m.text+' '+m.id+' '+data.claims.filter(c=>c.claim_id.startsWith(m.id.replace(/\.md$/,'')+'-')).map(c=>c.claim_id).join(' ')).normalize('NFKC').toLocaleLowerCase().includes(word))&&(state.filter==='all'||selectedTheme.memos.includes(m.id))&&(state.kind==='all'||(state.kind==='proxy')===m.proxy_map));
+ const rows=data.markets.filter(m=>q.every(word=>(m.title+' '+m.summary+' '+m.text+' '+m.id+' '+data.claims.filter(c=>c.claim_id.startsWith(m.id.replace(/\.md$/,'')+'-')).map(c=>c.claim_id).join(' ')).normalize('NFKC').toLocaleLowerCase().includes(word))&&(state.filter==='all'||selectedTheme.memos.includes(m.id))&&(state.kind==='all'||(state.kind==='proxy')===m.proxy_map));
  const hasClaims=drawClaims(q,selectedTheme);
  drawEditorialSearch(q);
  drawCandidateUpdates(q);
