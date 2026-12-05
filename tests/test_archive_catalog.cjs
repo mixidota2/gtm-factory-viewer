@@ -82,6 +82,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-04", "previous_bytes": 11860, "previous_sha256": "89ebfaed163211b64570acd28284874b8456f59212273fd148e5b190f3985ed4"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12105, "previous_sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12546, "previous_sha256": "72fed1012980646741e5615ad0c95a54dc7b52ca91f1c696ad91c4a514b4afeb"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -219,6 +220,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-04", "previous_bytes": 12042, "previous_sha256": "91ca0137c55fcbb4ab990ec2c1b720698fbc9b02ba4323f5dcdb8e921b6d47aa"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12105, "previous_sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12546, "previous_sha256": "72fed1012980646741e5615ad0c95a54dc7b52ca91f1c696ad91c4a514b4afeb"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -245,6 +247,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-04", "previous_bytes": 12042, "previous_sha256": "91ca0137c55fcbb4ab990ec2c1b720698fbc9b02ba4323f5dcdb8e921b6d47aa"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12105, "previous_sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12546, "previous_sha256": "72fed1012980646741e5615ad0c95a54dc7b52ca91f1c696ad91c4a514b4afeb"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -299,8 +302,12 @@ assert.equal(archivedMicrowave.editorial_previous_sha256,'bf61efdd71ab85a91db5e3
 assert.equal(archivedMicrowave.editorial_previous_bytes,7629);
 assert.deepEqual(archivedMicrowave.editorial_later_revisions,[{
  date:'2026-11-24',previous_bytes:7635,previous_sha256:'b3efc1168394b314524c1ae2fe0d5281a87f7f87aa30ace23aaecf006bcfeb30'
-}]);
-assert.equal(archivedMicrowave.sha256,'2a7f47f0cf4b27f041cfaa90b62fac57cfc08bbaf3d9884c704bba34cfa38981');
+},{date:'2026-12-05',previous_bytes:8601,previous_sha256:'2a7f47f0cf4b27f041cfaa90b62fac57cfc08bbaf3d9884c704bba34cfa38981'}]);
+assert.equal(archivedMicrowave.sha256,'6be44c7a7575e640caeb90053299d295f6902d62aa9b2237f385cce7b383bed8');
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedMicrowave.path+')'));
+const microwaveText=fs.readFileSync(path.join(root,archivedMicrowave.path),'utf8');
+for(const link of microwaveText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archivedMicrowave.path),link[1])));
+for(const marker of ['0.048台から0.055台','0.010台から0.009台','100.825から99.150','収録していない']) assert.ok(microwaveText.includes(marker),marker);
 const archivedTravelCpi=catalog.files.find(e=>e.path==='artifacts/series/2026-10-19/cpi05/report.md');
 assert.equal(archivedTravelCpi.editorial_previous_sha256,'545c123ed89ff30332cf643da896b76e3fa2acdde216ff2c8f5233279df662e0');
 assert.equal(archivedTravelCpi.editorial_previous_bytes,2358);
