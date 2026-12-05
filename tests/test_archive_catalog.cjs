@@ -95,6 +95,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15015, "previous_sha256": "d4ba1c03e22161f9444bd5b45894f8e3298a5f22855858db6680fc4d311b8b72"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15274, "previous_sha256": "3417ade1c553f302f004aab04d9f21169da0542c6e8418d9277a8b91a1ca049f"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15367, "previous_sha256": "052167e2a67c3acd35381ff883595d70dbcf9572e3a61968544552420948a183"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15607, "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -282,6 +283,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15015, "previous_sha256": "d4ba1c03e22161f9444bd5b45894f8e3298a5f22855858db6680fc4d311b8b72"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15274, "previous_sha256": "3417ade1c553f302f004aab04d9f21169da0542c6e8418d9277a8b91a1ca049f"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15367, "previous_sha256": "052167e2a67c3acd35381ff883595d70dbcf9572e3a61968544552420948a183"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15607, "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -321,6 +323,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15015, "previous_sha256": "d4ba1c03e22161f9444bd5b45894f8e3298a5f22855858db6680fc4d311b8b72"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15274, "previous_sha256": "3417ade1c553f302f004aab04d9f21169da0542c6e8418d9277a8b91a1ca049f"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15367, "previous_sha256": "052167e2a67c3acd35381ff883595d70dbcf9572e3a61968544552420948a183"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15607, "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -691,3 +694,34 @@ for(const marker of ['131行','観測は30件','累計15日分、連続14日','�
  assert.ok(observationsGuide.includes(marker),marker);
 }
 for(const link of observationsGuide.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(observationsRoot,link[1].split('#')[0])),link[1]);
+
+const releaseGuidePath='context/release-calendar-guide.md';
+const releaseGuide=fs.readFileSync(path.join(root,releaseGuidePath),'utf8');
+assert.ok(archiveHome.includes(']('+releaseGuidePath+')'));
+const releaseSnapshots=[1,2,3].map(i=>{
+ const file='release-calendar-'+i+'.json';
+ assert.ok(releaseGuide.includes(']('+file+')'));
+ return JSON.parse(fs.readFileSync(path.join(root,'context',file),'utf8'));
+});
+const releaseRows=releaseSnapshots.map(s=>s.release_calendar_as_recorded);
+const jobsReleaseId='jobs-2026-09';
+assert.deepEqual(releaseRows.map(r=>r.length),[11,10,11]);
+for(const rows of releaseRows) assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
+assert.equal(new Set(releaseRows.flat().map(r=>r.id)).size,11);
+for(const rows of releaseRows) assert.deepEqual(rows.filter(r=>r.id!==jobsReleaseId),releaseRows[1]);
+const archivedJobsRelease=releaseRows[0].find(r=>r.id===jobsReleaseId);
+assert.equal(archivedJobsRelease.official_release_date,'2026-10-30');
+assert.equal(archivedJobsRelease.actual_publication_confirmed,true);
+assert.equal(archivedJobsRelease.latest_observed_period,'2026-09');
+const archivedJobsBeforeRelease=releaseRows[2].find(r=>r.id===jobsReleaseId);
+assert.equal(archivedJobsBeforeRelease.date_checked_at,'2026-10-28');
+assert.equal(Object.hasOwn(archivedJobsBeforeRelease,'official_release_date'),false);
+assert.equal(Object.hasOwn(archivedJobsBeforeRelease,'actual_publication_confirmed'),false);
+for(const s of releaseSnapshots) assert.deepEqual(s.candidate_evidence_conditions,releaseSnapshots[0].candidate_evidence_conditions);
+assert.equal(Object.keys(releaseSnapshots[0].candidate_evidence_conditions).length,5);
+const serviceReleaseRecord='artifacts/series/2026-10-23/sellers/service-august-release-check.json';
+const serviceReleaseRecordData=JSON.parse(fs.readFileSync(path.join(root,serviceReleaseRecord),'utf8'));
+assert.ok(releaseRows[1].find(r=>r.id==='service-industry-2026-08').source.endsWith('/m202607.pdf'));
+assert.ok(serviceReleaseRecordData.sources.some(r=>r.period==='2026-08'&&r.url.endsWith('/m202608.pdf')));
+for(const marker of ['計32行','11件','10件','2026年12月中旬','11月19日14時ごろ','公表時刻とは別','m202607.pdf','m202608.pdf','現在の公表予定や直近の結果を確認したものではありません']) assert.ok(releaseGuide.includes(marker),marker);
+for(const link of releaseGuide.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,'context',link[1].split('#')[0])),link[1]);

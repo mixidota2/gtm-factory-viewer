@@ -1,12 +1,12 @@
 {
   "archive_date": "2026-11-07",
   "research_as_of_range": "2026-09-27/2026-11-01",
-  "file_count_excluding_catalog": 202,
+  "file_count_excluding_catalog": 203,
   "files": [
     {
       "path": "README.md",
-      "bytes": 15607,
-      "sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a",
+      "bytes": 15803,
+      "sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -190,6 +190,11 @@
           "date": "2026-12-05",
           "previous_bytes": 15367,
           "previous_sha256": "052167e2a67c3acd35381ff883595d70dbcf9572e3a61968544552420948a183"
+        },
+        {
+          "date": "2026-12-05",
+          "previous_bytes": 15607,
+          "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"
         }
       ]
     },
@@ -1348,6 +1353,11 @@
       "path": "context/release-calendar-3.json",
       "bytes": 2735,
       "sha256": "5cd09adaf109a624b94244bd3f746d45970e831bf6eff97da7ebc7087c1c5042"
+    },
+    {
+      "path": "context/release-calendar-guide.md",
+      "bytes": 6005,
+      "sha256": "e0da77d1ba62a8ac6569aa4893185a56d3bc91366425c491626dfbaa3152e4ac"
     },
     {
       "path": "context/search-findings-1.json",
