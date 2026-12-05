@@ -1,12 +1,12 @@
 {
   "archive_date": "2026-11-07",
   "research_as_of_range": "2026-09-27/2026-11-01",
-  "file_count_excluding_catalog": 204,
+  "file_count_excluding_catalog": 205,
   "files": [
     {
       "path": "README.md",
-      "bytes": 16003,
-      "sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa",
+      "bytes": 16175,
+      "sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -200,6 +200,11 @@
           "date": "2026-12-05",
           "previous_bytes": 15803,
           "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"
+        },
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 16003,
+          "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"
         }
       ]
     },
@@ -1758,6 +1763,11 @@
           "previous_sha256": "bc6fd845118eafe25344da80f877710060a89c238d3021948175256666e2206a"
         }
       ]
+    },
+    {
+      "path": "sources-and-validation-guide.md",
+      "bytes": 3367,
+      "sha256": "00a76d8ec79a708fffe5e86c14b8224ee8072d1994642eaee5266ee3c816e787"
     },
     {
       "path": "sources.json",

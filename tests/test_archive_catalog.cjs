@@ -97,6 +97,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15367, "previous_sha256": "052167e2a67c3acd35381ff883595d70dbcf9572e3a61968544552420948a183"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15607, "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15803, "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16003, "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -286,6 +287,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15367, "previous_sha256": "052167e2a67c3acd35381ff883595d70dbcf9572e3a61968544552420948a183"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15607, "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15803, "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16003, "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -327,6 +329,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15367, "previous_sha256": "052167e2a67c3acd35381ff883595d70dbcf9572e3a61968544552420948a183"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15607, "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15803, "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16003, "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -755,3 +758,24 @@ for(const key of searchAllKeys){
 assert.deepEqual([...searchGuide.matchAll(/^\| 10月(\d+)日 \| (\d+) \|/gm)].map(x=>x.slice(1).map(Number)),[...searchDateCounts].sort((a,b)=>a[0]-b[0]));
 for(const marker of ['196行','43件','36件','HTTP 429','約45.57%増','中断前の検索をすべて再現','3種類は取得に失敗','13件のテスト','第21表','現在の需要や、各資料が今も取得できるかは確認していません']) assert.ok(searchGuide.includes(marker),marker);
 for(const link of searchGuide.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,'context',link[1].split('#')[0])),link[1]);
+
+const sourceGuidePath='sources-and-validation-guide.md';
+const sourceGuide=fs.readFileSync(path.join(root,sourceGuidePath),'utf8');
+assert.ok(archiveHome.includes(']('+sourceGuidePath+')'));
+const sourceEntries=JSON.parse(fs.readFileSync(path.join(root,'sources.json'),'utf8')).sources;
+const rawURLs=new Set(sourceEntries.map(e=>e.url));
+const uniqueSourcePaths=new Set(sourceEntries.flatMap(e=>e.mentioned_in));
+const sourceHosts=sourceEntries.map(e=>e.url.match(/^https?:\/\/([^/]+)/)?.[1]?.toLowerCase());
+assert.equal(sourceEntries.length,610);
+assert.equal(rawURLs.size,610);
+assert.equal(new Set(sourceHosts).size,47);
+assert.equal(sourceHosts.filter(h=>h==='apps.apple.com').length,404);
+assert.equal(sourceEntries.reduce((n,e)=>n+e.mentioned_in.length,0),2674);
+assert.equal(uniqueSourcePaths.size,112);
+for(const p of uniqueSourcePaths) assert.ok(fs.existsSync(path.resolve(root,p)),p);
+assert.ok(sourceEntries.some(e=>e.url.includes('https://anka-kashi.com/images/statistics/r07.pdf') && e.url.includes('総務省CPI')));
+const savedVerification=JSON.parse(fs.readFileSync(path.join(root,'validation.json'),'utf8'));
+assert.ok(savedVerification.not_performed.includes('Fresh retrieval and validation of every external source URL'));
+assert.equal(savedVerification.checks.find(x=>x.name.includes('Standalone app rank')).snapshots.length,15);
+for(const marker of ['610件','47種類','2,674件','112ファイル','404件','140ファイル','11ファイル','順位は欠測','5系列','照合値が一致しませんでした']) assert.ok(sourceGuide.includes(marker),marker);
+for(const link of sourceGuide.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,link[1].split('#')[0])),link[1]);
