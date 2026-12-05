@@ -1,12 +1,12 @@
 {
   "archive_date": "2026-11-07",
   "research_as_of_range": "2026-09-27/2026-11-01",
-  "file_count_excluding_catalog": 195,
+  "file_count_excluding_catalog": 196,
   "files": [
     {
       "path": "README.md",
-      "bytes": 13982,
-      "sha256": "cd58f49d49ebdfa92372515e726db5c31b0da12f992035d900bf12a3802a5afc",
+      "bytes": 14298,
+      "sha256": "7a01e55774d1beab891c356d892927fdad2e8d3df1b10999335fcaa21ca3a9f0",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -155,6 +155,11 @@
           "date": "2026-12-05",
           "previous_bytes": 13718,
           "previous_sha256": "b588499556c64893af9d28c82f64f72e2efe26749d2b399012d2a30e3e4e41d9"
+        },
+        {
+          "date": "2026-12-05",
+          "previous_bytes": 13982,
+          "previous_sha256": "cd58f49d49ebdfa92372515e726db5c31b0da12f992035d900bf12a3802a5afc"
         }
       ]
     },
@@ -1364,6 +1369,11 @@
       "editorial_previous_sha256": "ac56416dcd10ce02f1fced485ccf38131346cd3240a0fa36e7ab190d59c13c06",
       "editorial_previous_bytes": 5573,
       "editorial_revision_date": "2026-11-18"
+    },
+    {
+      "path": "historical/household-findings-2026-10-08.md",
+      "bytes": 7797,
+      "sha256": "9274a282d6be69d25c8a0db55ea524e7519bcddfa888153bd29c61f32f201dd2"
     },
     {
       "path": "historical/interpretation-limitations.md",
