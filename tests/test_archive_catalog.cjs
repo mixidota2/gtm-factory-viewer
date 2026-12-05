@@ -96,6 +96,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15274, "previous_sha256": "3417ade1c553f302f004aab04d9f21169da0542c6e8418d9277a8b91a1ca049f"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15367, "previous_sha256": "052167e2a67c3acd35381ff883595d70dbcf9572e3a61968544552420948a183"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15607, "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15803, "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -284,6 +285,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15274, "previous_sha256": "3417ade1c553f302f004aab04d9f21169da0542c6e8418d9277a8b91a1ca049f"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15367, "previous_sha256": "052167e2a67c3acd35381ff883595d70dbcf9572e3a61968544552420948a183"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15607, "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15803, "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -324,6 +326,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15274, "previous_sha256": "3417ade1c553f302f004aab04d9f21169da0542c6e8418d9277a8b91a1ca049f"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15367, "previous_sha256": "052167e2a67c3acd35381ff883595d70dbcf9572e3a61968544552420948a183"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15607, "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15803, "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -725,3 +728,30 @@ assert.ok(releaseRows[1].find(r=>r.id==='service-industry-2026-08').source.endsW
 assert.ok(serviceReleaseRecordData.sources.some(r=>r.period==='2026-08'&&r.url.endsWith('/m202608.pdf')));
 for(const marker of ['計32行','11件','10件','2026年12月中旬','11月19日14時ごろ','公表時刻とは別','m202607.pdf','m202608.pdf','現在の公表予定や直近の結果を確認したものではありません']) assert.ok(releaseGuide.includes(marker),marker);
 for(const link of releaseGuide.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,'context',link[1].split('#')[0])),link[1]);
+
+const searchGuidePath='context/search-findings-guide.md';
+const searchGuide=fs.readFileSync(path.join(root,searchGuidePath),'utf8');
+assert.ok(archiveHome.includes(']('+searchGuidePath+')'));
+const searchJsons=[1,2,3,4,5].map(i=>{
+ const p='search-findings-'+i+'.json';
+ assert.ok(searchGuide.includes(']('+p+')'));
+ return JSON.parse(fs.readFileSync(path.join(root,'context',p),'utf8'));
+});
+assert.deepEqual(searchJsons.map(r=>r.length),[43,36,37,38,42]);
+assert.equal(searchJsons.flat().length,196);
+const canonicalSearch=x=>Array.isArray(x)?x.map(canonicalSearch):x!==null&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonicalSearch(x[k])])):x;
+const searchRowSets=searchJsons.map(xs=>new Set(xs.map(x=>JSON.stringify(canonicalSearch(x)))));
+searchRowSets.forEach((s,i)=>assert.equal(s.size,searchJsons[i].length));
+const searchAllKeys=[...new Set(searchRowSets.flatMap(s=>[...s]))];
+assert.equal(searchAllKeys.length,43);
+assert.equal(searchAllKeys.filter(k=>searchRowSets.every(s=>s.has(k))).length,36);
+const chronologicalSearchOrder=[1,2,3,4,0].map(i=>searchRowSets[i]);
+for(let i=1;i<chronologicalSearchOrder.length;i++) for(const key of chronologicalSearchOrder[i-1]) assert.ok(chronologicalSearchOrder[i].has(key));
+const searchDateCounts=new Map();
+for(const key of searchAllKeys){
+ const row=JSON.parse(key),date=Number((row.date_jst??row.date).split('-')[2]);
+ searchDateCounts.set(date,(searchDateCounts.get(date)??0)+1);
+}
+assert.deepEqual([...searchGuide.matchAll(/^\| 10月(\d+)日 \| (\d+) \|/gm)].map(x=>x.slice(1).map(Number)),[...searchDateCounts].sort((a,b)=>a[0]-b[0]));
+for(const marker of ['196行','43件','36件','HTTP 429','約45.57%増','中断前の検索をすべて再現','3種類は取得に失敗','13件のテスト','第21表','現在の需要や、各資料が今も取得できるかは確認していません']) assert.ok(searchGuide.includes(marker),marker);
+for(const link of searchGuide.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,'context',link[1].split('#')[0])),link[1]);
