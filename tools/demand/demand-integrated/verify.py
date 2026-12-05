@@ -73,6 +73,7 @@ def structure(value):
 # remain independent. Any other renderer change requires review again.
 # 2026-12-04: only the reading-guide prose string changed; all source guards still run.
 REVIEWED_SHELLS = {
+ '0269c66986e2cae2dbd0d7da9f5deab3c640ff71d746becfa175ebd5f1a1cdd4': 'restore-domestic-library-position-2026-12-06',
  'c17a74b3a5cdbfa7704cee2a4a62abe4faa23189bd3fd7749cde99015c89f2e6': 'observation-number-and-unit-search-2026-12-06',
  '3faf3facf580ee44dd9b4157cba02305e6630fce030d3268d7c7aa8f335be98a': 'domestic-card-summary-search-2026-12-06',
  '87c550b5ec29949de401b167336a6cd83a41d429b46b108846fd6305f366edbc': 'current-reading-guide-prose-2026-12-04',

@@ -58,7 +58,7 @@ class ReviewedRenderer(unittest.TestCase):
    code=self.check.run(html,self.baseline,{k:p/'unused.pdf' for k in self.check.ADAPTERS},p/'out',supplements)
    return code,json.loads((p/'out/integration.json').read_text())
  def test_historical_and_reviewed_renderer_remain_distinct(self):
-  for raw,unchanged,label in [(self.baseline.read_bytes(),True,None),(self.current,False,'observation-number-and-unit-search-2026-12-06')]:
+  for raw,unchanged,label in [(self.baseline.read_bytes(),True,None),(self.current,False,'restore-domestic-library-position-2026-12-06')]:
    with self.subTest(unchanged=unchanged):
     code,result=self.evaluate(raw);self.assertEqual(code,0);self.assertEqual(result['html_outside_snapshot_unchanged'],unchanged);self.assertEqual(result['reviewed_renderer'],label);self.assertFalse(result['browser_render_verified']);self.assertFalse(result['publish_allowed'])
  def test_unknown_style_code_and_label_fail(self):
@@ -85,7 +85,7 @@ class ReviewedRenderer(unittest.TestCase):
     else:claim['source_urls'][0]='https://example.invalid/changed.pdf'
    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
    with self.subTest(kind=kind):
-    code,r=self.evaluate(raw);self.assertEqual(code,3);self.assertEqual(r['reviewed_renderer'],'observation-number-and-unit-search-2026-12-06');self.assertTrue(any(x['target'].startswith('/') for x in r['issues']))
+    code,r=self.evaluate(raw);self.assertEqual(code,3);self.assertEqual(r['reviewed_renderer'],'restore-domestic-library-position-2026-12-06');self.assertTrue(any(x['target'].startswith('/') for x in r['issues']))
  def test_amended_article_number_and_official_link_are_bound(self):
   import re
   for field,old,new in [('gakudo-number','13,339','14,339'),('nursery-link','20261117_policies_hoiku_250.pdf','replacement.pdf')]:

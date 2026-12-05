@@ -213,12 +213,15 @@ function home(){
 }
 function render(){
  const hash=location.hash;
- if(hash.startsWith('#candidate/')){renderCandidate(hash.slice(11));return;}
- if(hash.startsWith('#global/')){renderGlobal(hash.slice(8));return;}
+ if(hash.startsWith('#candidate/')){homeScroll=0;renderCandidate(hash.slice(11));return;}
+ if(hash.startsWith('#global/')){homeScroll=0;renderGlobal(hash.slice(8));return;}
  let id='';try{if(hash.startsWith('#markets/'))id=decodeURIComponent(hash.slice(9));}catch{id='?';}
  const main=document.getElementById('main');
  if(id){
-  if(route==='home')homeScroll=window.scrollY;
+  if(route==='home'){
+   const library=document.getElementById('library')?.getBoundingClientRect();
+   homeScroll=library&&library.top<=0&&library.bottom>0?window.scrollY:0;
+  }
   const memo=data.markets.find(m=>m.id===id);route='memo';
   if(memo){let n=0;const headings=[...memo.text.matchAll(/^(#{1,6})\s+(.+)$/gm)].map(m=>({level:m[1].length,title:m[2],id:n++}));
    main.innerHTML=`<div class="reader"><aside><a class="back" href="#library">調査記事の一覧に戻る</a><a href="#markets">調査のトップに戻る</a><nav aria-label="記事の目次">${headings.filter(h=>h.level===2).map(h=>`<a href="#memo-section-${h.id}">${esc(h.title)}</a>`).join('')}</nav></aside><article class="prose">${memo.proxy_map?'<span class="badge">'+esc(proxyLabel(memo.id))+'</span>':''}${markdown(memo.text,'memo-section')}<section><h2>この記事の出典と確認範囲</h2>${claimsFor(memo.id.replace(/\.md$/,'')+'-')}</section><div class="article-end"><a href="#library">調査記事の一覧に戻る</a></div></article></div>`;
