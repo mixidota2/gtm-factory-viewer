@@ -137,3 +137,23 @@ for(const {top,bottom,hash,expected} of [
  assert.equal(moves.at(-1),expected,hash+' / '+top);
 }
 console.log('PASS actual library return: outside opens the library heading; inside restores the list position');
+
+// Returning from a reader must not move focus away from an opened observation.
+{
+ const start=html.indexOf('function render(){');
+ const end=html.indexOf("document.getElementById('snapshot').textContent=",start);
+ assert.ok(start>=0&&end>start);
+ for(const [initialRoute,hash,expected] of [
+  ['memo','#observation/es-nights','summary'],
+  ['home','#observation/es-nights','summary'],
+  ['memo','#observation/missing','main'],
+ ]){
+  const calls=[],main={focus(opts){assert.equal(opts.preventScroll,true);calls.push('main');}};
+  const summary={focus(opts){assert.equal(opts.preventScroll,true);calls.push('summary');}};
+  const card={open:false,querySelector(sel){assert.equal(sel,'summary');return summary;},scrollIntoView(){assert.equal(this.open,true);}};
+  const document={getElementById:id=>id==='main'?main:id==='observation-es-nights'?card:null};
+  vm.runInNewContext(html.slice(start,end)+'\nrender();',{location:{hash},document,home(){},route:initialRoute});
+  assert.deepEqual(calls,[expected],initialRoute+' '+hash);
+ }
+}
+console.log('PASS observation focus: opened card keeps focus after a reader; missing card falls back to main');
