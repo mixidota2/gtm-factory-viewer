@@ -98,6 +98,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15607, "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15803, "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16003, "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16175, "previous_sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -288,6 +289,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15607, "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15803, "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16003, "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16175, "previous_sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -330,6 +332,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15607, "previous_sha256": "7a809cded0809381b782cf66c5442971f30657ab335e5551ec92ac7b01e0762a"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15803, "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16003, "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16175, "previous_sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -393,8 +396,13 @@ assert.equal(archivedMedicalReport.editorial_previous_sha256,'9ac32738245d72d982
 assert.equal(archivedMedicalReport.editorial_previous_bytes,2334);
 assert.deepEqual(archivedMedicalReport.editorial_later_revisions,[{
  date:'2026-11-24',previous_bytes:2355,previous_sha256:'89fa0a35e8c752ba77f248ad39059b7b975872014dabaa0cf365d486c9b5c208'
-}]);
-assert.equal(archivedMedicalReport.sha256,'285de7d15abf0cb7522580b043d72cc8f8a08926199d4b796c814b3888e582e0');
+},{"date": "2026-12-06", "previous_bytes": 3378, "previous_sha256": "285de7d15abf0cb7522580b043d72cc8f8a08926199d4b796c814b3888e582e0"}]);
+assert.equal(archivedMedicalReport.sha256,'7d1e01b2782fc2653e14311186f02c43f1c67bf8645fbfbee18f0e239bc3b3ef');
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedMedicalReport.path+')'));
+const medicalReportText=fs.readFileSync(path.join(root,archivedMedicalReport.path),'utf8');
+for(const link of medicalReportText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,'reports',link[1])),link[1]);
+for(const marker of ['22,958円','28,473円','24.0%増','25.5%減','0.4%増','1.3%減','22.5%','32.2%','692,818件','15,294,344件','累計13日分','連続では12日分','当時の作業状況で、現在の公開状態を示すものではありません']) assert.ok(medicalReportText.includes(marker),marker);
+
 const archivedAirConditioning=catalog.files.find(e=>e.path==='reports/2026-10-26.md');
 assert.equal(archivedAirConditioning.editorial_previous_sha256,'740640d6ae0ddca96294d44bf6cd454badb27cd3500a7052f43e946e8d0aa628');
 assert.equal(archivedAirConditioning.editorial_previous_bytes,4802);
