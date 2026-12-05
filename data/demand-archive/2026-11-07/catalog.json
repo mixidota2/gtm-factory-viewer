@@ -1,12 +1,12 @@
 {
   "archive_date": "2026-11-07",
   "research_as_of_range": "2026-09-27/2026-11-01",
-  "file_count_excluding_catalog": 198,
+  "file_count_excluding_catalog": 199,
   "files": [
     {
       "path": "README.md",
-      "bytes": 14848,
-      "sha256": "fb83e88cfadaaff8b4a40fb0698ce93b6ffbe9409d7dfb25fa63b6901bbcae9f",
+      "bytes": 15015,
+      "sha256": "d4ba1c03e22161f9444bd5b45894f8e3298a5f22855858db6680fc4d311b8b72",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -170,6 +170,11 @@
           "date": "2026-12-05",
           "previous_bytes": 14584,
           "previous_sha256": "d06f824b5f95d48845c97f1c5ab8ff516643c50da369434d769b7add44c8954a"
+        },
+        {
+          "date": "2026-12-05",
+          "previous_bytes": 14848,
+          "previous_sha256": "fb83e88cfadaaff8b4a40fb0698ce93b6ffbe9409d7dfb25fa63b6901bbcae9f"
         }
       ]
     },
@@ -1450,6 +1455,11 @@
       "editorial_previous_sha256": "14f01a8f4627699a37f8ac3b7ddec7bb593eae10e90a0c16dc9874301fe3d473",
       "editorial_previous_bytes": 17693,
       "editorial_revision_date": "2026-11-18"
+    },
+    {
+      "path": "historical/sector-evidence-inventory.md",
+      "bytes": 21481,
+      "sha256": "65b13342176c6a2fd4468553404622cbb4a1df976f2d538fa7ed19799a90ac24"
     },
     {
       "path": "historical/seller-findings-2026-10-08.json",
