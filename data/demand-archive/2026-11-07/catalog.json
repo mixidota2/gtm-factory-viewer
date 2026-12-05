@@ -1,12 +1,12 @@
 {
   "archive_date": "2026-11-07",
   "research_as_of_range": "2026-09-27/2026-11-01",
-  "file_count_excluding_catalog": 196,
+  "file_count_excluding_catalog": 197,
   "files": [
     {
       "path": "README.md",
-      "bytes": 14298,
-      "sha256": "7a01e55774d1beab891c356d892927fdad2e8d3df1b10999335fcaa21ca3a9f0",
+      "bytes": 14584,
+      "sha256": "d06f824b5f95d48845c97f1c5ab8ff516643c50da369434d769b7add44c8954a",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -160,6 +160,11 @@
           "date": "2026-12-05",
           "previous_bytes": 13982,
           "previous_sha256": "cd58f49d49ebdfa92372515e726db5c31b0da12f992035d900bf12a3802a5afc"
+        },
+        {
+          "date": "2026-12-05",
+          "previous_bytes": 14298,
+          "previous_sha256": "7a01e55774d1beab891c356d892927fdad2e8d3df1b10999335fcaa21ca3a9f0"
         }
       ]
     },
@@ -1443,6 +1448,11 @@
       "editorial_previous_sha256": "4891f26aeded51664734f4db44ce7bb66a66636107616304156cc1a9fe67944e",
       "editorial_previous_bytes": 2171,
       "editorial_revision_date": "2026-11-18"
+    },
+    {
+      "path": "historical/seller-findings-2026-10-08.md",
+      "bytes": 5450,
+      "sha256": "c64f006b9212fbd84e880101a2947f38f8c0aa44f22382f89ad297b004254252"
     },
     {
       "path": "markets/aircon-rebound-divergence.md",
