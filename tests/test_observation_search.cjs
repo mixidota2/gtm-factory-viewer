@@ -111,3 +111,29 @@ const numericSearchCases=[
 for(const [query,id] of numericSearchCases)assert.ok(search(query).includes(id),query);
 assert.deepEqual(search('es-nights 149258'),[]);
 console.log('PASS actual observation search: displayed numeric values and units, fullwidth normalization and AND');
+
+// An article opened from outside the domestic library must return to its heading.
+const routeStart=html.indexOf('function render(){');
+const routeEnd=html.indexOf("document.getElementById('snapshot').textContent=",routeStart);
+assert.ok(routeStart>=0&&routeEnd>routeStart);
+for(const {top,bottom,hash,expected} of [
+ {top:1200,bottom:2000,hash:'#markets/jp-careplan-link-surge.md',expected:'library'},
+ {top:-100,bottom:1000,hash:'#markets/jp-careplan-link-surge.md',expected:450},
+ {top:-1200,bottom:-40,hash:'#markets/jp-careplan-link-surge.md',expected:'library'},
+ {top:-100,bottom:1000,hash:'#global/es-hotel',expected:'library'},
+ {top:-100,bottom:1000,hash:'#candidate/example',expected:'library'},
+]){
+ const moves=[],location={hash},main={innerHTML:'',focus(){},querySelectorAll:()=>[]};
+ const library={getBoundingClientRect:()=>({top,bottom}),scrollIntoView:()=>moves.push('library')};
+ const ctx=vm.createContext({
+   route:'home',homeScroll:900,location,window:{scrollY:450,scrollTo:(_,y)=>moves.push(y)},
+   document:{getElementById:id=>id==='library'?library:main},data:{markets:[]},
+   renderGlobal:()=>{ctx.route='memo';},renderCandidate:()=>{ctx.route='memo';},home(){}
+ });
+ vm.runInContext(html.slice(routeStart,routeEnd),ctx);
+ ctx.render();
+ location.hash='#library';
+ ctx.render();
+ assert.equal(moves.at(-1),expected,hash+' / '+top);
+}
+console.log('PASS actual library return: outside opens the library heading; inside restores the list position');
