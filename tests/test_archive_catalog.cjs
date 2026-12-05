@@ -81,6 +81,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-04", "previous_bytes": 12042, "previous_sha256": "91ca0137c55fcbb4ab990ec2c1b720698fbc9b02ba4323f5dcdb8e921b6d47aa"});
  if(file==="README.md") later.push({"date": "2026-12-04", "previous_bytes": 11860, "previous_sha256": "89ebfaed163211b64570acd28284874b8456f59212273fd148e5b190f3985ed4"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12105, "previous_sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -217,6 +218,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
   : [{"date": "2026-12-04", "previous_bytes": 3670, "previous_sha256": "89d69fa51b83b5c75698e5d587da5c9805af03bdd2e735e56106d9aa0d557e18"}];
  if(file==="README.md") later.push({"date": "2026-12-04", "previous_bytes": 12042, "previous_sha256": "91ca0137c55fcbb4ab990ec2c1b720698fbc9b02ba4323f5dcdb8e921b6d47aa"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12105, "previous_sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -242,6 +244,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  const later=file===tutoringPath ? [{"date": "2026-12-03", "previous_bytes": 4729, "previous_sha256": "49cacfa78d96a87b27a7cbe204ed62a2b7c3a5a6c2f08c1db9d568a26fc8a7fe"}] : [];
  if(file==="README.md") later.push({"date": "2026-12-04", "previous_bytes": 12042, "previous_sha256": "91ca0137c55fcbb4ab990ec2c1b720698fbc9b02ba4323f5dcdb8e921b6d47aa"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12105, "previous_sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -436,3 +439,25 @@ for(const [key,label] of Object.entries({free:'無料',grossing:'売上',paid:'�
  assert.ok(oct28Text.includes(`| ${label} | ${previous.size} | ${current.size} | ${common} | ${current.size-common} | ${previous.size-common} |`));
 }
 for(const marker of ['利用者数、利用時間、売上額を示すものではありません','10月8日と16〜28日の計14日','連続13日分','10月9〜15日の欠測は推定で埋めていません','28日に確認したのは9月分の公表予定まで','応答本文とヘッダーそのものは収録していません']) assert.ok(oct28Text.includes(marker),marker);
+
+
+const oct27Article=catalog.files.find(e=>e.path==='artifacts/series/2026-10-27/people/report-ja.md');
+assert.deepEqual(oct27Article.editorial_later_revisions,[{"date": "2026-12-05", "previous_bytes": 3132, "previous_sha256": "a173dfdbe4bca91f8c0a232c5e4f1a20cfe465b80fbc9176e0083969cf2c27db"}]);
+assert.ok(archiveHome.includes(']('+oct27Article.path+')'));
+const oct27Dir=path.dirname(oct27Article.path);
+const oct27Text=fs.readFileSync(path.join(root,oct27Article.path),'utf8');
+for(const link of oct27Text.matchAll(/]\((?!https?:)([^)]+)\)/g)){
+ assert.ok(fs.existsSync(path.resolve(root,oct27Dir,link[1])),link[1]);
+}
+const readOct27=name=>JSON.parse(fs.readFileSync(path.resolve(root,oct27Dir,name),'utf8'));
+const ranksOct27=readOct27('app-ranks-2026-10-27.compact.json');
+const ranksOct26=readOct27('../../2026-10-26/people/app-ranks-2026-10-26.compact.json');
+for(const [key,label] of Object.entries({free:'無料',grossing:'売上',paid:'有料'})){
+ const earlier=new Set(ranksOct26[key].map(row=>row[1]));
+ const later=new Set(ranksOct27[key].map(row=>row[1]));
+ const common=[...later].filter(id=>earlier.has(id)).length;
+ assert.ok(oct27Text.includes(`| ${label} | ${earlier.size} | ${later.size} | ${common} | ${later.size-common} | ${earlier.size-common} |`));
+}
+for(const detail of ['現在のApp Store順位や求人状況ではありません','利用者数、利用時間、売上額のいずれも示しません','計13日で、連続したのは12日','10月9〜15日に取得できなかった順位は推定で埋めていません','応答本文とヘッダー自体はありません']){
+ assert.ok(oct27Text.includes(detail),detail);
+}
