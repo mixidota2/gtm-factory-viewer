@@ -88,6 +88,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13283, "previous_sha256": "34ee824776135d9f4f6042177568afe8ef8baa29bb1b5d6bbe6356f7cfde75f6"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13493, "previous_sha256": "2a9f7aedecfe3c2ca002a40b95346143051853b21840b784e556e4436166b0e9"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13718, "previous_sha256": "b588499556c64893af9d28c82f64f72e2efe26749d2b399012d2a30e3e4e41d9"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13982, "previous_sha256": "cd58f49d49ebdfa92372515e726db5c31b0da12f992035d900bf12a3802a5afc"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -268,6 +269,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13283, "previous_sha256": "34ee824776135d9f4f6042177568afe8ef8baa29bb1b5d6bbe6356f7cfde75f6"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13493, "previous_sha256": "2a9f7aedecfe3c2ca002a40b95346143051853b21840b784e556e4436166b0e9"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13718, "previous_sha256": "b588499556c64893af9d28c82f64f72e2efe26749d2b399012d2a30e3e4e41d9"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13982, "previous_sha256": "cd58f49d49ebdfa92372515e726db5c31b0da12f992035d900bf12a3802a5afc"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -300,6 +302,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13283, "previous_sha256": "34ee824776135d9f4f6042177568afe8ef8baa29bb1b5d6bbe6356f7cfde75f6"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13493, "previous_sha256": "2a9f7aedecfe3c2ca002a40b95346143051853b21840b784e556e4436166b0e9"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13718, "previous_sha256": "b588499556c64893af9d28c82f64f72e2efe26749d2b399012d2a30e3e4e41d9"});
+ if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 13982, "previous_sha256": "cd58f49d49ebdfa92372515e726db5c31b0da12f992035d900bf12a3802a5afc"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -542,4 +545,20 @@ for(const [key,label] of Object.entries({free:'無料',grossing:'売上',paid:'�
 }
 for(const detail of ['現在のApp Store順位や求人状況ではありません','利用者数、利用時間、売上額のいずれも示しません','計13日で、連続したのは12日','10月9〜15日に取得できなかった順位は推定で埋めていません','応答本文とヘッダー自体はありません']){
  assert.ok(oct27Text.includes(detail),detail);
+}
+
+const householdCompanion=catalog.files.find(e=>e.path==='historical/household-findings-2026-10-08.md');
+const householdOriginalPath='historical/household-findings-2026-10-08.json';
+const householdOriginal=catalog.files.find(e=>e.path===householdOriginalPath);
+assert.equal(householdOriginal.sha256,'81d0648e2df316093cb5280ee8d6a9c60ea9d635ad22598193d8a4000a8efff4');
+assert.ok(archiveHome.includes(']('+householdCompanion.path+')'));
+const householdCompanionText=fs.readFileSync(path.join(root,householdCompanion.path),'utf8');
+assert.ok(householdCompanionText.includes(']('+path.basename(householdOriginalPath)+')'));
+for(const link of householdCompanionText.matchAll(/]\((?!https?:)([^)]+)\)/g)){
+ assert.ok(fs.existsSync(path.resolve(root,path.dirname(householdCompanion.path),link[1])),link[1]);
+}
+const householdSource=JSON.parse(fs.readFileSync(path.join(root,householdOriginalPath),'utf8'));
+for(const id of Object.values(householdSource.source_identifiers)) assert.ok(householdCompanionText.includes(id),id);
+for(const marker of ['12,854円','13,457円','購入量は35%増','購入量は39%増','発泡酒32%減、焼酎15%減','5.5%少なく','約31%増','約3%減','80.6%','76.2%','宿泊で16%','パック旅行で18%','32%を利用回数の増加率には使いません','全国539万人','4〜5倍','1日に約30件、7日分','所在不明']){
+ assert.ok(householdCompanionText.includes(marker),marker);
 }
