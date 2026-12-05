@@ -1,12 +1,12 @@
 {
   "archive_date": "2026-11-07",
   "research_as_of_range": "2026-09-27/2026-11-01",
-  "file_count_excluding_catalog": 199,
+  "file_count_excluding_catalog": 200,
   "files": [
     {
       "path": "README.md",
-      "bytes": 15015,
-      "sha256": "d4ba1c03e22161f9444bd5b45894f8e3298a5f22855858db6680fc4d311b8b72",
+      "bytes": 15274,
+      "sha256": "3417ade1c553f302f004aab04d9f21169da0542c6e8418d9277a8b91a1ca049f",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -175,6 +175,11 @@
           "date": "2026-12-05",
           "previous_bytes": 14848,
           "previous_sha256": "fb83e88cfadaaff8b4a40fb0698ce93b6ffbe9409d7dfb25fa63b6901bbcae9f"
+        },
+        {
+          "date": "2026-12-05",
+          "previous_bytes": 15015,
+          "previous_sha256": "d4ba1c03e22161f9444bd5b45894f8e3298a5f22855858db6680fc4d311b8b72"
         }
       ]
     },
@@ -1376,6 +1381,11 @@
       "editorial_previous_sha256": "bdb8c891e5931f5771506e0e4e5c5d0ca97753d227efe3c775200829e14161ea",
       "editorial_previous_bytes": 3475,
       "editorial_revision_date": "2026-11-18"
+    },
+    {
+      "path": "historical/cross-sector-findings-2026-10-08.md",
+      "bytes": 6715,
+      "sha256": "a4ea0d9e8929e5438fad18be62fda80746d7e43087995809a92b126a58e18cc2"
     },
     {
       "path": "historical/household-findings-2026-10-08.json",
