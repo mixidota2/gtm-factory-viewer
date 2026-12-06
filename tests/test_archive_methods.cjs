@@ -39,16 +39,17 @@ function verify(candidate){
   ['需要の拡大が続いているとは判断しない。','需要の拡大が続いていると判断する。'],
  ];
  const limitsClaims = [
-  ['全国で導入率が変わったとは判断しない。','全国で導入率が変わったと判断する。'],
-  ['売上額や利用者数を直接測った数字ではない。','売上額や利用者数を直接測った数字だ。'],
-  ['同じ世帯の支出全体をネット分とそれ以外に分けた値として、ネット分の比率を扱わない。','同じ世帯の支出全体をネット分とそれ以外に分けた値として、ネット分の比率を扱う。'],
+  ['全国の導入率が同じ方向に変わったとは判断しません。','全国の導入率が同じ方向に変わったと判断します。'],
+  ['アプリの順位やGitHubでの注目からも、利用者数や売上額は分かりません。','アプリの順位やGitHubでの注目からも、利用者数や売上額が分かります。'],
+  ['二つの金額を割って正確な販売経路の割合は求めません。','二つの金額を割って正確な販売経路の割合を求めます。'],
+  ['コンビニなどで支払った保険料も含み、ネットで決済した金額だけを数えたものではありません。','コンビニなどで支払った保険料は対象外で、ネットで決済した金額だけを数えます。'],
  ];
  for(const [record,claims] of [[methods,methodClaims],[limits,limitsClaims]]){
   const check=content=>{for(const [correct] of claims){a.ok(content.includes(correct),correct);}};
   check(record);
   for(const [correct,bad] of claims){a.throws(()=>check(record.replace(correct,bad)));}
  }
- console.log('PASS rendered historical overview links, scope/date banner, two navigation and six interpretation mutations');
+ console.log('PASS rendered historical overview links, scope/date banner, two navigation and seven interpretation mutations');
  return {overview,entry};
 };
 module.exports=verify;

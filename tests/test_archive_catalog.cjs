@@ -55,7 +55,14 @@ const archivedMethods=[
 for(const [file,originalHash,earlier] of archivedMethods){
  const entry=catalog.files.find(e=>e.path===file);
  assert.equal(entry.editorial_previous_sha256,originalHash);
- assert.deepEqual(entry.editorial_later_revisions,[earlier]);
+ if(file==='historical/interpretation-limitations.md'){
+  const text=fs.readFileSync(path.join(root,file),'utf8');
+  assert.ok(text.includes('コンビニなどで支払った保険料も含み'));
+  assert.ok(text.includes('2025年8月から2026年7月までの12か月'));
+  assert.ok(text.includes('159,846円、その前の12か月が161,689円'));
+  assert.ok(text.includes('家計調査が公表した保険全体の金額ではありません'));
+  assert.deepEqual(entry.editorial_later_revisions,[earlier,{"date": "2026-12-06", "previous_bytes": 2559, "previous_sha256": "412d2a1399c6e30f6c05bbc0b634a7431b0eb50499d5b8b0bb6914d6ffc83e7e"}]);
+ }else assert.deepEqual(entry.editorial_later_revisions,[earlier]);
 }
 const archivedPurchaseComparisons=[
   [
