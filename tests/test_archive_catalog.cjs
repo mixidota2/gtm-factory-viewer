@@ -495,10 +495,15 @@ assert.equal(archivedHousingOrders.editorial_previous_sha256,'92fdf30ed4d7a493a1
 assert.equal(archivedHousingOrders.editorial_previous_bytes,3647);
 assert.deepEqual(archivedHousingOrders.editorial_later_revisions,[{
  date:'2026-11-24',previous_bytes:3650,previous_sha256:'7cd17b81322b82b0cd8e30d86bea04253b95fa84d4770f8416f0db131e9fc7b3'
-},{"date": "2026-12-03", "previous_bytes": 4342, "previous_sha256": "b9b378133b248c25b061d69232557f75b090cb6f1d0b605378a7b88dd5f3dd11"}]);
-assert.equal(archivedHousingOrders.sha256,'654d45e6c381dbd7c9f257578c6a08671e47ac244968d263f713aa997b097664');
+},{"date": "2026-12-03", "previous_bytes": 4342, "previous_sha256": "b9b378133b248c25b061d69232557f75b090cb6f1d0b605378a7b88dd5f3dd11"
+},{date:'2026-12-06',previous_bytes:5111,previous_sha256:'654d45e6c381dbd7c9f257578c6a08671e47ac244968d263f713aa997b097664'}]);
+assert.equal(archivedHousingOrders.sha256,'6ed0c34bedfe85ea87f559be94e3b7779288df30af27c34350b2261c64d51968');
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedHousingOrders.path+')'));
 const housingOrdersText=fs.readFileSync(path.join(root,archivedHousingOrders.path),'utf8');
+for(const marker of ['5,000業者','2,000万円以上','重みを付けて','86,578件（+12.6%）','113,468件（−1.9%）',
+ '6,574億円','1兆807億円','エアコンの取付代が入ります',
+ '窓や壁に単体で取り付けるルームエアコンを受注調査の対象から外しています',
+ 'このタイプのエアコンの取付件数が増えたかは分かりません']) assert.ok(housingOrdersText.includes(marker),marker);
 for(const link of housingOrdersText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archivedHousingOrders.path),link[1])));
 const archivedJewelrySales=catalog.files.find(e=>e.path==='artifacts/series/2026-10-28/sellers/expanded/report-ja.md');
 assert.equal(archivedJewelrySales.editorial_previous_sha256,'7cb89987358de5a0e8d6b5726e977237f1aa9696856bd9939a200159f6728cef');
