@@ -1009,8 +1009,8 @@
     },
     {
       "path": "artifacts/series/2026-10-28/sellers/expanded/report-ja.md",
-      "bytes": 7280,
-      "sha256": "d48867de47729b95ccdb7b6dc65fcd4507fa273da7520e58b1cd73a6b823e4e7",
+      "bytes": 7292,
+      "sha256": "f468e3d592a37002869fbb585db5356cca1765ddafe416cac401e4997f55d03a",
       "editorial_previous_sha256": "7cb89987358de5a0e8d6b5726e977237f1aa9696856bd9939a200159f6728cef",
       "editorial_previous_bytes": 5992,
       "editorial_revision_date": "2026-11-18",

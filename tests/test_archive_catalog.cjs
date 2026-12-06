@@ -508,7 +508,7 @@ assert.deepEqual(archivedJewelrySales.editorial_later_revisions,[{
 },{
  date:'2026-11-24',previous_bytes:6748,previous_sha256:'ad684f6fb225221b458c960a670f7441978374abeef981e90cbb5d5b51d5f3cf'
 },{"date": "2026-12-03", "previous_bytes": 8122, "previous_sha256": "dfa1844481e22d4a76cb8f9ac85464a18bc5269a71c891790e1f75c17c012429"},{"date": "2026-12-06", "previous_bytes": 6874, "previous_sha256": "17206b5a06d393e41c8a692bd7c1e397be621c893356aff2df1b5d6e9916abad"}]);
-assert.equal(archivedJewelrySales.sha256,'d48867de47729b95ccdb7b6dc65fcd4507fa273da7520e58b1cd73a6b823e4e7');
+assert.equal(archivedJewelrySales.sha256,'f468e3d592a37002869fbb585db5356cca1765ddafe416cac401e4997f55d03a');
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedJewelrySales.path+')'));
 const jewelryText=fs.readFileSync(path.join(root,archivedJewelrySales.path),'utf8');
 for(const link of jewelryText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archivedJewelrySales.path),link[1])));
