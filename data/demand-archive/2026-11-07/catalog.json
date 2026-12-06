@@ -1511,8 +1511,8 @@
     },
     {
       "path": "historical/interpretation-limitations.md",
-      "bytes": 2559,
-      "sha256": "412d2a1399c6e30f6c05bbc0b634a7431b0eb50499d5b8b0bb6914d6ffc83e7e",
+      "bytes": 3332,
+      "sha256": "1308708fcc81cfc67244c992ca17c1a0048ec9dd0757c3f298ff35e3b62853da",
       "editorial_previous_sha256": "d716ac646736f355535993f5808f47390d2a39039ca309d76c019b8b000fa44a",
       "editorial_previous_bytes": 2145,
       "editorial_revision_date": "2026-11-18",
@@ -1521,6 +1521,11 @@
           "date": "2026-11-23",
           "previous_bytes": 2160,
           "previous_sha256": "0c7cfba66fff7878e5cda490143b00964e7e1afdc4e6066ed2a19c3bcc3eb286"
+        },
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 2559,
+          "previous_sha256": "412d2a1399c6e30f6c05bbc0b634a7431b0eb50499d5b8b0bb6914d6ffc83e7e"
         }
       ]
     },
