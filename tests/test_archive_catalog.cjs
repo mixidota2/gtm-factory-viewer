@@ -520,12 +520,14 @@ for(const link of jewelryText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs
 for(const v of ['速報値です','販売単価の計算方法や販売個数が載っていません','26.4%','15.6%']) assert.ok(jewelryText.includes(v),v);
 assert.ok(!jewelryText.includes('商品当たりの販売単価'));
 const archiveTravelHousehold=catalog.files.find(e=>e.path==='artifacts/series/2026-10-19/household/report-ja.md');
-assert.deepEqual(archiveTravelHousehold.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 4337, "previous_sha256": "83f8b827f34c529dc85819d87db9472fad6fb4309187cd0900087c87d7fc1959"}]);
-assert.equal(archiveTravelHousehold.sha256,'e47c564c596f6053189ed293c6f3764a5ba1f471792e32a76d9d8c2b222f48db');
+assert.deepEqual(archiveTravelHousehold.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 4337, "previous_sha256": "83f8b827f34c529dc85819d87db9472fad6fb4309187cd0900087c87d7fc1959"}, {"date": "2026-12-06", "previous_bytes": 6354, "previous_sha256": "e47c564c596f6053189ed293c6f3764a5ba1f471792e32a76d9d8c2b222f48db"}]);
+assert.equal(archiveTravelHousehold.sha256,'bc7bb24caed0e91b8e1743dd37840230f35c63904e471377ddfd078e8f392e19');
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archiveTravelHousehold.path+')'));
 const archivedTravelText=fs.readFileSync(path.join(root,archiveTravelHousehold.path),'utf8');
 for(const link of archivedTravelText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archiveTravelHousehold.path),link[1])));
 for(const value of ['45.6%増','58,895人から54,637人','9,238円','13,386円','対象と比較期間が異なり']) assert.ok(archivedTravelText.includes(value));
+for(const value of ['出発日の2〜7か月前','出発日が属する月の指数','家計簿に記録した支出','同じ暦月の指数','影響を分けられません','fu3.pdf#page=4','24form3-3.pdf#page=2']) assert.ok(archivedTravelText.includes(value),value);
+assert.ok(!archivedTravelText.includes('支払額の変化を価格だけで説明しにくい'));
 const softHouseholdReport=catalog.files.find(e=>e.path==='artifacts/series/2026-10-20/household/report-ja.md');
 assert.deepEqual(softHouseholdReport.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 6723, "previous_sha256": "29c886ebc756ff42c22940b2946dc41784687590ad7de9c6f4d29161d86e4d14"}]);
 assert.equal(softHouseholdReport.sha256,'c909028736f80d248bc47c5e83821158fc2c00420c7e8374a0c3c88bf5b30b31');
