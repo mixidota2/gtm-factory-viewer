@@ -750,6 +750,15 @@ const crossSectorReaderPath='historical/cross-sector-findings-2026-10-08.md';
 assert.equal(catalog.files.find(e=>e.path===crossSectorSourcePath).sha256,"653b7e15dbe2c78914c5268e54ce7b1ec1e0890c1eb9240cdf6d65816e7a92a6");
 assert.ok(archiveHome.includes(']('+crossSectorReaderPath+')'));
 const crossSectorArticle=fs.readFileSync(path.join(root,crossSectorReaderPath),'utf8');
+assert.deepEqual(catalog.files.find(e=>e.path===crossSectorReaderPath).editorial_later_revisions,[{date:'2026-12-07',previous_bytes:6715,previous_sha256:'a4ea0d9e8929e5438fad18be62fda80746d7e43087995809a92b126a58e18cc2'}]);
+const mediaReading = crossSectorArticle.split('## 1. ', 2)[1].split('## 2. ', 1)[0];
+assert.match(mediaReading, /soumu\.go\.jp\/main_content\/001079136\.pdf/);
+assert.match(mediaReading, /2020年度の値を出し直す際、当時は参考扱いだった70代の回答も含めました。表の値はどちらの年度も13〜79歳/);
+assert.match(mediaReading, /2020年度が1,782人、2025年度が1,800人で、同じ人を追跡した比較ではありません/);
+assert.match(mediaReading, /\| TikTok \| 14\.9% \| 36\.7% \|/);
+assert.match(mediaReading, /\| Instagram \| 36\.1% \| 54\.8% \|/);
+assert.match(mediaReading, /\| テレビ局のオンデマンド型番組配信 \| 19\.8% \| 43\.1% \|/);
+
 const crossSectorSource=JSON.parse(fs.readFileSync(path.join(root,crossSectorSourcePath),'utf8'));
 assert.deepEqual([...crossSectorArticle.matchAll(/^## (\d+)\. /gm)].map(m=>Number(m[1])),crossSectorSource.findings.map((_,i)=>i+1));
 assert.ok(crossSectorArticle.includes(']('+path.basename(crossSectorSourcePath)+')'));
