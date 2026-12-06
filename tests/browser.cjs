@@ -130,7 +130,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.equal(await page.locator('#result-count').innerText(),'18記事のうち18記事を表示しています');
    assert.equal(await page.locator('#candidate-results article').count(),5);
    for(const [id,query,claim,limit,sourceCount] of [
-    ['foreign-package-travel','代表的なフリープラン','45.6%','旅行人数の増加まで確認できた項目には加えません',10],
+    ['foreign-package-travel','旅行の出発月','45.6%','旅行人数の増加まで確認できた項目には加えません',11],
     ['lighting','参加37社','2026年4〜8月','同じ範囲で購入量も増えたと確認できた項目には加えません',6],
     ['accommodation','同じ対象・期間で比べられる有料宿泊の泊数','41,543円','利用量が増えたと確認できた項目には加えません',5]
    ]){
@@ -148,7 +148,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
      for(const fact of ['1,293円','1,841円','42.4%','参加36社','前年と今年を同じ企業だけにそろえて比較したかは確認できていません','2026年11月18日','2026年4〜10月','1,875万台','6.4%','11.8%','家計と同じ12か月の出荷は確認できていません'])assert.ok(body.includes(fact),fact);
     }
     if(id==='foreign-package-travel'){
-     for(const fact of ['58,895人','54,637人','87,432人','85,294人','23.7%','2026年9月まで'])assert.ok(body.includes(fact),fact);
+     for(const fact of ['58,895人','54,637人','87,432人','85,294人','23.7%','2026年9月まで','支出を記録した月','旅行の出発月','45.6%増は参考値'])assert.ok(body.includes(fact),fact);
     }
     if(id==='accommodation'){
      for(const caveat of ['どの条件なら足し合わせられるかは分かっていません','速報・確報の表示が一致せず','親族宅での宿泊','帰宅した時期','同じ人が2泊すれば延べ2人','泊数が増えたか、滞在が短くなったかは判断できません'])assert.ok(body.includes(caveat),caveat);

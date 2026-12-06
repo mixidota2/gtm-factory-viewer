@@ -74,6 +74,7 @@ def structure(value):
 # 2026-12-04: only the reading-guide prose string changed; all source guards still run.
 REVIEWED_SHELLS = {
  'a886ebdaed83d81369b234fc20b83a28be5d8c00f5be0fe6bff5700db5ba048e': 'keep-observation-focus-2026-12-06',
+ '2935f879bb5f2360114fc469f7d2286b9cf51424bac1eb5082eb25758838d319': 'travel-cpi-departure-month-2026-12-06',
  '0269c66986e2cae2dbd0d7da9f5deab3c640ff71d746becfa175ebd5f1a1cdd4': 'restore-domestic-library-position-2026-12-06',
  'c17a74b3a5cdbfa7704cee2a4a62abe4faa23189bd3fd7749cde99015c89f2e6': 'observation-number-and-unit-search-2026-12-06',
  '3faf3facf580ee44dd9b4157cba02305e6630fce030d3268d7c7aa8f335be98a': 'domestic-card-summary-search-2026-12-06',

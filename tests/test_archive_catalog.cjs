@@ -125,6 +125,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17252, "previous_sha256": "3e40005f13fd0f4e094a261093f6b15f97731ca624c883c26b6183522bd37d79"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17256, "previous_sha256": "b7fed84af9f6a4883358ee8cca8b54ef92e4ab95160b38c4601632ef388c9f2f"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17334, "previous_sha256": "3149f9f9dafe59498f67054f23828fff53b438938a69f3b2b331bd211c0900c0"});
+ if(file==="markets/foreign-package-travel.md") later.push({"date":"2026-12-06","previous_bytes":3211,"previous_sha256":"029682f64644e6241c6969eb2fb818af82b56e3c1be08629741cb3200c8cf358"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -476,10 +477,8 @@ for(const marker of ['0.048台から0.055台','0.010台から0.009台','100.825�
 const archivedTravelCpi=catalog.files.find(e=>e.path==='artifacts/series/2026-10-19/cpi05/report.md');
 assert.equal(archivedTravelCpi.editorial_previous_sha256,'545c123ed89ff30332cf643da896b76e3fa2acdde216ff2c8f5233279df662e0');
 assert.equal(archivedTravelCpi.editorial_previous_bytes,2358);
-assert.deepEqual(archivedTravelCpi.editorial_later_revisions,[{
- date:'2026-11-24',previous_bytes:2373,previous_sha256:'b4c2722e0a34bf4c5f2afabded6eb1ece7703bfa0da6d390cb57decbfd70cfc7'
-},{date:'2026-12-06',previous_bytes:2995,previous_sha256:'d982f0bba262d92abe8801a256f3ee1866ac9fef375c943dde24d6ba2e12f294'}]);
-assert.equal(archivedTravelCpi.sha256,'ba19048ff538657932ea53009af06bd2a340b688ba42e3f83097f4deabf1f956');
+assert.deepEqual(archivedTravelCpi.editorial_later_revisions,[{"date": "2026-11-24", "previous_bytes": 2373, "previous_sha256": "b4c2722e0a34bf4c5f2afabded6eb1ece7703bfa0da6d390cb57decbfd70cfc7"}, {"date": "2026-12-06", "previous_bytes": 2995, "previous_sha256": "d982f0bba262d92abe8801a256f3ee1866ac9fef375c943dde24d6ba2e12f294"}, {"date": "2026-12-06", "previous_bytes": 4162, "previous_sha256": "ba19048ff538657932ea53009af06bd2a340b688ba42e3f83097f4deabf1f956"}]);
+assert.equal(archivedTravelCpi.sha256,'570186a09518600b4d1d185739148af4054a317a7ce299180eb7bbb06b38b81f');
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedTravelCpi.path+')'));
 const travelCpiText=fs.readFileSync(path.join(root,archivedTravelCpi.path),'utf8');
 for(const link of travelCpiText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archivedTravelCpi.path),link[1])),link[1]);
@@ -751,8 +750,18 @@ for(const marker of ['69.0分','76.1分','427円','572円','2,494グラム','2,5
 const observationsGuidePath='context/observations-guide.md';
 const observationsGuide=fs.readFileSync(path.join(root,observationsGuidePath),'utf8');
 assert.ok(archiveHome.includes(']('+observationsGuidePath+')'));
-assert.deepEqual(catalog.files.find(x=>x.path===observationsGuidePath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 17319, "previous_sha256": "e2a48377acee1066dbeaca1dbfd2317e98072fa348cf5a14709b19c60511922d"},{date:'2026-12-06',previous_bytes:17968,previous_sha256:'0882dc508cbde26e2e0aa37c02c392436e40913637e79399024703b0b160ab1f'}]);
-assert.deepEqual(catalog.files.find(x=>x.path===octoberSummaryReaderPath).editorial_later_revisions,[{date:'2026-12-06',previous_bytes:10338,previous_sha256:'f2deedc2a000ee76392d981c0d4ca96c90a5f21e43fdf1ce36b28f4bea10f8a9'}]);
+assert.deepEqual(catalog.files.find(x=>x.path===observationsGuidePath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 17319, "previous_sha256": "e2a48377acee1066dbeaca1dbfd2317e98072fa348cf5a14709b19c60511922d"}, {"date": "2026-12-06", "previous_bytes": 17968, "previous_sha256": "0882dc508cbde26e2e0aa37c02c392436e40913637e79399024703b0b160ab1f"}, {"date": "2026-12-06", "previous_bytes": 18199, "previous_sha256": "0319f888a66c35f8b6443c350d5428286e8687b9af40cd6c0e5cddcbddb9d970"}]);
+assert.deepEqual(catalog.files.find(x=>x.path===octoberSummaryReaderPath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 10338, "previous_sha256": "f2deedc2a000ee76392d981c0d4ca96c90a5f21e43fdf1ce36b28f4bea10f8a9"}, {"date": "2026-12-06", "previous_bytes": 10474, "previous_sha256": "8d4d39079560c0528abe19128850be12eca5e60448a126b796f7bb6ed6215fae"}]);
+const travelMarketFile='markets/foreign-package-travel.md';
+const travelMarket=catalog.files.find(x=>x.path===travelMarketFile);
+const travelMarketText=fs.readFileSync(path.join(root,travelMarketFile),'utf8');
+assert.deepEqual(travelMarket.editorial_later_revisions,[{"date": "2026-11-23", "previous_bytes": 2929, "previous_sha256": "46a512d2bb99c4f111a19d3d4240076a41cafd417a6a392a0d656bc712630c9b"}, {"date": "2026-12-06", "previous_bytes": 3211, "previous_sha256": "029682f64644e6241c6969eb2fb818af82b56e3c1be08629741cb3200c8cf358"}]);
+for(const publicText of [observationsGuide,octoberSummaryArticle,travelCpiText,travelMarketText]){
+ assert.match(publicText,/支出を記録した月|家計簿に記録した月/);
+ assert.match(publicText,/出発月/);
+}
+assert.match(travelMarketText,/45\.6%増は参考値/);
+assert.doesNotMatch(octoberSummaryArticle,/対象をそろえた物価指数/);
 const coffeeReportLink='../artifacts/series/2026-10-16/coffee-05/report.md';
 assert.ok(fs.existsSync(path.resolve(root,'context',coffeeReportLink)));
 const coffeeSummary=octoberSummaryArticle.split('## 10月16日：')[1].split('## 10月18日：')[0].split('\n\n').find(p=>p.includes('2,494グラム'));
