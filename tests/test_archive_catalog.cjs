@@ -507,11 +507,13 @@ assert.deepEqual(archivedJewelrySales.editorial_later_revisions,[{
  date:'2026-11-24',previous_bytes:6016,previous_sha256:'dbf6978d9c736e3b68b7e1b670151d25c449fca368e723b54b18bf1ab11d08c9'
 },{
  date:'2026-11-24',previous_bytes:6748,previous_sha256:'ad684f6fb225221b458c960a670f7441978374abeef981e90cbb5d5b51d5f3cf'
-},{"date": "2026-12-03", "previous_bytes": 8122, "previous_sha256": "dfa1844481e22d4a76cb8f9ac85464a18bc5269a71c891790e1f75c17c012429"}]);
-assert.equal(archivedJewelrySales.sha256,'17206b5a06d393e41c8a692bd7c1e397be621c893356aff2df1b5d6e9916abad');
+},{"date": "2026-12-03", "previous_bytes": 8122, "previous_sha256": "dfa1844481e22d4a76cb8f9ac85464a18bc5269a71c891790e1f75c17c012429"},{"date": "2026-12-06", "previous_bytes": 6874, "previous_sha256": "17206b5a06d393e41c8a692bd7c1e397be621c893356aff2df1b5d6e9916abad"}]);
+assert.equal(archivedJewelrySales.sha256,'d48867de47729b95ccdb7b6dc65fcd4507fa273da7520e58b1cd73a6b823e4e7');
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedJewelrySales.path+')'));
 const jewelryText=fs.readFileSync(path.join(root,archivedJewelrySales.path),'utf8');
 for(const link of jewelryText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archivedJewelrySales.path),link[1])));
+for(const v of ['速報値です','販売単価の計算方法や販売個数が載っていません','26.4%','15.6%']) assert.ok(jewelryText.includes(v),v);
+assert.ok(!jewelryText.includes('商品当たりの販売単価'));
 const archiveTravelHousehold=catalog.files.find(e=>e.path==='artifacts/series/2026-10-19/household/report-ja.md');
 assert.deepEqual(archiveTravelHousehold.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 4337, "previous_sha256": "83f8b827f34c529dc85819d87db9472fad6fb4309187cd0900087c87d7fc1959"}]);
 assert.equal(archiveTravelHousehold.sha256,'e47c564c596f6053189ed293c6f3764a5ba1f471792e32a76d9d8c2b222f48db');
