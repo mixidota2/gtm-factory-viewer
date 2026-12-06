@@ -1700,8 +1700,8 @@
     },
     {
       "path": "historical/sector-evidence-inventory.md",
-      "bytes": 24244,
-      "sha256": "ff817cd0fc04ef4e26376ec799ba8c0919e5ee712be5c9656b7e26e934e8eed6",
+      "bytes": 25520,
+      "sha256": "07ad6e3e67b996b037eadfe94a4d7f9e7398602dabbbef2092641d86df23f4ab",
       "editorial_later_revisions": [
         {
           "date": "2026-12-07",
@@ -1712,6 +1712,11 @@
           "date": "2026-12-07",
           "previous_bytes": 22699,
           "previous_sha256": "2e32952bd4d30d3e3904fb07014f5f83388860d61ef81c43d130db7069086d54"
+        },
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 24244,
+          "previous_sha256": "ff817cd0fc04ef4e26376ec799ba8c0919e5ee712be5c9656b7e26e934e8eed6"
         }
       ]
     },
