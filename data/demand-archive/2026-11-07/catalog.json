@@ -1506,8 +1506,15 @@
     },
     {
       "path": "historical/household-findings-2026-10-08.md",
-      "bytes": 7797,
-      "sha256": "9274a282d6be69d25c8a0db55ea524e7519bcddfa888153bd29c61f32f201dd2"
+      "bytes": 8576,
+      "sha256": "ca6ee19e025221ef0b62f01aea3f296f0e4f6f5a0e011f3baa39cea664013d29",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 7797,
+          "previous_sha256": "9274a282d6be69d25c8a0db55ea524e7519bcddfa888153bd29c61f32f201dd2"
+        }
+      ]
     },
     {
       "path": "historical/interpretation-limitations.md",
@@ -1531,8 +1538,8 @@
     },
     {
       "path": "historical/markets/overview-rising-demand.md",
-      "bytes": 13591,
-      "sha256": "e5e850689c19ddb386bc85ba08f6d317617901e4aee3a737c1973aabaceede5e",
+      "bytes": 13030,
+      "sha256": "501867ba408448c9ff53e4996c6336b2f9bfcfe3f8fac6c4eef2d1ae32e18e79",
       "editorial_previous_sha256": "f09878212a79269a25669a5b1bab465f993194aeb506642c5aa532ca7f406678",
       "editorial_previous_bytes": 9980,
       "editorial_revision_date": "2026-11-18",
@@ -1541,6 +1548,11 @@
           "date": "2026-12-04",
           "previous_bytes": 10001,
           "previous_sha256": "06ed6e3a32f979b8386067f809b452be1ccb79d32101a37e877b9011d4d5cff1"
+        },
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 13591,
+          "previous_sha256": "e5e850689c19ddb386bc85ba08f6d317617901e4aee3a737c1973aabaceede5e"
         }
       ]
     },
@@ -1554,8 +1566,15 @@
     },
     {
       "path": "historical/research-findings-2026-09-27-to-10-08.md",
-      "bytes": 5231,
-      "sha256": "da32fa2129a5875286ea7979ba7df120b849a0a857aedaba2c1baecff269606b"
+      "bytes": 5914,
+      "sha256": "f383e6fa85395762bfaff7c99c8f57082528a1c0b49fd8a5dc728314cad63614",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 5231,
+          "previous_sha256": "da32fa2129a5875286ea7979ba7df120b849a0a857aedaba2c1baecff269606b"
+        }
+      ]
     },
     {
       "path": "historical/research-method.md",

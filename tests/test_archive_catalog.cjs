@@ -558,11 +558,11 @@ for(const marker of ['計299件','10月8日と16〜29日の15日','連続観測�
 
 const octoberOverview=catalog.files.find(e=>e.path==='historical/markets/overview-rising-demand.md');
 assert.equal(octoberOverview.editorial_previous_sha256,'f09878212a79269a25669a5b1bab465f993194aeb506642c5aa532ca7f406678');
-assert.deepEqual(octoberOverview.editorial_later_revisions,[{date:'2026-12-04',previous_bytes:10001,previous_sha256:'06ed6e3a32f979b8386067f809b452be1ccb79d32101a37e877b9011d4d5cff1'}]);
+assert.deepEqual(octoberOverview.editorial_later_revisions,[{date:'2026-12-04',previous_bytes:10001,previous_sha256:'06ed6e3a32f979b8386067f809b452be1ccb79d32101a37e877b9011d4d5cff1'},{date:'2026-12-06',previous_bytes:13591,previous_sha256:'e5e850689c19ddb386bc85ba08f6d317617901e4aee3a737c1973aabaceede5e'}]);
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+octoberOverview.path+')'));
 const overviewText=fs.readFileSync(path.join(root,octoberOverview.path),'utf8');
 for(const link of overviewText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(octoberOverview.path),link[1])),link[1]);
-for(const marker of ['短い動画を見た時間ではありません','同じ世帯が窓口からネットへ切り替えたとも判断しません','見逃し配信だけの割合ではありません','月平均393.75円','支払いは横ばい']) assert.ok(overviewText.includes(marker),marker);
+for(const marker of ['利用率は視聴時間ではなく','コンビニなどで払った分も含む','二つの調査では保険の範囲がそろうとは確認できず','12,854円から13,457円へ4.7%増えました','保険全体」の合計ではありません','見逃し配信だけの利用率ではありません','月平均393.75円','支払いは横ばい']) assert.ok(overviewText.includes(marker),marker);
 
 const archiveHome=fs.readFileSync(path.join(root,'README.md'),'utf8');
 const navigationGroups=[
@@ -635,6 +635,7 @@ for(const detail of ['現在のApp Store順位や求人状況ではありませ�
 }
 
 const householdCompanion=catalog.files.find(e=>e.path==='historical/household-findings-2026-10-08.md');
+assert.deepEqual(householdCompanion.editorial_later_revisions,[{date:'2026-12-06',previous_bytes:7797,previous_sha256:'9274a282d6be69d25c8a0db55ea524e7519bcddfa888153bd29c61f32f201dd2'}]);
 const householdOriginalPath='historical/household-findings-2026-10-08.json';
 const householdOriginal=catalog.files.find(e=>e.path===householdOriginalPath);
 assert.equal(householdOriginal.sha256,'81d0648e2df316093cb5280ee8d6a9c60ea9d635ad22598193d8a4000a8efff4');
@@ -646,7 +647,7 @@ for(const link of householdCompanionText.matchAll(/]\((?!https?:)([^)]+)\)/g)){
 }
 const householdSource=JSON.parse(fs.readFileSync(path.join(root,householdOriginalPath),'utf8'));
 for(const id of Object.values(householdSource.source_identifiers)) assert.ok(householdCompanionText.includes(id),id);
-for(const marker of ['12,854円','13,457円','購入量は35%増','購入量は39%増','発泡酒32%減、焼酎15%減','5.5%少なく','約31%増','約3%減','80.6%','76.2%','宿泊で16%','パック旅行で18%','32%を利用回数の増加率には使いません','全国539万人','4〜5倍','1日に約30件、7日分','所在不明']){
+for(const marker of ['12,854.42円','13,457円','購入量も35%増','購入量は39%増','発泡酒の32%減と焼酎の15%減','5.5%少なく','約31%増','約3%減','80.6%','76.2%','宿泊で16%','パック旅行で18%','32%を利用回数の伸び率には使いません','全国で539万人','4〜5倍','1日約30件を7日間','そのまま再実行できる状態ではありません','コンビニなどで支払った場合も入ります','総務省が公表する保険の総額ではありません','161,689円から2025年8月〜2026年7月の159,846円']){
  assert.ok(householdCompanionText.includes(marker),marker);
 }
 
@@ -670,6 +671,7 @@ for(const marker of ['2024年12月','リンク係数','事業従事者数','比�
 
 const researchMemoPath='historical/research-findings-2026-09-27-to-10-08.json';
 const researchArticlePath='historical/research-findings-2026-09-27-to-10-08.md';
+assert.deepEqual(catalog.files.find(e=>e.path===researchArticlePath).editorial_later_revisions,[{date:'2026-12-06',previous_bytes:5231,previous_sha256:'da32fa2129a5875286ea7979ba7df120b849a0a857aedaba2c1baecff269606b'}]);
 assert.equal(catalog.files.find(e=>e.path===researchMemoPath).sha256,"4be632263983eccf40d16ebf4fe87690cefc79daf3498ca52035244c365f2956");
 assert.ok(archiveHome.includes(']('+researchArticlePath+')'));
 const researchArticle=fs.readFileSync(path.join(root,researchArticlePath),'utf8');
@@ -679,7 +681,7 @@ assert.ok(researchArticle.includes(']('+path.basename(researchMemoPath)+')'));
 for(const link of researchArticle.matchAll(/]\((?!https?:)([^)]+)\)/g)){
  assert.ok(fs.existsSync(path.resolve(root,path.dirname(researchArticlePath),link[1])),link[1]);
 }
-for(const marker of ['1.5ポイント','75%','70%','14.9%から36.7%','36.1%から54.8%','581円から2025年の1,262円','15.2%','12,854円から2025年の13,457円','1.1%減','20分の1から10分の1','10.1%を年平均の比率としては使いません','約1割減','4資料には事業計画名がありませんでした']){
+for(const marker of ['1.5ポイント','75%','70%','14.9%から36.7%','36.1%から54.8%','581円から2025年の1,262円','15.2%を計算した期間','12,854.42円から13,457円','1.14%減','割合は求めません','コンビニなどで支払った場合も含みます','約1割減','資料4点には、事業計画名が載っていませんでした']){
  assert.ok(researchArticle.includes(marker),marker);
 }
 
