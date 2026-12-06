@@ -1599,8 +1599,15 @@
     },
     {
       "path": "historical/cross-sector-findings-2026-10-08.md",
-      "bytes": 6715,
-      "sha256": "a4ea0d9e8929e5438fad18be62fda80746d7e43087995809a92b126a58e18cc2"
+      "bytes": 7466,
+      "sha256": "85d775f806dbf788f3fabd8e9b76dbd477fb2723dbeca71ddade30426a3a0bb3",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 6715,
+          "previous_sha256": "a4ea0d9e8929e5438fad18be62fda80746d7e43087995809a92b126a58e18cc2"
+        }
+      ]
     },
     {
       "path": "historical/household-findings-2026-10-08.json",
