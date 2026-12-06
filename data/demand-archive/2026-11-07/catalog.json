@@ -425,8 +425,8 @@
     },
     {
       "path": "artifacts/series/2026-10-18/report-ja.md",
-      "bytes": 6908,
-      "sha256": "ad65ddbee8123b75a6c03ef8de0c3d23bf8cdeba51cb9de617b345f0b601aa2b",
+      "bytes": 7851,
+      "sha256": "2282bd379c89c9970f4eddf0090afdd540412875782af6d48bd697c19fc6eaf5",
       "editorial_previous_sha256": "2cd99487335c1cdacb292d47fb94f7a4b56b1478baa3f75c2dc041a0068a84a8",
       "editorial_previous_bytes": 5640,
       "editorial_revision_date": "2026-11-18",
@@ -435,6 +435,11 @@
           "date": "2026-12-04",
           "previous_bytes": 5652,
           "previous_sha256": "f0f030b50dced7ef2c90fcebde740c08c726917e0ebc057ba6b02a4c9ff8e17f"
+        },
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 6908,
+          "previous_sha256": "ad65ddbee8123b75a6c03ef8de0c3d23bf8cdeba51cb9de617b345f0b601aa2b"
         }
       ]
     },
@@ -525,8 +530,8 @@
     },
     {
       "path": "artifacts/series/2026-10-20/people/report-ja.md",
-      "bytes": 8168,
-      "sha256": "a704383ceac7263603037876b402c90bf580b7a07a65f471076677ed2a7de72d",
+      "bytes": 8249,
+      "sha256": "dbc9f1020aed69e55f401e1d47aa9905cab91dbfbf40200c8da287becb032e46",
       "editorial_previous_sha256": "02d3dbc8bb857810606caa772c681429f1c54daacedd4acfbc97b0ed2c14416a",
       "editorial_previous_bytes": 5940,
       "editorial_revision_date": "2026-11-18",
@@ -535,6 +540,11 @@
           "date": "2026-12-03",
           "previous_bytes": 5946,
           "previous_sha256": "67e7e576e89c4a55e8e22fb2161308e4606db04a738f2815acd445e57577bd0f"
+        },
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 8168,
+          "previous_sha256": "a704383ceac7263603037876b402c90bf580b7a07a65f471076677ed2a7de72d"
         }
       ]
     },
@@ -590,8 +600,8 @@
     },
     {
       "path": "artifacts/series/2026-10-21/report-ja.md",
-      "bytes": 8178,
-      "sha256": "d43882c83dd291406bf3d7e630810712c9e68406903a0c6d1ab2edf91a123add",
+      "bytes": 8334,
+      "sha256": "8a044caa7a03bf7c864590e85524bde3b982b482621108450ce47407951facfd",
       "editorial_previous_sha256": "72a00dd537446736357930ed2faa5cea858212fb55602c97ef0c35148dfadf13",
       "editorial_previous_bytes": 7504,
       "editorial_revision_date": "2026-11-18",
@@ -600,6 +610,11 @@
           "date": "2026-12-04",
           "previous_bytes": 7501,
           "previous_sha256": "94f338414b79f74d4eda584f60d49a670cbf9d59aa7d3c6576e2eb3be4fd6b58"
+        },
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 8178,
+          "previous_sha256": "d43882c83dd291406bf3d7e630810712c9e68406903a0c6d1ab2edf91a123add"
         }
       ]
     },
@@ -875,8 +890,8 @@
     },
     {
       "path": "artifacts/series/2026-10-27/people/report-ja.md",
-      "bytes": 4855,
-      "sha256": "09d82ccc151adbeb6587756c79ae0920749d1943387164eb5ec5040ee7c02bb6",
+      "bytes": 4978,
+      "sha256": "45ec452fbd5f29b5b528d36eb39c3f72bfdee2fbb371acff2262971e7c52ce45",
       "editorial_previous_sha256": "5e5b526b75671aeffed0d026995a5f71ffd2f32ddee6c1046054ece400b0c3bb",
       "editorial_previous_bytes": 3120,
       "editorial_revision_date": "2026-11-18",
@@ -885,6 +900,11 @@
           "date": "2026-12-05",
           "previous_bytes": 3132,
           "previous_sha256": "a173dfdbe4bca91f8c0a232c5e4f1a20cfe465b80fbc9176e0083969cf2c27db"
+        },
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 4855,
+          "previous_sha256": "09d82ccc151adbeb6587756c79ae0920749d1943387164eb5ec5040ee7c02bb6"
         }
       ]
     },
@@ -976,8 +996,8 @@
     },
     {
       "path": "artifacts/series/2026-10-28/people/expanded/report-ja.md",
-      "bytes": 5679,
-      "sha256": "11e7d5204583b6067f5c2491a944b7353a92d10272b02caadeb6a214298fb770",
+      "bytes": 5790,
+      "sha256": "2cbee648064613af10a2bc494186cc4dbbecc3375df6ae5edbd00b1f3e5a66a9",
       "editorial_previous_sha256": "f9c9190e87081e2013666c07d655c36b4cac168e12c9c42f9a20af2cfcef0dbf",
       "editorial_previous_bytes": 4320,
       "editorial_revision_date": "2026-11-18",
@@ -986,6 +1006,11 @@
           "date": "2026-12-05",
           "previous_bytes": 4353,
           "previous_sha256": "2383993dd405601525b354a8e2f75c2022f1310deb9dec7bdd0fa212753a020e"
+        },
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 5679,
+          "previous_sha256": "11e7d5204583b6067f5c2491a944b7353a92d10272b02caadeb6a214298fb770"
         }
       ]
     },
@@ -1455,8 +1480,8 @@
     },
     {
       "path": "context/observations-guide.md",
-      "bytes": 18313,
-      "sha256": "3cc74583d0492d66bfeac07fe2fc0f2f01a767161ec1d163aafa7e99acd0cdc1",
+      "bytes": 18543,
+      "sha256": "637b916af8e7d850571ab3e54e526b185718249258ffa9fa74513349d34fd285",
       "editorial_later_revisions": [
         {
           "date": "2026-12-06",
@@ -1472,6 +1497,11 @@
           "date": "2026-12-06",
           "previous_bytes": 18199,
           "previous_sha256": "0319f888a66c35f8b6443c350d5428286e8687b9af40cd6c0e5cddcbddb9d970"
+        },
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 18313,
+          "previous_sha256": "3cc74583d0492d66bfeac07fe2fc0f2f01a767161ec1d163aafa7e99acd0cdc1"
         }
       ]
     },
@@ -1537,8 +1567,15 @@
     },
     {
       "path": "context/search-findings-guide.md",
-      "bytes": 10283,
-      "sha256": "9c64178c9b107d1608318a249fbd5ace68621be5017cd3ea3564dea971d5100d"
+      "bytes": 10442,
+      "sha256": "c25457eab938b4d739c3428cbbb300b7186b56b03baf99bb32362532a3bd51b4",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 10283,
+          "previous_sha256": "9c64178c9b107d1608318a249fbd5ace68621be5017cd3ea3564dea971d5100d"
+        }
+      ]
     },
     {
       "path": "historical/artifacts/series/app-ranks/2026-10-08.json",
