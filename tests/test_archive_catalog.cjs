@@ -100,6 +100,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16003, "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16175, "previous_sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16407, "previous_sha256": "dc06072c9a19cc07263576ff38c8a7cac5bde8e8558ba3f816248ca81239e84b"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16561, "previous_sha256": "798ccdebf11d88de76efb43d305f564c04f8432a21d717912dbf1075c57425bd"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -292,6 +293,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16003, "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16175, "previous_sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16407, "previous_sha256": "dc06072c9a19cc07263576ff38c8a7cac5bde8e8558ba3f816248ca81239e84b"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16561, "previous_sha256": "798ccdebf11d88de76efb43d305f564c04f8432a21d717912dbf1075c57425bd"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -336,6 +338,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16003, "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16175, "previous_sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16407, "previous_sha256": "dc06072c9a19cc07263576ff38c8a7cac5bde8e8558ba3f816248ca81239e84b"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16561, "previous_sha256": "798ccdebf11d88de76efb43d305f564c04f8432a21d717912dbf1075c57425bd"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -434,8 +437,18 @@ assert.equal(archivedTravelCpi.editorial_previous_sha256,'545c123ed89ff30332cf64
 assert.equal(archivedTravelCpi.editorial_previous_bytes,2358);
 assert.deepEqual(archivedTravelCpi.editorial_later_revisions,[{
  date:'2026-11-24',previous_bytes:2373,previous_sha256:'b4c2722e0a34bf4c5f2afabded6eb1ece7703bfa0da6d390cb57decbfd70cfc7'
-}]);
-assert.equal(archivedTravelCpi.sha256,'d982f0bba262d92abe8801a256f3ee1866ac9fef375c943dde24d6ba2e12f294');
+},{date:'2026-12-06',previous_bytes:2995,previous_sha256:'d982f0bba262d92abe8801a256f3ee1866ac9fef375c943dde24d6ba2e12f294'}]);
+assert.equal(archivedTravelCpi.sha256,'ba19048ff538657932ea53009af06bd2a340b688ba42e3f83097f4deabf1f956');
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedTravelCpi.path+')'));
+const travelCpiText=fs.readFileSync(path.join(root,archivedTravelCpi.path),'utf8');
+for(const link of travelCpiText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archivedTravelCpi.path),link[1])),link[1]);
+const travelCpi=JSON.parse(fs.readFileSync(path.join(root,'context','observations-1.json'),'utf8'))["new_observations"].find(x=>x.id==='2026-10-19-foreign-package-cpi-completed');
+const [cpiBefore,cpiAfter]=travelCpi.real_proxy_yen;
+assert.equal(((cpiAfter/cpiBefore-1)*100).toFixed(4),'45.5678');
+assert.equal(((Number(cpiAfter.toFixed(4))/Number(cpiBefore.toFixed(4))-1)*100).toFixed(4),'45.5677');
+assert.equal(((13386/9238-1)*100).toFixed(4),'44.9015');
+for(const marker of ['9,238円','13,386円','9,053.5901円','13,179.1074円','44.9015%','45.5678%','9月99.6、10月101.1、11月99.4、12月112.6','丸める前','旅行した人数や回数の比較ではありません']) assert.ok(travelCpiText.includes(marker),marker);
+
 const archivedHousingOrders=catalog.files.find(e=>e.path==='artifacts/series/2026-10-29/sellers/expanded/report-ja.md');
 assert.equal(archivedHousingOrders.editorial_previous_sha256,'92fdf30ed4d7a493a1151a8c8ddced0884db9bb6b855952546ade7db3e069fab');
 assert.equal(archivedHousingOrders.editorial_previous_bytes,3647);
