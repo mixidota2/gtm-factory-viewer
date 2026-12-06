@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'f183591544f07f1edde9362f23d82fdec3ba5d04cc6025fa58953e82878422f9','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'4d0ed269a443a74db26c9013488e444ac83e523c78ea40a1346f3148328de758','Combined candidate moved; regenerate and independently review expected content');
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
@@ -81,7 +81,7 @@ module.exports=function(candidate){
   for(const f of figures)assert(JSON.stringify(t).includes(f),id+' '+f);
  }
  assert(only('1').limits.includes('短い動画だけ')&&only('2').text.includes('送受信したかは分かりません'));
- assert(only('3').limits.includes('別の調査')&&only('4').text.includes('世帯数や新規契約数ではありません'));
+ assert(only('3').limits.includes('二つの調査')&&only('4').text.includes('世帯数や新規契約数ではありません'));
  const insurance=only('3');
  assert.equal(insurance.title,insurance.label);
  assert(insurance.text.includes('コンビニなどで支払った場合も含みます'));
@@ -96,7 +96,9 @@ module.exports=function(candidate){
   assert.equal(claim.verification.checked_this_pass,field==='text');
   if(field==='text'){
    for(const year of ['2019','2025'])assert(claim.source_urls.includes('https://www.stat.go.jp/data/joukyou/'+year+'ar/gaikyou/pdf/gk01.pdf#page=2'));
-   assert(claim.verification.unread.includes('原表から全体の金額を再集計したわけではありません'));
+   assert(claim.verification.unread.includes('公式の保険合計ではありません'));
+   assert(claim.source_locators.exact_primary_page.includes('429・757・758・759・95X・952'));
+   for(const id of ['000040270655','000040409801'])assert(claim.source_urls.some(x=>x.endsWith('statInfId='+id)));
   }
  }
  assert(only('5').limits.includes('重複を除いた利用者'));

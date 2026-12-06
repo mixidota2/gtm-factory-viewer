@@ -1511,8 +1511,8 @@
     },
     {
       "path": "historical/interpretation-limitations.md",
-      "bytes": 3332,
-      "sha256": "1308708fcc81cfc67244c992ca17c1a0048ec9dd0757c3f298ff35e3b62853da",
+      "bytes": 3778,
+      "sha256": "727b5225b72e2251fbb82137b54ba4b355a49bc2eb785683f4fa7d5892820197",
       "editorial_previous_sha256": "d716ac646736f355535993f5808f47390d2a39039ca309d76c019b8b000fa44a",
       "editorial_previous_bytes": 2145,
       "editorial_revision_date": "2026-11-18",
