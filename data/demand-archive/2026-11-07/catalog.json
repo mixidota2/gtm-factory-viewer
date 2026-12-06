@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 17334,
-      "sha256": "3149f9f9dafe59498f67054f23828fff53b438938a69f3b2b331bd211c0900c0",
+      "bytes": 17385,
+      "sha256": "29bab64ee4a4e7329bafcb82733ac6dbf98fcd1757b79fc6de6a194ee0d2ff94",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -240,6 +240,11 @@
           "date": "2026-12-06",
           "previous_bytes": 17256,
           "previous_sha256": "b7fed84af9f6a4883358ee8cca8b54ef92e4ab95160b38c4601632ef388c9f2f"
+        },
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 17334,
+          "previous_sha256": "3149f9f9dafe59498f67054f23828fff53b438938a69f3b2b331bd211c0900c0"
         }
       ]
     },
@@ -590,8 +595,8 @@
     },
     {
       "path": "artifacts/series/2026-10-22/household/report-ja.md",
-      "bytes": 9702,
-      "sha256": "6be44c7a7575e640caeb90053299d295f6902d62aa9b2237f385cce7b383bed8",
+      "bytes": 10588,
+      "sha256": "23adfc394b48a4c0ecc284d03a10b5b2ddc356c7c66f490b3d06bcec78ea0fac",
       "editorial_previous_sha256": "bf61efdd71ab85a91db5e3f04437c9b30b34a62cc7ee16ddf93bb6491008e317",
       "editorial_previous_bytes": 7629,
       "editorial_revision_date": "2026-11-18",
@@ -605,6 +610,11 @@
           "date": "2026-12-05",
           "previous_bytes": 8601,
           "previous_sha256": "2a7f47f0cf4b27f041cfaa90b62fac57cfc08bbaf3d9884c704bba34cfa38981"
+        },
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 9702,
+          "previous_sha256": "6be44c7a7575e640caeb90053299d295f6902d62aa9b2237f385cce7b383bed8"
         }
       ]
     },

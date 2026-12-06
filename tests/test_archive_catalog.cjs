@@ -124,6 +124,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16990, "previous_sha256": "42a325fe2fb72190f4ec52f219cf7fff2a750f3de24ca1713020d7acf0dedc75"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17252, "previous_sha256": "3e40005f13fd0f4e094a261093f6b15f97731ca624c883c26b6183522bd37d79"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17256, "previous_sha256": "b7fed84af9f6a4883358ee8cca8b54ef92e4ab95160b38c4601632ef388c9f2f"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17334, "previous_sha256": "3149f9f9dafe59498f67054f23828fff53b438938a69f3b2b331bd211c0900c0"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -327,6 +328,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16990, "previous_sha256": "42a325fe2fb72190f4ec52f219cf7fff2a750f3de24ca1713020d7acf0dedc75"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17252, "previous_sha256": "3e40005f13fd0f4e094a261093f6b15f97731ca624c883c26b6183522bd37d79"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17256, "previous_sha256": "b7fed84af9f6a4883358ee8cca8b54ef92e4ab95160b38c4601632ef388c9f2f"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17334, "previous_sha256": "3149f9f9dafe59498f67054f23828fff53b438938a69f3b2b331bd211c0900c0"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -376,6 +378,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16990, "previous_sha256": "42a325fe2fb72190f4ec52f219cf7fff2a750f3de24ca1713020d7acf0dedc75"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17252, "previous_sha256": "3e40005f13fd0f4e094a261093f6b15f97731ca624c883c26b6183522bd37d79"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17256, "previous_sha256": "b7fed84af9f6a4883358ee8cca8b54ef92e4ab95160b38c4601632ef388c9f2f"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17334, "previous_sha256": "3149f9f9dafe59498f67054f23828fff53b438938a69f3b2b331bd211c0900c0"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -463,12 +466,13 @@ assert.equal(archivedMicrowave.editorial_previous_sha256,'bf61efdd71ab85a91db5e3
 assert.equal(archivedMicrowave.editorial_previous_bytes,7629);
 assert.deepEqual(archivedMicrowave.editorial_later_revisions,[{
  date:'2026-11-24',previous_bytes:7635,previous_sha256:'b3efc1168394b314524c1ae2fe0d5281a87f7f87aa30ace23aaecf006bcfeb30'
-},{date:'2026-12-05',previous_bytes:8601,previous_sha256:'2a7f47f0cf4b27f041cfaa90b62fac57cfc08bbaf3d9884c704bba34cfa38981'}]);
-assert.equal(archivedMicrowave.sha256,'6be44c7a7575e640caeb90053299d295f6902d62aa9b2237f385cce7b383bed8');
+},{date:'2026-12-05',previous_bytes:8601,previous_sha256:'2a7f47f0cf4b27f041cfaa90b62fac57cfc08bbaf3d9884c704bba34cfa38981'
+},{date:'2026-12-06',previous_bytes:9702,previous_sha256:'6be44c7a7575e640caeb90053299d295f6902d62aa9b2237f385cce7b383bed8'}]);
+assert.equal(archivedMicrowave.sha256,'23adfc394b48a4c0ecc284d03a10b5b2ddc356c7c66f490b3d06bcec78ea0fac');
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedMicrowave.path+')'));
 const microwaveText=fs.readFileSync(path.join(root,archivedMicrowave.path),'utf8');
 for(const link of microwaveText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archivedMicrowave.path),link[1])));
-for(const marker of ['0.048台から0.055台','0.010台から0.009台','100.825から99.150','収録していない']) assert.ok(microwaveText.includes(marker),marker);
+for(const marker of ['0.048台から0.055台','0.010台から0.009台','100.825から99.150','最大0.006台','最大0.0015台','丸める前も','収録していない']) assert.ok(microwaveText.includes(marker),marker);
 const archivedTravelCpi=catalog.files.find(e=>e.path==='artifacts/series/2026-10-19/cpi05/report.md');
 assert.equal(archivedTravelCpi.editorial_previous_sha256,'545c123ed89ff30332cf643da896b76e3fa2acdde216ff2c8f5233279df662e0');
 assert.equal(archivedTravelCpi.editorial_previous_bytes,2358);
