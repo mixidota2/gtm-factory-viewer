@@ -270,8 +270,8 @@
     },
     {
       "path": "artifacts/series/2026-10-16/household-report.md",
-      "bytes": 8061,
-      "sha256": "dc0058cf20b96b60cf5a4675fcb3f5837bf73d29b6009282d183d6c12270b234",
+      "bytes": 7916,
+      "sha256": "d38661082137da1a1210de16ce2d4f1535a49851c2e5d4a02f226f27e4a2f2e3",
       "editorial_previous_sha256": "f81c27a7ba7e3bd9d3d546d41308c6067c6fed5cae3648b530eefd46b5469597",
       "editorial_previous_bytes": 6292,
       "editorial_revision_date": "2026-11-18",
