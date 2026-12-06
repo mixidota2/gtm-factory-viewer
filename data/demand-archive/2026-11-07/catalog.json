@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 16785,
-      "sha256": "1d979abb07f3aed31e6c40731305fc2ef057bdb20ca9e26a43136fd988032254",
+      "bytes": 16990,
+      "sha256": "42a325fe2fb72190f4ec52f219cf7fff2a750f3de24ca1713020d7acf0dedc75",
       "editorial_previous_sha256": "dfd8e449d7d037c25341ec7772d6ae1ca2d0ef08c0901cb2dc01af33f9add0b4",
       "editorial_previous_bytes": 4862,
       "editorial_revision_date": "2026-11-18",
@@ -220,13 +220,18 @@
           "date": "2026-12-06",
           "previous_bytes": 16561,
           "previous_sha256": "798ccdebf11d88de76efb43d305f564c04f8432a21d717912dbf1075c57425bd"
+        },
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 16785,
+          "previous_sha256": "1d979abb07f3aed31e6c40731305fc2ef057bdb20ca9e26a43136fd988032254"
         }
       ]
     },
     {
       "path": "artifacts/series/2026-10-16/coffee-05/report.md",
-      "bytes": 3766,
-      "sha256": "c5477e1b670bd523e63045c7058cde1836e746b247aeec04315fd06a58c5024d",
+      "bytes": 3645,
+      "sha256": "c63b729aca7110f2dae893effeb7e895783fa718779cadf33c27995f41c38ff9",
       "editorial_previous_sha256": "a3c5f2cb13e79ff4865403fb074f39e00b35d6e380067a56933b806d5af886d4",
       "editorial_previous_bytes": 2737,
       "editorial_revision_date": "2026-11-18",
@@ -235,6 +240,11 @@
           "date": "2026-11-23",
           "previous_bytes": 2824,
           "previous_sha256": "44e59586b0623fc668a3b448036ff02230253247b98a992b573b17b4b4cdfea2"
+        },
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 3766,
+          "previous_sha256": "c5477e1b670bd523e63045c7058cde1836e746b247aeec04315fd06a58c5024d"
         }
       ]
     },
