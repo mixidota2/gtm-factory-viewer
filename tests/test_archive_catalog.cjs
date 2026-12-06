@@ -99,6 +99,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15803, "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16003, "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16175, "previous_sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16407, "previous_sha256": "dc06072c9a19cc07263576ff38c8a7cac5bde8e8558ba3f816248ca81239e84b"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -290,6 +291,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15803, "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16003, "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16175, "previous_sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16407, "previous_sha256": "dc06072c9a19cc07263576ff38c8a7cac5bde8e8558ba3f816248ca81239e84b"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -333,6 +335,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 15803, "previous_sha256": "10ee66b8e090530fa3bbc4add1c76c644422eff643dc5cebc302d36f9ed7cc62"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16003, "previous_sha256": "1b82f24ca94fa7a421c973c588930a587c72ec80c782a10402ede73d4681cbfa"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16175, "previous_sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16407, "previous_sha256": "dc06072c9a19cc07263576ff38c8a7cac5bde8e8558ba3f816248ca81239e84b"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -408,8 +411,13 @@ assert.equal(archivedAirConditioning.editorial_previous_sha256,'740640d6ae0ddca9
 assert.equal(archivedAirConditioning.editorial_previous_bytes,4802);
 assert.deepEqual(archivedAirConditioning.editorial_later_revisions,[{
  date:'2026-11-24',previous_bytes:4844,previous_sha256:'a06e12a1334cec456dea02de67e5cb0a99e12b34894f04e511fac8085716f0ff'
-}]);
-assert.equal(archivedAirConditioning.sha256,'65a10c3dc4636f900ce0b3e943ebfc5c1fc3c8d69332abbab339add80498193b');
+},{date:'2026-12-06',previous_bytes:5922,previous_sha256:'65a10c3dc4636f900ce0b3e943ebfc5c1fc3c8d69332abbab339add80498193b'}]);
+assert.equal(archivedAirConditioning.sha256,'d1776b84f50da2c62243365bde4c6d90aa19a13c37096b316a069a20c324a4d0');
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedAirConditioning.path+')'));
+const dailyAirconText=fs.readFileSync(path.join(root,archivedAirConditioning.path),'utf8');
+for(const link of dailyAirconText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,'reports',link[1])),link[1]);
+for(const marker of ['前年同期より約16%増えました','6〜8月だけでは約15%減','15,528円','19,324円','0.108台から0.125台','0.053台から0.045台','25.5%増','35.3%減','累計12日分','連続では11日分','現在の画面や動作を確認した結果ではありません']) assert.ok(dailyAirconText.includes(marker),marker);
+
 const archivedMicrowave=catalog.files.find(e=>e.path==='artifacts/series/2026-10-22/household/report-ja.md');
 assert.equal(archivedMicrowave.editorial_previous_sha256,'bf61efdd71ab85a91db5e3f04437c9b30b34a62cc7ee16ddf93bb6491008e317');
 assert.equal(archivedMicrowave.editorial_previous_bytes,7629);
