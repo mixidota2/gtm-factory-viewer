@@ -60,7 +60,7 @@
 
 ### 求人・就職
 
-職業別に新規求人と有効求人の順位を保存し、就職件数や求職者数も月ごとに比べました。[機械組立と保安の記事](artifacts/series/2026-10-31/people/expanded/report-ja.md)では、ハローワークの求人が回復したことと、採用の難しさを分けて考えます。[9月求人の集計](artifacts/series/2026-10-31/people/expanded/jobs-analysis.json)と[旧分類・新分類の月次比較](artifacts/series/2026-11-01/jobs-overlap.json)も確認できます。
+職業別に新規求人と有効求人の順位を保存し、就職件数や求職者数も月ごとに比べました。[機械組立と保安の記事](artifacts/series/2026-10-31/people/expanded/report-ja.md)では、ハローワークの求人が回復したことと、採用の難しさを分けて考えます。[9月求人の集計](artifacts/series/2026-10-31/people/expanded/jobs-analysis.json)と[旧分類・新分類の月次比較](artifacts/series/2026-11-01/jobs-overlap-guide.md)も確認できます。
 
 二つの分類が重なる2022年度は、10系列の月次値が一致しました。ただし、その結果だけでは2019年まで同じ分類としてつなげられません。初めに行った年平均だけの検証と、後で追加した月次検証は別です。
 

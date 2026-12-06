@@ -115,6 +115,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16561, "previous_sha256": "798ccdebf11d88de76efb43d305f564c04f8432a21d717912dbf1075c57425bd"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16785, "previous_sha256": "1d979abb07f3aed31e6c40731305fc2ef057bdb20ca9e26a43136fd988032254"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16990, "previous_sha256": "42a325fe2fb72190f4ec52f219cf7fff2a750f3de24ca1713020d7acf0dedc75"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17252, "previous_sha256": "3e40005f13fd0f4e094a261093f6b15f97731ca624c883c26b6183522bd37d79"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -310,6 +311,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16561, "previous_sha256": "798ccdebf11d88de76efb43d305f564c04f8432a21d717912dbf1075c57425bd"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16785, "previous_sha256": "1d979abb07f3aed31e6c40731305fc2ef057bdb20ca9e26a43136fd988032254"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16990, "previous_sha256": "42a325fe2fb72190f4ec52f219cf7fff2a750f3de24ca1713020d7acf0dedc75"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17252, "previous_sha256": "3e40005f13fd0f4e094a261093f6b15f97731ca624c883c26b6183522bd37d79"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -357,6 +359,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16561, "previous_sha256": "798ccdebf11d88de76efb43d305f564c04f8432a21d717912dbf1075c57425bd"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16785, "previous_sha256": "1d979abb07f3aed31e6c40731305fc2ef057bdb20ca9e26a43136fd988032254"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16990, "previous_sha256": "42a325fe2fb72190f4ec52f219cf7fff2a750f3de24ca1713020d7acf0dedc75"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17252, "previous_sha256": "3e40005f13fd0f4e094a261093f6b15f97731ca624c883c26b6183522bd37d79"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -847,3 +850,22 @@ assert.equal(((11088/8696-1)*100).toFixed(1),'27.5');
 assert.equal(((2501/2494-1)*100).toFixed(2),'0.28');
 assert.equal(((270238/266016-1)*100).toFixed(1),'1.6');
 for(const marker of ['27.5%増','0.28%増','8,696円','11,088円','2,494グラム','2,501グラム','348.68円','443.34円','270,238トン','266,016トン','1.6%増','生豆に換算','2026年1〜8月','対象・期間をそろえた販売数量']) assert.ok(coffeeReader.includes(marker),marker);
+const overlapOriginal='artifacts/series/2026-11-01/jobs-overlap.json';
+const overlapGuide='artifacts/series/2026-11-01/jobs-overlap-guide.md';
+const overlapBytes=fs.readFileSync(path.join(root,overlapOriginal));
+assert.equal(crypto.createHash('sha256').update(overlapBytes).digest('hex'),'d35eed748c59380fb21ded5202cbce2c0444061c1c39a30865bd5aab5879d7e8');
+assert.ok(seen.has(overlapGuide));
+assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+overlapGuide+')'));
+const overlap=JSON.parse(overlapBytes).monthly_update.comparison;
+assert.equal(overlap.classification_bridge_proven,false);
+assert.equal(overlap.growth_promoted,false);
+assert.equal(new Set(overlap.rows.map(r=>[r.occupation,r.metric,r.month].join(':'))).size,120);
+assert.equal(overlap.rows.length,120);
+for(const row of overlap.rows){
+ assert.equal(row.old_value,row.current_value);
+ assert.equal(row.old_value,Number(row.current_openxml_value));
+ assert.equal(row.difference,0);
+}
+const overlapText=fs.readFileSync(path.join(root,overlapGuide),'utf8');
+for(const marker of ['2022年4月〜2023年3月','2職業×5指標×12か月の120組','120組すべてで差が0','EN50と新表のI50でどちらも9,378','2019年まで同じ分類でつなげられるか分かりません']) assert.ok(overlapText.includes(marker),marker);
+for(const link of overlapText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.statSync(path.resolve(root,path.dirname(overlapGuide),link[1])).isFile());
