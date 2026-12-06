@@ -1388,8 +1388,15 @@
     },
     {
       "path": "context/observations-guide.md",
-      "bytes": 17319,
-      "sha256": "e2a48377acee1066dbeaca1dbfd2317e98072fa348cf5a14709b19c60511922d"
+      "bytes": 17968,
+      "sha256": "0882dc508cbde26e2e0aa37c02c392436e40913637e79399024703b0b160ab1f",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 17319,
+          "previous_sha256": "e2a48377acee1066dbeaca1dbfd2317e98072fa348cf5a14709b19c60511922d"
+        }
+      ]
     },
     {
       "path": "context/release-calendar-1.json",
