@@ -709,6 +709,14 @@ const inventoryReaderPath='historical/sector-evidence-inventory.md';
 assert.equal(catalog.files.find(e=>e.path===inventorySourcePath).sha256,"3719174ba33139ae74fa978933e5066e4e25bc98a2c03d1b231bcc642bfe804d");
 for(const target of [inventorySourcePath,inventoryReaderPath]) assert.ok(archiveHome.includes(']('+target+')'));
 const inventoryArticle=fs.readFileSync(path.join(root,inventoryReaderPath),'utf8');
+assert.deepEqual(catalog.files.find(e=>e.path===inventoryReaderPath).editorial_later_revisions,[{"date": "2026-12-07", "previous_bytes": 21481, "previous_sha256": "65b13342176c6a2fd4468553404622cbb4a1df976f2d538fa7ed19799a90ac24"}]);
+const logisticsInventory = inventoryArticle.split('### 9. 物流\n', 2)[1].split('### 10. 人事・労務', 1)[0];
+for (const token of ['重量9万トン以上', '保有車両150台以上', '保管量70万トン以上', '2026年10月末', '2027年7月末',
+    '2025年4〜8月', '荷待ちが1時間', '荷役が48分', '作業が14分', '2時間2分には運転や休憩は含まれません',
+    '拘束時間は平均10時間13分', '全面施行より前', '専用ソフトの利用が増えたかは分かりません']) {
+  assert.ok(logisticsInventory.includes(token),token);
+}
+
 const inventorySource=JSON.parse(fs.readFileSync(path.join(root,inventorySourcePath),'utf8'));
 assert.deepEqual([...inventoryArticle.matchAll(/^### (\d+)\. /gm)].map(m=>Number(m[1])),inventorySource.sectors.map((_,i)=>i+1));
 assert.equal(inventorySource.sectors.filter(e=>!('historical_evidence_status' in e)).length,7);
