@@ -18,7 +18,7 @@ for(const entry of catalog.files){
 const coffee=catalog.files.find(e=>e.path==='artifacts/series/2026-10-16/coffee-05/report.md');
 assert.deepEqual(coffee.editorial_later_revisions,[{
  date:'2026-11-23',previous_bytes:2824,previous_sha256:'44e59586b0623fc668a3b448036ff02230253247b98a992b573b17b4b4cdfea2'
-},{"date": "2026-12-06", "previous_bytes": 3766, "previous_sha256": "c5477e1b670bd523e63045c7058cde1836e746b247aeec04315fd06a58c5024d"}]);
+},{"date": "2026-12-06", "previous_bytes": 3766, "previous_sha256": "c5477e1b670bd523e63045c7058cde1836e746b247aeec04315fd06a58c5024d"},{date:'2026-12-06',previous_bytes:3645,previous_sha256:'c63b729aca7110f2dae893effeb7e895783fa718779cadf33c27995f41c38ff9'}]);
 assert.equal(coffee.editorial_previous_sha256,'a3c5f2cb13e79ff4865403fb074f39e00b35d6e380067a56933b806d5af886d4');
 const sellers=catalog.files.find(e=>e.path==="artifacts/series/2026-10-16/sellers/report_ja.md");
 assert.equal(sellers.editorial_previous_sha256,'27316cb5a4cfb67f3bf80acf768a52016b3b687b908dec28bdd46ff97d69ea1c');
@@ -879,6 +879,12 @@ assert.equal(((11088/8696-1)*100).toFixed(1),'27.5');
 assert.equal(((2501/2494-1)*100).toFixed(2),'0.28');
 assert.equal(((270238/266016-1)*100).toFixed(1),'1.6');
 for(const marker of ['27.5%増','0.28%増','8,696円','11,088円','2,494グラム','2,501グラム','348.68円','443.34円','270,238トン','266,016トン','1.6%増','生豆に換算','2026年1〜8月','対象・期間をそろえた販売数量']) assert.ok(coffeeReader.includes(marker),marker);
+for(const marker of ['推計購入量はほぼ横ばい','購入量（推計）','調査世帯の6分の1','平均価格で割って',
+ '数量と別の資料で確認した値ではありません','https://www.stat.go.jp/data/kakei/2025np/pdf/gaiyou.pdf#page=10']) assert.ok(coffeeReader.includes(marker),marker);
+assert.equal((100*(2501/2494-1)).toFixed(2),'0.28');
+assert.equal((100*8696/2494).toFixed(2),'348.68');
+assert.equal((100*11088/2501).toFixed(2),'443.34');
+
 const overlapOriginal='artifacts/series/2026-11-01/jobs-overlap.json';
 const overlapGuide='artifacts/series/2026-11-01/jobs-overlap-guide.md';
 const overlapBytes=fs.readFileSync(path.join(root,overlapOriginal));
