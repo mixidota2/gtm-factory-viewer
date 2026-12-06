@@ -749,7 +749,18 @@ for(const marker of ['69.0分','76.1分','427円','572円','2,494グラム','2,5
 const observationsGuidePath='context/observations-guide.md';
 const observationsGuide=fs.readFileSync(path.join(root,observationsGuidePath),'utf8');
 assert.ok(archiveHome.includes(']('+observationsGuidePath+')'));
-assert.deepEqual(catalog.files.find(x=>x.path===observationsGuidePath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 17319, "previous_sha256": "e2a48377acee1066dbeaca1dbfd2317e98072fa348cf5a14709b19c60511922d"}]);
+assert.deepEqual(catalog.files.find(x=>x.path===observationsGuidePath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 17319, "previous_sha256": "e2a48377acee1066dbeaca1dbfd2317e98072fa348cf5a14709b19c60511922d"},{date:'2026-12-06',previous_bytes:17968,previous_sha256:'0882dc508cbde26e2e0aa37c02c392436e40913637e79399024703b0b160ab1f'}]);
+assert.deepEqual(catalog.files.find(x=>x.path===octoberSummaryReaderPath).editorial_later_revisions,[{date:'2026-12-06',previous_bytes:10338,previous_sha256:'f2deedc2a000ee76392d981c0d4ca96c90a5f21e43fdf1ce36b28f4bea10f8a9'}]);
+const coffeeReportLink='../artifacts/series/2026-10-16/coffee-05/report.md';
+assert.ok(fs.existsSync(path.resolve(root,'context',coffeeReportLink)));
+const coffeeSummary=octoberSummaryArticle.split('## 10月16日：')[1].split('## 10月18日：')[0].split('\n\n').find(p=>p.includes('2,494グラム'));
+const coffeeGuideParagraph=observationsGuide.match(/^5\. \[コーヒーの支払額と推計購入量\].*$/m)?.[0];
+for(const section of [coffeeSummary,coffeeGuideParagraph]){
+ assert.ok(section?.includes(']('+coffeeReportLink+')'));
+ assert.match(section,/家計調査の推計購入量は2,494グラムから2,501グラム/);
+}
+assert.match(coffeeGuideParagraph,/100グラム当たりの支払額は推計購入量を使って計算/);
+
 const plumbingObservation=observationsGuide.match(/^18\. \[給排水工事\].*$/m)?.[0];
 assert.ok(plumbingObservation,'Archived plumbing observation 18 not found');
 assert.match(plumbingObservation,/2026年4〜6月の給排水・衛生設備工事の受注件数.*住宅が11\.7%減（490,389件）、非住宅が34\.9%増（195,733件）/);
