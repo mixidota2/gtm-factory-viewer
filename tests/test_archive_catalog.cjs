@@ -18,7 +18,7 @@ for(const entry of catalog.files){
 const coffee=catalog.files.find(e=>e.path==='artifacts/series/2026-10-16/coffee-05/report.md');
 assert.deepEqual(coffee.editorial_later_revisions,[{
  date:'2026-11-23',previous_bytes:2824,previous_sha256:'44e59586b0623fc668a3b448036ff02230253247b98a992b573b17b4b4cdfea2'
-}]);
+},{"date": "2026-12-06", "previous_bytes": 3766, "previous_sha256": "c5477e1b670bd523e63045c7058cde1836e746b247aeec04315fd06a58c5024d"}]);
 assert.equal(coffee.editorial_previous_sha256,'a3c5f2cb13e79ff4865403fb074f39e00b35d6e380067a56933b806d5af886d4');
 const archivedMethods=[
   [
@@ -101,6 +101,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16175, "previous_sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16407, "previous_sha256": "dc06072c9a19cc07263576ff38c8a7cac5bde8e8558ba3f816248ca81239e84b"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16561, "previous_sha256": "798ccdebf11d88de76efb43d305f564c04f8432a21d717912dbf1075c57425bd"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16785, "previous_sha256": "1d979abb07f3aed31e6c40731305fc2ef057bdb20ca9e26a43136fd988032254"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -294,6 +295,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16175, "previous_sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16407, "previous_sha256": "dc06072c9a19cc07263576ff38c8a7cac5bde8e8558ba3f816248ca81239e84b"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16561, "previous_sha256": "798ccdebf11d88de76efb43d305f564c04f8432a21d717912dbf1075c57425bd"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16785, "previous_sha256": "1d979abb07f3aed31e6c40731305fc2ef057bdb20ca9e26a43136fd988032254"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===musicPath || file===repairsPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
@@ -339,6 +341,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16175, "previous_sha256": "aea994bcce57026cfec47d55b1c985f35a4bbf226c002afe62017d4ba9446e94"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16407, "previous_sha256": "dc06072c9a19cc07263576ff38c8a7cac5bde8e8558ba3f816248ca81239e84b"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16561, "previous_sha256": "798ccdebf11d88de76efb43d305f564c04f8432a21d717912dbf1075c57425bd"});
+ if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 16785, "previous_sha256": "1d979abb07f3aed31e6c40731305fc2ef057bdb20ca9e26a43136fd988032254"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
@@ -808,3 +811,14 @@ assert.ok(savedVerification.not_performed.includes('Fresh retrieval and validati
 assert.equal(savedVerification.checks.find(x=>x.name.includes('Standalone app rank')).snapshots.length,15);
 for(const marker of ['610件','47種類','2,674件','112ファイル','404件','140ファイル','11ファイル','順位は欠測','5系列','照合値が一致しませんでした']) assert.ok(sourceGuide.includes(marker),marker);
 for(const link of sourceGuide.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,link[1].split('#')[0])),link[1]);
+
+const coffeeReader=fs.readFileSync(path.join(root,coffee.path),'utf8');
+assert.ok(archiveHome.includes(']('+coffee.path+')'));
+for(const link of coffeeReader.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(coffee.path),link[1])),link[1]);
+const coffeeObservation=JSON.parse(fs.readFileSync(path.join(root,'context/observations-1.json'),'utf8')).new_observations.find(o=>o.id==='2026-10-16-coffee-latest12');
+assert.deepEqual(coffeeObservation.quantity_g,[2494,2501]);
+assert.deepEqual(coffeeObservation.expenditure_yen,[8696,11088]);
+assert.equal(((11088/8696-1)*100).toFixed(1),'27.5');
+assert.equal(((2501/2494-1)*100).toFixed(2),'0.28');
+assert.equal(((270238/266016-1)*100).toFixed(1),'1.6');
+for(const marker of ['27.5%増','0.28%増','8,696円','11,088円','2,494グラム','2,501グラム','348.68円','443.34円','270,238トン','266,016トン','1.6%増','生豆に換算','2026年1〜8月','対象・期間をそろえた販売数量']) assert.ok(coffeeReader.includes(marker),marker);
