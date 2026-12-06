@@ -580,11 +580,15 @@ for(const marker of ['計299件','10月8日と16〜29日の15日','連続観測�
 
 const octoberOverview=catalog.files.find(e=>e.path==='historical/markets/overview-rising-demand.md');
 assert.equal(octoberOverview.editorial_previous_sha256,'f09878212a79269a25669a5b1bab465f993194aeb506642c5aa532ca7f406678');
-assert.deepEqual(octoberOverview.editorial_later_revisions,[{date:'2026-12-04',previous_bytes:10001,previous_sha256:'06ed6e3a32f979b8386067f809b452be1ccb79d32101a37e877b9011d4d5cff1'},{date:'2026-12-06',previous_bytes:13591,previous_sha256:'e5e850689c19ddb386bc85ba08f6d317617901e4aee3a737c1973aabaceede5e'}]);
+assert.deepEqual(octoberOverview.editorial_later_revisions,[{date:'2026-12-04',previous_bytes:10001,previous_sha256:'06ed6e3a32f979b8386067f809b452be1ccb79d32101a37e877b9011d4d5cff1'},{date:'2026-12-06',previous_bytes:13591,previous_sha256:'e5e850689c19ddb386bc85ba08f6d317617901e4aee3a737c1973aabaceede5e'},{date:'2026-12-07',previous_bytes:13030,previous_sha256:'501867ba408448c9ff53e4996c6336b2f9bfcfe3f8fac6c4eef2d1ae32e18e79'}]);
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+octoberOverview.path+')'));
 const overviewText=fs.readFileSync(path.join(root,octoberOverview.path),'utf8');
 for(const link of overviewText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(octoberOverview.path),link[1])),link[1]);
-for(const marker of ['利用率は視聴時間ではなく','コンビニなどで払った分も含む','二つの調査では保険の範囲がそろうとは確認できず','12,854円から13,457円へ4.7%増えました','保険全体」の合計ではありません','見逃し配信だけの利用率ではありません','月平均393.75円','支払いは横ばい']) assert.ok(overviewText.includes(marker),marker);
+for(const marker of ['利用率を尋ねたアンケート','何分見たかを記録した日記式調査','コンビニなどで支払った分も含みます','両調査が同じ範囲の保険を集計したとは確認できず','12,854円から13,457円へ4.7%増えました','「保険全体」の額ではありません','この割合は見逃し配信に限りません','月平均393.75円','支払いは横ばい','14.9%から2025年度の36.7%','36.1%から54.8%','19.8%から2025年度の43.1%','70代の回答も含めました','両年度とも13〜79歳','1,782人、2025年度が1,800人','同じ人を追跡した調査ではありません']) assert.ok(overviewText.includes(marker),marker);
+const sourceForCareLink=fs.readFileSync(path.join(root,'historical/cross-sector-findings-2026-10-08.md'),'utf8');
+const careAnchor=sourceForCareLink.match(/overview-rising-demand\.md#([^)]*)/);
+assert.ok(careAnchor && overviewText.split('\n').includes('### '+decodeURIComponent(careAnchor[1])));
+assert.ok(!overviewText.includes('調査対象の年齢範囲は年度によって異なり'));
 
 const archiveHome=fs.readFileSync(path.join(root,'README.md'),'utf8');
 const navigationGroups=[
