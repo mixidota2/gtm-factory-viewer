@@ -1700,8 +1700,15 @@
     },
     {
       "path": "historical/sector-evidence-inventory.md",
-      "bytes": 21481,
-      "sha256": "65b13342176c6a2fd4468553404622cbb4a1df976f2d538fa7ed19799a90ac24"
+      "bytes": 22699,
+      "sha256": "2e32952bd4d30d3e3904fb07014f5f83388860d61ef81c43d130db7069086d54",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 21481,
+          "previous_sha256": "65b13342176c6a2fd4468553404622cbb4a1df976f2d538fa7ed19799a90ac24"
+        }
+      ]
     },
     {
       "path": "historical/seller-findings-2026-10-08.json",
