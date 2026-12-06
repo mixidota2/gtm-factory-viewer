@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'daab4dcd848dc7854e246ba39a5ab0b3757cd9b443041bcc8d64d7c7e7e733f1','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'f7c8650e0bfba9af756682d83f56beb97cbe1626f5e3e2482e591c3df4917997','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -9,6 +9,13 @@ module.exports=function(candidate){
  assert.match(travel.summary,/同じ暦月の物価指数で調整した参考値/);
  for(const v of ['支出を記録した月','旅行の出発月','45.6%増は参考値','85,294人','23.7%','fu3.pdf#page=4']) assert.ok(travel.text.includes(v),v);
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+ const ukCard=d.editorial.cards.find(c=>c.id==='uk-video');
+ const ukViewing=d.editorial.observations.find(o=>o.id==='uk-viewing');
+ const ukCross=d.editorial.cross_industry_entries.find(c=>c.id==='use-and-adoption');
+ assert.equal(ukViewing.verification_as_of,'2026-12-07');
+ assert.deepEqual(ukViewing.values,{svod_avod:42});
+ for(const v of ['概要だけが267分','1人1日263分','2024年40分、2025年42分','丸め前の値']) assert.ok(ukCard.body.includes(v),v);
+ assert.match(ukCross.text,/図29では2024年が40分、2025年が42分/);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
  assert.equal(construction.text,market.summary);assert(market.text.includes(construction.text));assert(construction.text.includes('136件の回答'));assert(security.source_urls.some(u=>u.endsWith('r5keibigyougaikyou.pdf#page=6')));assert(!JSON.stringify(security).includes('印刷5頁'));
@@ -112,7 +119,7 @@ module.exports=function(candidate){
  const use=d.editorial.cross_industry_entries.find(e=>e.id==='use-and-adoption');
  assert.equal(use.entry,use.text.split('\n\n')[1]);
  for(const fact of ['25.09%','5.3%','61.3%','42分','70%','6.51時間'])assert(use.body.includes(fact),fact);
- for(const fact of ['214,276.28','268,041.79','19.80%','15.62時間','9.11時間','図28','図29','対する有効ライセンス数の割合','家庭外での視聴','食い違う','個々のライセンスから集計し直したわけではありません'])assert(use.text.includes(fact),fact);
+ for(const fact of ['214,276.28','268,041.79','19.80%','15.62時間','9.11時間','図28','図29','対する有効ライセンス数の割合','家庭外での視聴','正確な差や増加率は求めません','個々のライセンスから集計し直したわけではありません'])assert(use.text.includes(fact),fact);
  assert.equal(new Set([...use.text.matchAll(/https:\/\/[^)\s]+/g)].map(m=>m[0])).size,7);
  assert.equal(use.observations.length,5);
  const felt=d.editorial.cross_industry_entries.find(e=>e.id==='felt-value');
@@ -140,7 +147,7 @@ module.exports=function(candidate){
   ['es-adr',7.32,'客室の売上は求められません'],
   ['jp-construction-burden',32.2,'転記にかかった時間'],
   ['jp-food-effects',89.3,'回答者の自己申告'],
-  ['uk-viewing',42,'2024年の値が報告書の本文と図で食い違う'],
+  ['uk-viewing',42,'図29の2024年40分・2025年42分と、本文と図12の前年比3分増はいずれも増加'],
   ['uk-households',70,'有料契約だけの割合'],
   ['in-upi-rolling',25.09,'使い続けた人の割合'],
   ['jp-care-license',61.3,'毎月送受信する事業所数'],

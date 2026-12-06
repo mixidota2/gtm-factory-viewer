@@ -134,20 +134,20 @@ assert.deepEqual(gameReport.editorial_later_revisions,[{"date": "2026-12-03", "p
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+gameReport.path+')'));
 const appStoreReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/people/report-ja.md");
 assert.equal(appStoreReport.editorial_previous_sha256,'02d3dbc8bb857810606caa772c681429f1c54daacedd4acfbc97b0ed2c14416a');
-assert.deepEqual(appStoreReport.editorial_later_revisions,[{"date": "2026-12-03", "previous_bytes": 5946, "previous_sha256": "67e7e576e89c4a55e8e22fb2161308e4606db04a738f2815acd445e57577bd0f"}]);
+assert.deepEqual(appStoreReport.editorial_later_revisions,[{"date": "2026-12-03", "previous_bytes": 5946, "previous_sha256": "67e7e576e89c4a55e8e22fb2161308e4606db04a738f2815acd445e57577bd0f"}, {"date": "2026-12-07", "previous_bytes": 8168, "previous_sha256": "a704383ceac7263603037876b402c90bf580b7a07a65f471076677ed2a7de72d"}]);
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+appStoreReport.path+')'));
 const appStoreText=fs.readFileSync(path.join(root,appStoreReport.path),'utf8');
 for(const link of appStoreText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(appStoreReport.path),link[1])));
 const oct18Report=catalog.files.find(e=>e.path==="artifacts/series/2026-10-18/report-ja.md");
 assert.equal(oct18Report.editorial_previous_sha256,"2cd99487335c1cdacb292d47fb94f7a4b56b1478baa3f75c2dc041a0068a84a8");
-assert.deepEqual(oct18Report.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 5652, "previous_sha256": "f0f030b50dced7ef2c90fcebde740c08c726917e0ebc057ba6b02a4c9ff8e17f"}]);
+assert.deepEqual(oct18Report.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 5652, "previous_sha256": "f0f030b50dced7ef2c90fcebde740c08c726917e0ebc057ba6b02a4c9ff8e17f"}, {"date": "2026-12-07", "previous_bytes": 6908, "previous_sha256": "ad65ddbee8123b75a6c03ef8de0c3d23bf8cdeba51cb9de617b345f0b601aa2b"}]);
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+oct18Report.path+')'));
 const oct18Text=fs.readFileSync(path.join(root,oct18Report.path),'utf8');
 for(const link of oct18Text.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(oct18Report.path),link[1])));
-for(const marker of ['計299件','10月16〜18日の3日','68.97分から76.12分','概要は267分、本文と詳細図は263分','70.3%']) assert.ok(oct18Text.includes(marker),marker);
+for(const marker of ['計299件','10月16〜18日の3日','68.97分から76.12分','本文と図が一致する263分','70.3%']) assert.ok(oct18Text.includes(marker),marker);
 const oct21Report=catalog.files.find(e=>e.path==="artifacts/series/2026-10-21/report-ja.md");
 assert.equal(oct21Report.editorial_previous_sha256,"72a00dd537446736357930ed2faa5cea858212fb55602c97ef0c35148dfadf13");
-assert.deepEqual(oct21Report.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 7501, "previous_sha256": "94f338414b79f74d4eda584f60d49a670cbf9d59aa7d3c6576e2eb3be4fd6b58"}]);
+assert.deepEqual(oct21Report.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 7501, "previous_sha256": "94f338414b79f74d4eda584f60d49a670cbf9d59aa7d3c6576e2eb3be4fd6b58"}, {"date": "2026-12-07", "previous_bytes": 8178, "previous_sha256": "d43882c83dd291406bf3d7e630810712c9e68406903a0c6d1ab2edf91a123add"}]);
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+oct21Report.path+')'));
 const oct21Text=fs.readFileSync(path.join(root,oct21Report.path),'utf8');
 for(const link of oct21Text.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(oct21Report.path),link[1])));
@@ -612,7 +612,7 @@ assert.ok(seen.has(path.posix.join(path.posix.dirname(oct20SellerInterim.path),'
 
 const oct28Article=catalog.files.find(e=>e.path==='artifacts/series/2026-10-28/people/expanded/report-ja.md');
 assert.equal(oct28Article.editorial_previous_sha256,'f9c9190e87081e2013666c07d655c36b4cac168e12c9c42f9a20af2cfcef0dbf');
-assert.deepEqual(oct28Article.editorial_later_revisions,[{date:'2026-12-05',previous_bytes:4353,previous_sha256:'2383993dd405601525b354a8e2f75c2022f1310deb9dec7bdd0fa212753a020e'}]);
+assert.deepEqual(oct28Article.editorial_later_revisions,[{"date": "2026-12-05", "previous_bytes": 4353, "previous_sha256": "2383993dd405601525b354a8e2f75c2022f1310deb9dec7bdd0fa212753a020e"}, {"date": "2026-12-07", "previous_bytes": 5679, "previous_sha256": "11e7d5204583b6067f5c2491a944b7353a92d10272b02caadeb6a214298fb770"}]);
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+oct28Article.path+')'));
 const oct28Dir=path.dirname(oct28Article.path);
 const oct28Text=fs.readFileSync(path.join(root,oct28Article.path),'utf8');
@@ -632,7 +632,7 @@ for(const marker of ['利用者数、利用時間、売上額を示すもので�
 
 
 const oct27Article=catalog.files.find(e=>e.path==='artifacts/series/2026-10-27/people/report-ja.md');
-assert.deepEqual(oct27Article.editorial_later_revisions,[{"date": "2026-12-05", "previous_bytes": 3132, "previous_sha256": "a173dfdbe4bca91f8c0a232c5e4f1a20cfe465b80fbc9176e0083969cf2c27db"}]);
+assert.deepEqual(oct27Article.editorial_later_revisions,[{"date": "2026-12-05", "previous_bytes": 3132, "previous_sha256": "a173dfdbe4bca91f8c0a232c5e4f1a20cfe465b80fbc9176e0083969cf2c27db"}, {"date": "2026-12-07", "previous_bytes": 4855, "previous_sha256": "09d82ccc151adbeb6587756c79ae0920749d1943387164eb5ec5040ee7c02bb6"}]);
 assert.ok(archiveHome.includes(']('+oct27Article.path+')'));
 const oct27Dir=path.dirname(oct27Article.path);
 const oct27Text=fs.readFileSync(path.join(root,oct27Article.path),'utf8');
@@ -750,7 +750,7 @@ for(const marker of ['69.0分','76.1分','427円','572円','2,494グラム','2,5
 const observationsGuidePath='context/observations-guide.md';
 const observationsGuide=fs.readFileSync(path.join(root,observationsGuidePath),'utf8');
 assert.ok(archiveHome.includes(']('+observationsGuidePath+')'));
-assert.deepEqual(catalog.files.find(x=>x.path===observationsGuidePath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 17319, "previous_sha256": "e2a48377acee1066dbeaca1dbfd2317e98072fa348cf5a14709b19c60511922d"}, {"date": "2026-12-06", "previous_bytes": 17968, "previous_sha256": "0882dc508cbde26e2e0aa37c02c392436e40913637e79399024703b0b160ab1f"}, {"date": "2026-12-06", "previous_bytes": 18199, "previous_sha256": "0319f888a66c35f8b6443c350d5428286e8687b9af40cd6c0e5cddcbddb9d970"}]);
+assert.deepEqual(catalog.files.find(x=>x.path===observationsGuidePath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 17319, "previous_sha256": "e2a48377acee1066dbeaca1dbfd2317e98072fa348cf5a14709b19c60511922d"}, {"date": "2026-12-06", "previous_bytes": 17968, "previous_sha256": "0882dc508cbde26e2e0aa37c02c392436e40913637e79399024703b0b160ab1f"}, {"date": "2026-12-06", "previous_bytes": 18199, "previous_sha256": "0319f888a66c35f8b6443c350d5428286e8687b9af40cd6c0e5cddcbddb9d970"}, {"date": "2026-12-07", "previous_bytes": 18313, "previous_sha256": "3cc74583d0492d66bfeac07fe2fc0f2f01a767161ec1d163aafa7e99acd0cdc1"}]);
 assert.deepEqual(catalog.files.find(x=>x.path===octoberSummaryReaderPath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 10338, "previous_sha256": "f2deedc2a000ee76392d981c0d4ca96c90a5f21e43fdf1ce36b28f4bea10f8a9"}, {"date": "2026-12-06", "previous_bytes": 10474, "previous_sha256": "8d4d39079560c0528abe19128850be12eca5e60448a126b796f7bb6ed6215fae"}]);
 const travelMarketFile='markets/foreign-package-travel.md';
 const travelMarket=catalog.files.find(x=>x.path===travelMarketFile);
@@ -846,6 +846,11 @@ for(const link of releaseGuide.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(f
 const searchGuidePath='context/search-findings-guide.md';
 const searchGuide=fs.readFileSync(path.join(root,searchGuidePath),'utf8');
 assert.ok(archiveHome.includes(']('+searchGuidePath+')'));
+assert.match(searchGuide,/12月7日の原典照合.*263分を採用/);
+assert.match(observationsGuide,/40分、2025年42分.*3分増.*合計.*263分/);
+assert.match(oct18Text,/概要.*267分.*本文と図11は263分/);
+assert.match(oct18Text,/northern-ireland-report\.pdf\?v=423149#page=9/);
+assert.match(oct18Text,/地域版は別の測定ではない/);
 const searchJsons=[1,2,3,4,5].map(i=>{
  const p='search-findings-'+i+'.json';
  assert.ok(searchGuide.includes(']('+p+')'));
