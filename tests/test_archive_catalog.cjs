@@ -843,6 +843,12 @@ for(const link of observationsGuide.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert
 
 const releaseGuidePath='context/release-calendar-guide.md';
 const releaseGuide=fs.readFileSync(path.join(root,releaseGuidePath),'utf8');
+assert.deepEqual(catalog.files.find(e=>e.path===releaseGuidePath).editorial_later_revisions,[{date:'2026-12-07',previous_bytes:6005,previous_sha256:'e0da77d1ba62a8ac6569aa4893185a56d3bc91366425c491626dfbaa3152e4ac'}]);
+assert.match(releaseGuide, /10月30日に公表しました。.*10月31日午前3時7分/);
+assert.match(releaseGuide, /10月27日午前3時11分42秒（日本時間、原記録は10月26日18時11分42秒 UTC）/);
+assert.match(releaseGuide, /10月31日午前3時7分16\.915162秒（日本時間、原記録は10月30日18時07分16\.915162秒 UTC）/);
+assert.match(releaseGuide, /m202607\.pdf.*m202608\.pdf.*PDF全体ではありません/);
+
 assert.ok(archiveHome.includes(']('+releaseGuidePath+')'));
 const releaseSnapshots=[1,2,3].map(i=>{
  const file='release-calendar-'+i+'.json';
