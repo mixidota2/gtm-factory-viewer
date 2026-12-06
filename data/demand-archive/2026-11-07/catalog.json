@@ -1656,8 +1656,8 @@
     },
     {
       "path": "historical/markets/overview-rising-demand.md",
-      "bytes": 13030,
-      "sha256": "501867ba408448c9ff53e4996c6336b2f9bfcfe3f8fac6c4eef2d1ae32e18e79",
+      "bytes": 14228,
+      "sha256": "b58f55931468536420dcd2712a41251823c2dfb8cd388818f964775925332d89",
       "editorial_previous_sha256": "f09878212a79269a25669a5b1bab465f993194aeb506642c5aa532ca7f406678",
       "editorial_previous_bytes": 9980,
       "editorial_revision_date": "2026-11-18",
@@ -1671,6 +1671,11 @@
           "date": "2026-12-06",
           "previous_bytes": 13591,
           "previous_sha256": "e5e850689c19ddb386bc85ba08f6d317617901e4aee3a737c1973aabaceede5e"
+        },
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 13030,
+          "previous_sha256": "501867ba408448c9ff53e4996c6336b2f9bfcfe3f8fac6c4eef2d1ae32e18e79"
         }
       ]
     },
