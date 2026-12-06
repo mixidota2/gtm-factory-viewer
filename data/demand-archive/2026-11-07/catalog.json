@@ -445,8 +445,8 @@
     },
     {
       "path": "artifacts/series/2026-10-19/cpi05/report.md",
-      "bytes": 4162,
-      "sha256": "ba19048ff538657932ea53009af06bd2a340b688ba42e3f83097f4deabf1f956",
+      "bytes": 4407,
+      "sha256": "570186a09518600b4d1d185739148af4054a317a7ce299180eb7bbb06b38b81f",
       "editorial_previous_sha256": "545c123ed89ff30332cf643da896b76e3fa2acdde216ff2c8f5233279df662e0",
       "editorial_previous_bytes": 2358,
       "editorial_revision_date": "2026-11-18",
@@ -460,6 +460,11 @@
           "date": "2026-12-06",
           "previous_bytes": 2995,
           "previous_sha256": "d982f0bba262d92abe8801a256f3ee1866ac9fef375c943dde24d6ba2e12f294"
+        },
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 4162,
+          "previous_sha256": "ba19048ff538657932ea53009af06bd2a340b688ba42e3f83097f4deabf1f956"
         }
       ]
     },
@@ -1393,13 +1398,18 @@
     },
     {
       "path": "context/historical-summary-2026-10-16-to-11-01.md",
-      "bytes": 10474,
-      "sha256": "8d4d39079560c0528abe19128850be12eca5e60448a126b796f7bb6ed6215fae",
+      "bytes": 10611,
+      "sha256": "908157d9232711e602561dab6b37c2cfd8dbadeed5e0b53e8be2bd765e83f1b8",
       "editorial_later_revisions": [
         {
           "date": "2026-12-06",
           "previous_bytes": 10338,
           "previous_sha256": "f2deedc2a000ee76392d981c0d4ca96c90a5f21e43fdf1ce36b28f4bea10f8a9"
+        },
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 10474,
+          "previous_sha256": "8d4d39079560c0528abe19128850be12eca5e60448a126b796f7bb6ed6215fae"
         }
       ]
     },
@@ -1445,8 +1455,8 @@
     },
     {
       "path": "context/observations-guide.md",
-      "bytes": 18199,
-      "sha256": "0319f888a66c35f8b6443c350d5428286e8687b9af40cd6c0e5cddcbddb9d970",
+      "bytes": 18313,
+      "sha256": "3cc74583d0492d66bfeac07fe2fc0f2f01a767161ec1d163aafa7e99acd0cdc1",
       "editorial_later_revisions": [
         {
           "date": "2026-12-06",
@@ -1457,6 +1467,11 @@
           "date": "2026-12-06",
           "previous_bytes": 17968,
           "previous_sha256": "0882dc508cbde26e2e0aa37c02c392436e40913637e79399024703b0b160ab1f"
+        },
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 18199,
+          "previous_sha256": "0319f888a66c35f8b6443c350d5428286e8687b9af40cd6c0e5cddcbddb9d970"
         }
       ]
     },
@@ -1681,8 +1696,8 @@
     },
     {
       "path": "markets/foreign-package-travel.md",
-      "bytes": 3211,
-      "sha256": "029682f64644e6241c6969eb2fb818af82b56e3c1be08629741cb3200c8cf358",
+      "bytes": 3442,
+      "sha256": "da8a9960bed877468813fdf4fd1831b384cc926822cd8d7031018b6ccf807dc2",
       "editorial_previous_sha256": "b5cf3b62907c7eeb4c1f436bfbc9b24bb0e0dc9fb9e6d50fbce63c6d014d023f",
       "editorial_previous_bytes": 2926,
       "editorial_revision_date": "2026-11-18",
@@ -1691,6 +1706,11 @@
           "date": "2026-11-23",
           "previous_bytes": 2929,
           "previous_sha256": "46a512d2bb99c4f111a19d3d4240076a41cafd417a6a392a0d656bc712630c9b"
+        },
+        {
+          "date": "2026-12-06",
+          "previous_bytes": 3211,
+          "previous_sha256": "029682f64644e6241c6969eb2fb818af82b56e3c1be08629741cb3200c8cf358"
         }
       ]
     },
