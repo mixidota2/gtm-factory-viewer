@@ -709,7 +709,14 @@ const inventoryReaderPath='historical/sector-evidence-inventory.md';
 assert.equal(catalog.files.find(e=>e.path===inventorySourcePath).sha256,"3719174ba33139ae74fa978933e5066e4e25bc98a2c03d1b231bcc642bfe804d");
 for(const target of [inventorySourcePath,inventoryReaderPath]) assert.ok(archiveHome.includes(']('+target+')'));
 const inventoryArticle=fs.readFileSync(path.join(root,inventoryReaderPath),'utf8');
-assert.deepEqual(catalog.files.find(e=>e.path===inventoryReaderPath).editorial_later_revisions,[{"date": "2026-12-07", "previous_bytes": 21481, "previous_sha256": "65b13342176c6a2fd4468553404622cbb4a1df976f2d538fa7ed19799a90ac24"}]);
+assert.deepEqual(catalog.files.find(e=>e.path===inventoryReaderPath).editorial_later_revisions,[{"date": "2026-12-07", "previous_bytes": 21481, "previous_sha256": "65b13342176c6a2fd4468553404622cbb4a1df976f2d538fa7ed19799a90ac24"}, {"date": "2026-12-07", "previous_bytes": 22699, "previous_sha256": "2e32952bd4d30d3e3904fb07014f5f83388860d61ef81c43d130db7069086d54"}]);
+const manifestInventory = inventoryArticle.split('### 20. 産業廃棄物の電子マニフェスト\n', 2)[1].split('## 21〜31', 1)[0];
+assert.match(manifestInventory, /全国推計.*固定の基準量（1億6,000万トン）/);
+assert.match(manifestInventory, /2024年度の64\.5%.*2025年度の約66\.5%/);
+assert.match(manifestInventory, /2030年度までに75%.*国の目標/);
+assert.match(manifestInventory, /電子登録全体の35\.4%/);
+assert.match(manifestInventory, /314,508者のうち.*建設業は9\.6%/);
+assert.match(manifestInventory, /建設業者の何割が加入したかは分かりません/);
 const logisticsInventory = inventoryArticle.split('### 9. 物流\n', 2)[1].split('### 10. 人事・労務', 1)[0];
 for (const token of ['重量9万トン以上', '保有車両150台以上', '保管量70万トン以上', '2026年10月末', '2027年7月末',
     '2025年4〜8月', '荷待ちが1時間', '荷役が48分', '作業が14分', '2時間2分には運転や休憩は含まれません',
