@@ -939,3 +939,14 @@ assert.ok(gameGuide?.includes('二人以上世帯の支払額を比べます。�
 assert.ok(gameGuide.includes('指定されたゲームソフト') && gameGuide.includes('追加料金や周辺機器は含みません。'));
 const gameSource=fs.readFileSync(path.join(root,homeGames));
 assert.equal(crypto.createHash('sha1').update(Buffer.from('blob '+gameSource.length+'\0')).update(gameSource).digest('hex'),'224a337e07e90f26f0791170327c35578d767cf6');
+
+const lightingHistorical = catalog.files.find(e => e.path === 'markets/lighting.md');
+assert.equal(lightingHistorical.editorial_previous_sha256, '87af3dfa77498069ae52612926694ac1e84dbc25ea06a4fb925a09493046c671');
+assert.deepEqual(lightingHistorical.editorial_later_revisions, [
+  {date: '2026-11-23', previous_bytes: 2403, previous_sha256: '8944d4fc121fd4649fa4ab3543a1537b6eb30ef9e31ae31db413c66b7238df9f'},
+  {date: '2026-12-07', previous_bytes: 2682, previous_sha256: '74898b55cc903522313f139e8bc37618ca89942acc76ee39c8079283dbd0eede'},
+]);
+const lightingHistoricalText = fs.readFileSync(path.join(root, lightingHistorical.path), 'utf8');
+for (const fragment of ['2025年9月から2026年8月まで', '1世帯当たり1,856円', '1,249円より48.6%', '2026年4〜8月に1,311.5万台', '輸出も含みます', '原表を読み直せなかった', '国内の家庭が買った台数としては使えません', '9月17日作成とありますが、公表日は確認できていません']) {
+  assert.ok(lightingHistoricalText.includes(fragment), fragment);
+}
