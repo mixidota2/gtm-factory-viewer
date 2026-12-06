@@ -181,9 +181,15 @@ const rankAuditText=fs.readFileSync(path.join(root,rankAuditReport.path),'utf8')
 for(const link of rankAuditText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(rankAuditReport.path),link[1])));
 const rentalReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-16/household-report.md");
 assert.equal(rentalReport.editorial_previous_sha256,'f81c27a7ba7e3bd9d3d546d41308c6067c6fed5cae3648b530eefd46b5469597');
-assert.deepEqual(rentalReport.editorial_later_revisions,[{"date": "2026-12-03", "previous_bytes": 6313, "previous_sha256": "9b751314221fde6d7b097e48de05271db1c8d65656cb479687a03fa22e011ff2"}]);
+assert.deepEqual(rentalReport.editorial_later_revisions,[{"date": "2026-12-03", "previous_bytes": 6313, "previous_sha256": "9b751314221fde6d7b097e48de05271db1c8d65656cb479687a03fa22e011ff2"},{"date":"2026-12-06","previous_bytes":8063,"previous_sha256":"cba6f0d57ad0b010892e745a8896f0de4e480f1cccc60d2f289d3bd6f6c8d50b"}]);
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+rentalReport.path+')'));
 const rentalText=fs.readFileSync(path.join(root,rentalReport.path),'utf8');
+assert.match(rentalText, /前の12か月の372\.33円より5\.75%/);
+assert.match(rentalText, /前年の同じ9か月 \| 2025年11月〜2026年7月/);
+assert.match(rentalText, /月当たりの利用回数 \| 32\.6回 \| 30\.6回/);
+assert.match(rentalText, /2025年の9週は77\.67、2026年の9週は93で、19\.74%/);
+assert.match(rentalText, /代車代やカーリース/);
+
 for(const link of rentalText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(rentalReport.path),link[1])));
 const spanishHotelReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-17/sellers/conclusions-ja.md");
 assert.equal(spanishHotelReport.editorial_previous_sha256,'d2d924174cb8caf685c349e4618ef3e293007151f0eafb85cd22f499424bbd86');
