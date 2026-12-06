@@ -1753,8 +1753,8 @@
     },
     {
       "path": "markets/lighting.md",
-      "bytes": 2682,
-      "sha256": "74898b55cc903522313f139e8bc37618ca89942acc76ee39c8079283dbd0eede",
+      "bytes": 3902,
+      "sha256": "d372c2913d9d730a894268d116d3dc1af41092844499d21b65bdb0a27dec0597",
       "editorial_previous_sha256": "87af3dfa77498069ae52612926694ac1e84dbc25ea06a4fb925a09493046c671",
       "editorial_previous_bytes": 2400,
       "editorial_revision_date": "2026-11-18",
@@ -1763,6 +1763,11 @@
           "date": "2026-11-23",
           "previous_bytes": 2403,
           "previous_sha256": "8944d4fc121fd4649fa4ab3543a1537b6eb30ef9e31ae31db413c66b7238df9f"
+        },
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 2682,
+          "previous_sha256": "74898b55cc903522313f139e8bc37618ca89942acc76ee39c8079283dbd0eede"
         }
       ]
     },
