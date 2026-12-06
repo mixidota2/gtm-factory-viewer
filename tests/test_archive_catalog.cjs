@@ -717,6 +717,16 @@ for(const marker of ['69.0分','76.1分','427円','572円','2,494グラム','2,5
 const observationsGuidePath='context/observations-guide.md';
 const observationsGuide=fs.readFileSync(path.join(root,observationsGuidePath),'utf8');
 assert.ok(archiveHome.includes(']('+observationsGuidePath+')'));
+assert.deepEqual(catalog.files.find(x=>x.path===observationsGuidePath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 17319, "previous_sha256": "e2a48377acee1066dbeaca1dbfd2317e98072fa348cf5a14709b19c60511922d"}]);
+const plumbingObservation=observationsGuide.match(/^18\. \[給排水工事\].*$/m)?.[0];
+assert.ok(plumbingObservation,'Archived plumbing observation 18 not found');
+assert.match(plumbingObservation,/2026年4〜6月の給排水・衛生設備工事の受注件数.*住宅が11\.7%減（490,389件）、非住宅が34\.9%増（195,733件）/);
+assert.match(plumbingObservation,/そちらは非住宅の改修工事全体の受注額/);
+assert.match(plumbingObservation,/002021195\.pdf#page=7/);
+const plumbingFollowup=observationsGuide.match(/^7\. 地図外の調査候補.*$/m)?.[0];
+assert.ok(plumbingFollowup,'Nonresidential renovation follow-up 7 not found');
+assert.match(plumbingFollowup,/受注件数が31\.3%、受注額が34\.9%増/);
+assert.match(plumbingFollowup,/給排水・衛生設備工事の受注件数とは別の集計/);
 const observationsRoot=path.join(root,'context');
 const observationSnapshots=[1,2,3,4,5].map(i=>{
  const name='observations-'+i+'.json';
