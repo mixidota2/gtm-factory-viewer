@@ -538,9 +538,12 @@ for(const value of ['3,187円','54.6%','563円','858円','1,245円から980円',
 const mediaFullPath="artifacts/series/2026-10-16/people/2026-10-16-people-time-report.md";
 const mediaFull=catalog.files.find(e=>e.path===mediaFullPath);
 assert.equal(mediaFull.editorial_previous_sha256,'53589bcd2dc8f499c60022e56d40a0d855ebc93c46925abbfd1e848b6707c7bb');
-assert.deepEqual(mediaFull.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 10903, "previous_sha256": "9b331f5e50e364c8576b8413f74be790f9ef0435a3165bbad0766bf07798eaf5"}]);
+assert.deepEqual(mediaFull.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 10903, "previous_sha256": "9b331f5e50e364c8576b8413f74be790f9ef0435a3165bbad0766bf07798eaf5"}, {"date": "2026-12-07", "previous_bytes": 11229, "previous_sha256": "b3ab6ec2786dd71886ae36539055db705aad6200012d4d9903df52b10dec2666"}]);
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+mediaFullPath+')'));
 const mediaFullText=fs.readFileSync(path.join(root,mediaFullPath),'utf8');
+for (const value of ['19.8%','14.9%','36.1%','70代の回答も含めました','両年度とも13〜79歳','2020年度が1,782人、2025年度が1,800人','同じ人を追跡した比較ではありません','001079136.pdf','68.97分 → 76.12分']) assert.ok(mediaFullText.includes(value),value);
+assert.ok(!mediaFullText.includes('調査対象年齢の範囲は年度によって異なる'));
+
 for(const link of mediaFullText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(mediaFullPath),link[1])));
 const airConditionerPath="markets/aircon-rebound-divergence.md";
 const airConditionerEntry=catalog.files.find(e=>e.path===airConditionerPath);
