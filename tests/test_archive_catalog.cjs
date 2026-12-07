@@ -272,13 +272,14 @@ for(const [file,originalHash,earlier] of archivedLateOctoberReports){
  }
  if(file==='reports/daily-2026-10-29.md'){
   revisions.push({"date": "2026-12-05", "previous_bytes": 1904, "previous_sha256": "12c344dbe7438b6178ef7503eac4f19853a8d8ab49900689cb116d410f588a83"});
-  assert.equal(entry.sha256,"9fe9323d48af5124be4bee680dca2ba48211cdc6c05276cd25bc879c0fd248dd");
+  revisions.push({"date":"2026-12-08","previous_bytes":4478,"previous_sha256":"9fe9323d48af5124be4bee680dca2ba48211cdc6c05276cd25bc879c0fd248dd"});
+  assert.equal(entry.sha256,"88f897b7270891eddca98217139d0e92a9f892481d7bed7ca86fcd46bee7b1e3");
   const article=fs.readFileSync(path.join(root,file),'utf8');
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
   for(const link of article.matchAll(/]\((?!https?:)([^)]+)\)/g)) {
    assert.ok(fs.existsSync(path.resolve(root,path.dirname(file),link[1])));
   }
-  for(const marker of ['22,932円','28,004円','58,633円','58,493円','2.84%増','9.4%減','12.6%増','1.9%減','計299件']) {
+  for(const marker of ['22,932円','28,004円','58,633円','58,493円','2.84%増','9.4%減','12.6%増','1.9%減','計299件','前年同期より583円少なく','5,655円多く','前年同期より6,274円減りました','86,578件','113,468件','ルームエアコンを[調査対象から外しています]']) {
    assert.ok(article.includes(marker),marker);
   }
  }
