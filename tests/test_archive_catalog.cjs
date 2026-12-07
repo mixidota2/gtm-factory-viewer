@@ -246,13 +246,14 @@ for(const [file,originalHash,earlier] of archivedLateOctoberReports){
  const revisions=[earlier];
  if (file==='reports/daily-2026-10-30.md') {
   revisions.push({"date": "2026-12-05", "previous_bytes": 1714, "previous_sha256": "32dd724ba2d18f6e079330b30c5577c7274c1430a5172b5ee1ced882a875f335"});
-  assert.equal(entry.sha256,"29232a97eca670d812977522f1a8fd86b961fd1fefdd11e8db003a99b58e0b34");
+  revisions.push({"date":"2026-12-07","previous_bytes":4132,"previous_sha256":"29232a97eca670d812977522f1a8fd86b961fd1fefdd11e8db003a99b58e0b34"});
+  assert.equal(entry.sha256,"589c32fd5fa2169087f50f40a3ba7063b9f218ccab89de0f46f0a784cd60f94b");
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
   const article=fs.readFileSync(path.join(root,file),'utf8');
   for(const match of article.matchAll(/]\((?!https?:)([^)]+)\)/g)) {
    assert.ok(fs.existsSync(path.resolve(root,path.dirname(file),match[1])));
   }
-  for(const marker of ['9,714円','10,467円','7.8%','13.3%','231,477トン','210,736トン','購入数量の減少率とはみなしません']) {
+  for(const marker of ['9,714円','10,467円','7.8%','13.3%','231,477トン','210,736トン','支払いが753円増えたうち','チョコレート菓子の増加は531円','チョコレートが17.2%減、チョコレート菓子が3.1%減','個数や重さを測った値ではありません','小売金額の推計は6,312億円から7,105億円']) {
    assert.ok(article.includes(marker),marker);
   }
  }
