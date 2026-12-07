@@ -1798,8 +1798,8 @@
     },
     {
       "path": "markets/foreign-package-travel.md",
-      "bytes": 3442,
-      "sha256": "da8a9960bed877468813fdf4fd1831b384cc926822cd8d7031018b6ccf807dc2",
+      "bytes": 5266,
+      "sha256": "fc27685f8d4c355c3071130942a68a1859ca63d3d61b3649427f389aab87bc5f",
       "editorial_previous_sha256": "b5cf3b62907c7eeb4c1f436bfbc9b24bb0e0dc9fb9e6d50fbce63c6d014d023f",
       "editorial_previous_bytes": 2926,
       "editorial_revision_date": "2026-11-18",
@@ -1813,6 +1813,11 @@
           "date": "2026-12-06",
           "previous_bytes": 3211,
           "previous_sha256": "029682f64644e6241c6969eb2fb818af82b56e3c1be08629741cb3200c8cf358"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 3442,
+          "previous_sha256": "da8a9960bed877468813fdf4fd1831b384cc926822cd8d7031018b6ccf807dc2"
         }
       ]
     },
