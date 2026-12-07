@@ -128,6 +128,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="markets/foreign-package-travel.md") later.push({"date":"2026-12-06","previous_bytes":3211,"previous_sha256":"029682f64644e6241c6969eb2fb818af82b56e3c1be08629741cb3200c8cf358"});
  if(file==="markets/foreign-package-travel.md") later.push({"date":"2026-12-08","previous_bytes":3442,"previous_sha256":"da8a9960bed877468813fdf4fd1831b384cc926822cd8d7031018b6ccf807dc2"});
  if(file==="markets/lighting.md") later.push({date:"2026-12-07",previous_bytes:2682,previous_sha256:"74898b55cc903522313f139e8bc37618ca89942acc76ee39c8079283dbd0eede"});
+ if(file==="markets/lighting.md") later.push({"date":"2026-12-08","previous_bytes":3902,"previous_sha256":"d372c2913d9d730a894268d116d3dc1af41092844499d21b65bdb0a27dec0597"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
 const gameReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/sellers/evidence-gap-review/report-ja.md");
@@ -702,6 +703,8 @@ const sellerMemoPath='historical/seller-findings-2026-10-08.json';
 const sellerArticlePath='historical/seller-findings-2026-10-08.md';
 assert.deepEqual(catalog.files.find(e=>e.path===sellerArticlePath).editorial_later_revisions,[{
  date:'2026-12-07',previous_bytes:5450,previous_sha256:'c64f006b9212fbd84e880101a2947f38f8c0aa44f22382f89ad297b004254252'
+},{
+ date:'2026-12-08',previous_bytes:5510,previous_sha256:'78db1120a25bbcd8903768dd330c719b2adb6c17955bb4d220c261da754369b3'
 }]);
 assert.equal(catalog.files.find(e=>e.path===sellerMemoPath).sha256,'656c5486a7b5a687e67101033788058ab8d0441053f597a82a6d46215aed2b93');
 assert.ok(archiveHome.includes(']('+sellerArticlePath+')'));
@@ -715,7 +718,7 @@ for(const group of ['METI_2024_sales_growth_pct','quantity_comparisons_as_record
  for(const rate of Object.values(sellerOriginal[group])) assert.ok(sellerArticle.includes(Math.abs(rate)+'%'),rate);
 }
 assert.ok(sellerArticle.includes(Math.abs(sellerOriginal.driving_school_graduates_2019_2025_change_pct)+'%'));
-for(const marker of ['2024年12月','リンク係数','事業従事者数','比較した期間は記録にありません','2022年に受験条件が緩和された','どれだけ変わったかは分かりません','同じ期間で比べて何倍になったか','10月8日の全項目を再計算したわけではありません','再現することはできません']){
+for(const marker of ['2024年12月','リンク係数','事業従事者数','比較した期間の両端を特定できませんでした','2022年の受験条件の緩和','どれだけが制度変更によるものかは分かりません','同じ期間・同じ対象で比べれば','2024年に前年比6.5%増え、2025年には10.1%増えました','7.0%増から13.7%増','メモが使った年次表の該当行は照合できていません','列39、インターネット附随サービス業は列40','m202609.pdf#page=6','10月8日の全項目を再計算したわけではありません','再現することはできません']){
  assert.ok(sellerArticle.includes(marker),marker);
 }
 
@@ -1014,9 +1017,11 @@ for(const row of overlap.rows){
 const overlapText=fs.readFileSync(path.join(root,overlapGuide),'utf8');
 assert.deepEqual(catalog.files.find(entry=>entry.path===overlapGuide).editorial_later_revisions,[{
  date:'2026-12-07',previous_bytes:4213,previous_sha256:'9196d41c167b753657f9273a4ab723c3276dcbd1a1cbd078a7540a1a30659b77'
+},{
+ date:'2026-12-08',previous_bytes:4786,previous_sha256:'c85c6f246d389d19394d2338f4ea40da8f0f103ba0136d4e7e5f7434780547ae'
 }]);
-for(const marker of ['12か月分の数値を平均','同じ人を年度内で重複なく数えた人数でもありません','期間の途中で対象が変わったかは未確認です']) assert.ok(overlapText.includes(marker),marker);
-for(const marker of ['2022年4月〜2023年3月','2職業×5指標×12か月の120組','120組すべてで差が0','EN50と新表のI50でどちらも9,378','2019年まで同じ分類でつなげられるか分かりません']) assert.ok(overlapText.includes(marker),marker);
+for(const marker of ['2022年4月〜2023年3月','2職業×5指標×12か月の120組','120組すべてで差が0','セル `EN50` と新表のセル `I50` でどちらも9,378人','2019年まで同じ職業を数えた系列としてつなぐことはできません','新表の取得先','同じファイルだという意味ではありません','000040050660','000040533678','000040533685']) assert.ok(overlapText.includes(marker),marker);
+for(const exactRow of ['| 新規求人（人） | 9,115 | 27,128 |','| 有効求人（人） | 27,290 | 78,730 |','| 新規求職（件） | 6,300 | 3,007 |','| 有効求職（人） | 29,551 | 12,134 |','| 就職件数（件） | 1,433 | 2,007 |']) assert.ok(overlapText.includes(exactRow),exactRow);
 for(const link of overlapText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.statSync(path.resolve(root,path.dirname(overlapGuide),link[1])).isFile());
 
 const homeGames='artifacts/series/2026-10-20/household/report-ja.md';
@@ -1029,6 +1034,7 @@ assert.equal(crypto.createHash('sha1').update(Buffer.from('blob '+gameSource.len
 
 const lightingHistorical = catalog.files.find(e => e.path === 'markets/lighting.md');
 const lightingHistoricalText = fs.readFileSync(path.join(root, lightingHistorical.path), 'utf8');
-for (const fragment of ['2025年9月から2026年8月まで', '1世帯当たり1,856円', '1,249円より48.6%', '2026年4〜8月に1,311.5万台', '輸出も含みます', '原表を読み直せなかった', '国内の家庭が買った台数としては使えません', '9月17日作成とありますが、公表日は確認できていません']) {
+assert.equal(lightingHistorical.sha256, "b78b09461ab4c154b459f0645e827a1ee30bf249411b32109e0414c07ee83183");
+for (const fragment of ['2025年9月から2026年8月まで', '1世帯当たり1,856円', '1,249円より48.6%', '2026年4〜8月に1,311.5万台', '輸出も含みます', '2026年8月の原表は今回確認できていません', '国内の家庭が買った台数は分からない', '原表の作成日は9月17日です。公表日は確認できていません', '267円 | 686円 | 419円増', '9か月が前年同月を上回りました', '827円から2025年の879円へ', '支出が増えた品目として残しました']) {
   assert.ok(lightingHistoricalText.includes(fragment), fragment);
 }
