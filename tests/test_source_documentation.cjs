@@ -13,6 +13,15 @@ module.exports = function checkSourceDocumentation() {
     assert.ok(text.includes('ブラウザーで画面を開いたり操作したりする検査ではありません。'));
   };
   check(single);
+  const live = docs.split('## 公表元から取得する場合\n')[1]?.split('## 手元のPDFだけを使う場合')[0];
+  assert.ok(live, 'Official-source verification needs its own section');
+  for (const snippet of ['終了コードが `0`', '終了コードが `3`', '`source-evidence/result.json`',
+    '`groups`', '`childcare/result.json`', '`security/result.json`', '`error`']) {
+    assert.ok(live.includes(snippet), `Missing source diagnosis entry: ${snippet}`);
+  }
+  assert.ok(!single.includes('`source-evidence/result.json`'), 'Saved PDFs have a different result file');
+  assert.ok(docs.includes('その解釈を原典で改めて確かめたわけではありません。'));
+
   const requiredPdfFlags = ['--gakudo-pdf', '--nursery-pdf', '--closing-pdf', '--subsidy-pdf'];
   const checkOffline = (text) => {
     const command = text.match(/```sh\n(python3 tools\/demand\/demand-integrated\/verify\.py[^`]+)```/)?.[1];
