@@ -1943,8 +1943,8 @@
     },
     {
       "path": "reports/daily-2026-10-28.md",
-      "bytes": 5504,
-      "sha256": "016bc07005c6c444c1d4603e9fac683d648f21b0972e9d54d79be850fe13a6aa",
+      "bytes": 5845,
+      "sha256": "feb0df9cda7bfc2c47819f65007608cef3759991b763a7a4f4150ca2f1ad55e9",
       "editorial_previous_sha256": "f23ef06a33c1fbae6215ffbb56a0f48ec0c0230d0c0e0fac35b4737c5968b806",
       "editorial_previous_bytes": 3547,
       "editorial_revision_date": "2026-11-18",
@@ -1958,6 +1958,11 @@
           "date": "2026-12-05",
           "previous_bytes": 3820,
           "previous_sha256": "31f49ff600654775685cef1a2b33a010f29a653c50412550704ae256fe2544e0"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 5504,
+          "previous_sha256": "016bc07005c6c444c1d4603e9fac683d648f21b0972e9d54d79be850fe13a6aa"
         }
       ]
     },
