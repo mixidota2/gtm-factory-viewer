@@ -310,7 +310,7 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
  const musicPath="reports/2026-10-23.md";
  const repairsPath="reports/2026-10-24.md";
  const later=file===musicPath
-  ? [{"date": "2026-12-03", "previous_bytes": 3693, "previous_sha256": "d93ff19d8a25315c7ef3c39640cd25931d2a895aba3fd6258552a86933df0d64"}]
+  ? [{"date": "2026-12-03", "previous_bytes": 3693, "previous_sha256": "d93ff19d8a25315c7ef3c39640cd25931d2a895aba3fd6258552a86933df0d64"}, {"date":"2026-12-08","previous_bytes":5277,"previous_sha256":"b2b221344b029cb84dbb8c9736116df29174d798042ce3549a4331212d4962f8"}]
   : [{"date": "2026-12-04", "previous_bytes": 3670, "previous_sha256": "89d69fa51b83b5c75698e5d587da5c9805af03bdd2e735e56106d9aa0d557e18"}];
  if(file==="README.md") later.push({"date": "2026-12-04", "previous_bytes": 12042, "previous_sha256": "91ca0137c55fcbb4ab990ec2c1b720698fbc9b02ba4323f5dcdb8e921b6d47aa"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12105, "previous_sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b"});
@@ -344,6 +344,10 @@ for(const [file,originalHash,earlier] of archivedInstrumentsAndRepairs){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
   const body=fs.readFileSync(path.join(root,file),'utf8');
   for(const link of body.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(file),link[1])));
+  if(file===musicPath){
+   assert.equal(entry.sha256,"68807afccb8cf86b31d17dd40715ed97304bf426e267ec53ead29a68865ce292");
+   for(const marker of ['412円','1,454円','1,042円増','1,417円','942円','475円減','1,829円','2,396円','567円増','297円','146円','45.32億円','47.16億円','無料100件、売上100件、有料98件']) assert.ok(body.includes(marker),marker);
+  }
  }
 }
 const archivedHighSchoolTutoring=[
