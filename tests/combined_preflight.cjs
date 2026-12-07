@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'bb9cd32e28f2c70de7e7b0692781fc517df2430c3e67ac02666812608b119152','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'4de293c29a4185e4d80e3ff7b9084be675fa13745511185d5ec938031ede3a4a','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -17,6 +17,14 @@ module.exports=function(candidate){
  assert.deepEqual(esStats['es-nights'],{august_2026_person_nights:48798426,august_yoy_pct:1.38,resident_yoy_pct:-1.11,nonresident_yoy_pct:2.77,january_august_yoy_pct:1.45});
  assert.deepEqual(esStats['es-adr'],{adr_eur:166.9,adr_yoy_pct:7.32,hotel_price_index_yoy_pct:6.34});
  assert.deepEqual(esStats['es-annual'],{person_nights_2025:366146835,yoy_pct:0.85});
+ const upi=d.editorial.cards.find(c=>c.id==='in-upi');
+ assert.deepEqual(upi.observations,['in-upi-rolling','in-upi-month','in-p2m']);
+ assert.equal(upi.text,`# ${upi.title}\n\n${upi.entry}\n\n${upi.body}\n\n## 根拠と確認範囲\n${upi.text.split('\n## 根拠と確認範囲\n')[1]}`);
+ for(const phrase of ['前年の9月と比べると件数は22.59%、金額は17.98%増えました','直前の8月と比べると件数は1.80%、金額は1.51%減りました','同じ月のUPI取引全体に占める割合は件数で63.27%、金額で30.20%','運営者の売上や手数料収入ではありません','全国の決済に占めるUPIの割合はここから求められません']) assert.ok(upi.body.includes(phrase),phrase);
+ const upiStats=Object.fromEntries(d.editorial.observations.filter(o=>upi.observations.includes(o.id)).map(o=>[o.id,o.values]));
+ assert.deepEqual(upiStats['in-upi-rolling'],{count_previous:214276.28,count_current:268041.79,count_change_pct:25.09,amount_previous:28648310.3,amount_current:34319572.64,amount_change_pct:19.8});
+ assert.deepEqual(upiStats['in-upi-month'],{count:24068.38,amount:2937396.67,count_yoy_pct:22.59,amount_yoy_pct:17.98,count_mom_pct:-1.8,amount_mom_pct:-1.51});
+ assert.deepEqual(upiStats['in-p2m'],{count:15229.11,amount:886987.14,count_yoy_pct:23.14,amount_yoy_pct:23.27,count_share_pct:63.27,amount_share_pct:30.2});
  const ukCard=d.editorial.cards.find(c=>c.id==='uk-video');
  const ukViewing=d.editorial.observations.find(o=>o.id==='uk-viewing');
  const ukCross=d.editorial.cross_industry_entries.find(c=>c.id==='use-and-adoption');
