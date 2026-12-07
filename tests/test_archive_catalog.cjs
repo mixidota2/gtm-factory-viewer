@@ -983,6 +983,10 @@ for(const row of overlap.rows){
  assert.equal(row.difference,0);
 }
 const overlapText=fs.readFileSync(path.join(root,overlapGuide),'utf8');
+assert.deepEqual(catalog.files.find(entry=>entry.path===overlapGuide).editorial_later_revisions,[{
+ date:'2026-12-07',previous_bytes:4213,previous_sha256:'9196d41c167b753657f9273a4ab723c3276dcbd1a1cbd078a7540a1a30659b77'
+}]);
+for(const marker of ['12か月分の数値を平均','同じ人を年度内で重複なく数えた人数でもありません','期間の途中で対象が変わったかは未確認です']) assert.ok(overlapText.includes(marker),marker);
 for(const marker of ['2022年4月〜2023年3月','2職業×5指標×12か月の120組','120組すべてで差が0','EN50と新表のI50でどちらも9,378','2019年まで同じ分類でつなげられるか分かりません']) assert.ok(overlapText.includes(marker),marker);
 for(const link of overlapText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.statSync(path.resolve(root,path.dirname(overlapGuide),link[1])).isFile());
 

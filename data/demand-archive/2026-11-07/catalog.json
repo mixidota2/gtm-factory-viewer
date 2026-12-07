@@ -1379,8 +1379,15 @@
     },
     {
       "path": "artifacts/series/2026-11-01/jobs-overlap-guide.md",
-      "bytes": 4213,
-      "sha256": "9196d41c167b753657f9273a4ab723c3276dcbd1a1cbd078a7540a1a30659b77"
+      "bytes": 4786,
+      "sha256": "c85c6f246d389d19394d2338f4ea40da8f0f103ba0136d4e7e5f7434780547ae",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 4213,
+          "previous_sha256": "9196d41c167b753657f9273a4ab723c3276dcbd1a1cbd078a7540a1a30659b77"
+        }
+      ]
     },
     {
       "path": "artifacts/series/2026-11-01/jobs-overlap.json",
