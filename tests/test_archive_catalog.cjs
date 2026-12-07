@@ -126,6 +126,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17256, "previous_sha256": "b7fed84af9f6a4883358ee8cca8b54ef92e4ab95160b38c4601632ef388c9f2f"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17334, "previous_sha256": "3149f9f9dafe59498f67054f23828fff53b438938a69f3b2b331bd211c0900c0"});
  if(file==="markets/foreign-package-travel.md") later.push({"date":"2026-12-06","previous_bytes":3211,"previous_sha256":"029682f64644e6241c6969eb2fb818af82b56e3c1be08629741cb3200c8cf358"});
+ if(file==="markets/foreign-package-travel.md") later.push({"date":"2026-12-08","previous_bytes":3442,"previous_sha256":"da8a9960bed877468813fdf4fd1831b384cc926822cd8d7031018b6ccf807dc2"});
  if(file==="markets/lighting.md") later.push({date:"2026-12-07",previous_bytes:2682,previous_sha256:"74898b55cc903522313f139e8bc37618ca89942acc76ee39c8079283dbd0eede"});
  assert.deepEqual(entry.editorial_later_revisions,[earlier,...later]);
 }
@@ -823,12 +824,16 @@ assert.deepEqual(catalog.files.find(x=>x.path===octoberSummaryReaderPath).editor
 const travelMarketFile='markets/foreign-package-travel.md';
 const travelMarket=catalog.files.find(x=>x.path===travelMarketFile);
 const travelMarketText=fs.readFileSync(path.join(root,travelMarketFile),'utf8');
-assert.deepEqual(travelMarket.editorial_later_revisions,[{"date": "2026-11-23", "previous_bytes": 2929, "previous_sha256": "46a512d2bb99c4f111a19d3d4240076a41cafd417a6a392a0d656bc712630c9b"}, {"date": "2026-12-06", "previous_bytes": 3211, "previous_sha256": "029682f64644e6241c6969eb2fb818af82b56e3c1be08629741cb3200c8cf358"}]);
+assert.deepEqual(travelMarket.editorial_later_revisions,[{"date": "2026-11-23", "previous_bytes": 2929, "previous_sha256": "46a512d2bb99c4f111a19d3d4240076a41cafd417a6a392a0d656bc712630c9b"}, {"date": "2026-12-06", "previous_bytes": 3211, "previous_sha256": "029682f64644e6241c6969eb2fb818af82b56e3c1be08629741cb3200c8cf358"},{"date":"2026-12-08","previous_bytes":3442,"previous_sha256":"da8a9960bed877468813fdf4fd1831b384cc926822cd8d7031018b6ccf807dc2"}]);
 for(const publicText of [observationsGuide,octoberSummaryArticle,travelCpiText,travelMarketText]){
  assert.match(publicText,/支出を記録した月|家計簿に記録した月/);
  assert.match(publicText,/出発月/);
 }
 assert.match(travelMarketText,/45\.6%増は参考値/);
+assert.equal(travelMarket.sha256,"fc27685f8d4c355c3071130942a68a1859ca63d3d61b3649427f389aab87bc5f");
+for(const evidence of ['26,877円','26,125円','36,115円','39,511円','1人当たり8.4%増','4月、6月、7月の3か月','002010962.pdf','002012282.pdf','002018552.pdf']){
+ assert.ok(travelMarketText.includes(evidence),evidence);
+}
 assert.doesNotMatch(octoberSummaryArticle,/対象をそろえた物価指数/);
 const coffeeReportLink='../artifacts/series/2026-10-16/coffee-05/report.md';
 assert.ok(fs.existsSync(path.resolve(root,'context',coffeeReportLink)));
