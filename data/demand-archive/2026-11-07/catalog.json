@@ -1384,13 +1384,18 @@
     },
     {
       "path": "artifacts/series/2026-11-01/jobs-overlap-guide.md",
-      "bytes": 4786,
-      "sha256": "c85c6f246d389d19394d2338f4ea40da8f0f103ba0136d4e7e5f7434780547ae",
+      "bytes": 5747,
+      "sha256": "8d0f9106f58315ca7983576822e461bb4353d8c5ebb8ebd5409c5ed2c0b9f8e9",
       "editorial_later_revisions": [
         {
           "date": "2026-12-07",
           "previous_bytes": 4213,
           "previous_sha256": "9196d41c167b753657f9273a4ab723c3276dcbd1a1cbd078a7540a1a30659b77"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 4786,
+          "previous_sha256": "c85c6f246d389d19394d2338f4ea40da8f0f103ba0136d4e7e5f7434780547ae"
         }
       ]
     },
@@ -1771,13 +1776,18 @@
     },
     {
       "path": "historical/seller-findings-2026-10-08.md",
-      "bytes": 5510,
-      "sha256": "78db1120a25bbcd8903768dd330c719b2adb6c17955bb4d220c261da754369b3",
+      "bytes": 5863,
+      "sha256": "add0958d57336bc1226f3d1a2b3d4d72553fb9db7acec5205052e8626bdce80f",
       "editorial_later_revisions": [
         {
           "date": "2026-12-07",
           "previous_bytes": 5450,
           "previous_sha256": "c64f006b9212fbd84e880101a2947f38f8c0aa44f22382f89ad297b004254252"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 5510,
+          "previous_sha256": "78db1120a25bbcd8903768dd330c719b2adb6c17955bb4d220c261da754369b3"
         }
       ]
     },
@@ -1823,8 +1833,8 @@
     },
     {
       "path": "markets/lighting.md",
-      "bytes": 3902,
-      "sha256": "d372c2913d9d730a894268d116d3dc1af41092844499d21b65bdb0a27dec0597",
+      "bytes": 4764,
+      "sha256": "b78b09461ab4c154b459f0645e827a1ee30bf249411b32109e0414c07ee83183",
       "editorial_previous_sha256": "87af3dfa77498069ae52612926694ac1e84dbc25ea06a4fb925a09493046c671",
       "editorial_previous_bytes": 2400,
       "editorial_revision_date": "2026-11-18",
@@ -1838,6 +1848,11 @@
           "date": "2026-12-07",
           "previous_bytes": 2682,
           "previous_sha256": "74898b55cc903522313f139e8bc37618ca89942acc76ee39c8079283dbd0eede"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 3902,
+          "previous_sha256": "d372c2913d9d730a894268d116d3dc1af41092844499d21b65bdb0a27dec0597"
         }
       ]
     },
