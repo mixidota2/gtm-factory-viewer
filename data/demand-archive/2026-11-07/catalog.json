@@ -1759,8 +1759,15 @@
     },
     {
       "path": "historical/seller-findings-2026-10-08.md",
-      "bytes": 5450,
-      "sha256": "c64f006b9212fbd84e880101a2947f38f8c0aa44f22382f89ad297b004254252"
+      "bytes": 5510,
+      "sha256": "78db1120a25bbcd8903768dd330c719b2adb6c17955bb4d220c261da754369b3",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 5450,
+          "previous_sha256": "c64f006b9212fbd84e880101a2947f38f8c0aa44f22382f89ad297b004254252"
+        }
+      ]
     },
     {
       "path": "markets/aircon-rebound-divergence.md",

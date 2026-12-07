@@ -679,6 +679,9 @@ for(const marker of ['12,854.42円','13,457円','購入量も35%増','購入量�
 
 const sellerMemoPath='historical/seller-findings-2026-10-08.json';
 const sellerArticlePath='historical/seller-findings-2026-10-08.md';
+assert.deepEqual(catalog.files.find(e=>e.path===sellerArticlePath).editorial_later_revisions,[{
+ date:'2026-12-07',previous_bytes:5450,previous_sha256:'c64f006b9212fbd84e880101a2947f38f8c0aa44f22382f89ad297b004254252'
+}]);
 assert.equal(catalog.files.find(e=>e.path===sellerMemoPath).sha256,'656c5486a7b5a687e67101033788058ab8d0441053f597a82a6d46215aed2b93');
 assert.ok(archiveHome.includes(']('+sellerArticlePath+')'));
 const sellerArticle=fs.readFileSync(path.join(root,sellerArticlePath),'utf8');
@@ -691,7 +694,7 @@ for(const group of ['METI_2024_sales_growth_pct','quantity_comparisons_as_record
  for(const rate of Object.values(sellerOriginal[group])) assert.ok(sellerArticle.includes(Math.abs(rate)+'%'),rate);
 }
 assert.ok(sellerArticle.includes(Math.abs(sellerOriginal.driving_school_graduates_2019_2025_change_pct)+'%'));
-for(const marker of ['2024年12月','リンク係数','事業従事者数','比較期間は記録されていません','2022年の受験条件','再現することはできません']){
+for(const marker of ['2024年12月','リンク係数','事業従事者数','比較した期間は記録にありません','2022年に受験条件が緩和された','どれだけ変わったかは分かりません','同じ期間で比べて何倍になったか','10月8日の全項目を再計算したわけではありません','再現することはできません']){
  assert.ok(sellerArticle.includes(marker),marker);
 }
 
