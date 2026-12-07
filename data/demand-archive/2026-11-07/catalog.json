@@ -2033,8 +2033,15 @@
     },
     {
       "path": "sources-and-validation-guide.md",
-      "bytes": 3367,
-      "sha256": "00a76d8ec79a708fffe5e86c14b8224ee8072d1994642eaee5266ee3c816e787"
+      "bytes": 3700,
+      "sha256": "aec4b8f7b4cb1cba14334002ce17b89ed7b3ae7c0424e2f510f919ca2093be64",
+      "editorial_later_revisions": [
+        {
+          "date": "2026-12-07",
+          "previous_bytes": 3367,
+          "previous_sha256": "00a76d8ec79a708fffe5e86c14b8224ee8072d1994642eaee5266ee3c816e787"
+        }
+      ]
     },
     {
       "path": "sources.json",
