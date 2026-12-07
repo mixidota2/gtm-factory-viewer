@@ -259,13 +259,14 @@ for(const [file,originalHash,earlier] of archivedLateOctoberReports){
  }
  if(file==='reports/daily-2026-10-31.md'){
   revisions.push({"date": "2026-12-05", "previous_bytes": 2090, "previous_sha256": "5f6612e2d7b115491b4a121f2e409ad758faccb42badae9b5ddc8d52eb801f96"});
-  assert.equal(entry.sha256,"518d03f1a287b16877d2514df04624a2559101646d6a729c7e05a320ddaef591");
+  revisions.push({"date":"2026-12-07","previous_bytes":4006,"previous_sha256":"518d03f1a287b16877d2514df04624a2559101646d6a729c7e05a320ddaef591"});
+  assert.equal(entry.sha256,"f8fcc53312d83bb48b56bdf60c015e226c9bd1f76e06a18ca165a63a5b28edb2");
   const article=fs.readFileSync(path.join(root,file),'utf8');
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
   for(const link of article.matchAll(/]\((?!https?:)([^)]+)\)/g)){
    assert.ok(fs.existsSync(path.resolve(root,path.dirname(file),link[1])));
   }
-  for(const marker of ['13.2%増','10.3%増','7.8%減','27.6%','31.3%','7,064円','8,358円','計299件']){
+  for(const marker of ['13.2%増','10.3%増','7.8%減','27.6%','31.3%','7,064円','8,358円','計299件','同じ求人を受け付けから採用まで追った結果ではありません','9,115人から6,600人へ','1,433件から985件へ','当時は公開中の需要地図を変更していません']){
    assert.ok(article.includes(marker),marker);
   }
  }
