@@ -366,6 +366,7 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  assert.equal(entry.editorial_previous_sha256,originalHash);
  const tutoringPath="reports/2026-10-25.md";
  const later=file===tutoringPath ? [{"date": "2026-12-03", "previous_bytes": 4729, "previous_sha256": "49cacfa78d96a87b27a7cbe204ed62a2b7c3a5a6c2f08c1db9d568a26fc8a7fe"}] : [];
+ if(file===tutoringPath) later.push({"date":"2026-12-08","previous_bytes":6002,"previous_sha256":"f559d4f95ad20354b1dd8eca17f381fe49f6f19149dccab58132ad738f057f49"});
  if(file==="README.md") later.push({"date": "2026-12-04", "previous_bytes": 12042, "previous_sha256": "91ca0137c55fcbb4ab990ec2c1b720698fbc9b02ba4323f5dcdb8e921b6d47aa"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12105, "previous_sha256": "f05f0a70008371b89471943ba8ca467a6224469a0a4fcfbb4050e81fc0b0f59b"});
  if(file==="README.md") later.push({"date": "2026-12-05", "previous_bytes": 12327, "previous_sha256": "6f4c41a9a2aa1da48074f1d90bd03237278a2be7d0c206bc27567e5967b3cde5"});
@@ -397,6 +398,8 @@ for(const [file,originalHash,earlier] of archivedHighSchoolTutoring){
  if(file===tutoringPath){
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+tutoringPath+')'));
   const body=fs.readFileSync(path.join(root,tutoringPath),'utf8');
+  assert.equal(entry.sha256,"2db314e31919959d0576244057c78c5ce99e042fa37d41fd10c3bc23c2a6e246");
+  for(const key of ["4,827円","4,737円","90円減","3,323円","5,565円","2,242円増","2,152円増","新規入学者数は前年同期の109%","平均在籍生徒数は2,588人から2,904人","全国で受講者が増えたかは分かりません"]) assert.ok(body.includes(key),key);
   for(const link of body.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(tutoringPath),link[1])));
  }
 }
