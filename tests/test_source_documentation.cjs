@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -46,5 +47,15 @@ module.exports = function checkSourceDocumentation() {
     assert.ok(fs.statSync(path.join(root, file)).isFile());
   }
   assert.ok(docs.includes('一方の検査が失敗しても、もう一方は実行します。'));
+  const archive = 'demand-integrated/nursery-dx-review/2026-12-02.md';
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'tools/demand/manifest.json'), 'utf8'));
+  const rawReview = fs.readFileSync(path.join(root, 'tools/demand', archive));
+  assert.equal(createHash('sha256').update(rawReview).digest('hex'), manifest[archive]);
+  const [opening, coverage, response, standards, checked] = rawReview.toString('utf8').split('\n## ');
+  assert.ok(opening.includes('この数字を導入率の年次比較には使えません'));
+  assert.ok(coverage.includes('16,709施設') && !coverage.includes('82.7%'));
+  assert.ok(response.includes('1,305施設') && response.includes('業務時間そのものが何%減ったかを示す値ではありません'));
+  assert.ok(standards.includes('機能別導入率の出典は差し替えていません'));
+  assert.ok(checked.includes('他の資料に新しい年度の導入率が載っているかは、この確認では分かりません'));
   console.log('PASS source documentation distinguishes live and saved-PDF scope and result files');
 };
