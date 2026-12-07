@@ -6,6 +6,8 @@ module.exports=function(candidate){
  const article=m[0].text;
  assert.equal(article.split('\n')[0],'# '+m[0].title);
  assert.equal(article.split('\n\n')[1],c[0].text);
+ assert(article.includes('1店舗当たりや既存店だけの客数の伸び率ではありません'));
+ assert(article.includes('前年同月との差が何人だったかも分かりません'));
  for(const phrase of ['53社・21,868店','3.0%増','会員社以外も含む全国の客数','既存店の客数の伸び率にはなりません','個票','2019年','2026年12月2日','9月より10月の客数が多かったことを示す数字ではありません'])assert(article.includes(phrase),phrase);
  assert(article.includes('伸び率を単純平均しても1〜10月の累計の伸び率にはなりません。'));
  const rows=article.split('\n').filter(row=>row.startsWith('|')&&!row.startsWith('| ---')).map(row=>row.slice(1,-1).split('|').map(x=>x.trim()));

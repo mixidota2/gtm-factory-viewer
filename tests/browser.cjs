@@ -586,7 +586,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await waitForArticle(page,data.markets.find(m=>m.id===fastId).title);
    const fast=page.locator('#main');
    assert.ok((await fast.innerText()).includes('53社・21,868店'));
-   assert.ok((await fast.innerText()).includes('既存店だけで客数が増えたかは分かりません。'));
+   assert.ok((await fast.innerText()).includes('1店舗当たりや既存店だけの客数の伸び率ではありません。'));
    for(const phrase of ['10月','5.6%','+8.9%','+3.2%','+1.7%'])
     assert.ok((await fast.locator('table').allTextContents()).some(t=>t.includes(phrase)),phrase);
    assert.ok(await fast.locator('a[href$="/getujidata-2026-10.pdf"]').count()>0);
