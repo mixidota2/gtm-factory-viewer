@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'4de293c29a4185e4d80e3ff7b9084be675fa13745511185d5ec938031ede3a4a','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'e6fa4aaad3d4a39df3bffbba4c59d4871cb2f8b74c3ced7635704da97b824f3d','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -30,7 +30,11 @@ module.exports=function(candidate){
  const ukCross=d.editorial.cross_industry_entries.find(c=>c.id==='use-and-adoption');
  assert.equal(ukViewing.verification_as_of,'2026-12-07');
  assert.deepEqual(ukViewing.values,{svod_avod:42});
- for(const v of ['概要だけが267分','1人1日263分','2024年40分、2025年42分','丸め前の値']) assert.ok(ukCard.body.includes(v),v);
+ assert.deepEqual(ukCard.observations,['uk-revenue','uk-viewing','uk-households']);
+ assert.equal(ukCard.text,`# ${ukCard.title}\n\n${ukCard.entry}\n\n${ukCard.body}\n\n## 根拠と確認範囲\n${ukCard.text.split('\n## 根拠と確認範囲\n')[1]}`);
+ for(const v of ['概要だけが267分','1人1日263分','2024年を40分、2025年を42分','丸め前の値','英国の4歳以上全体','家庭外で見た時間と配信サービスNOWは入りません','2026年第1四半期','有料契約だけの世帯割合、視聴者数、契約総数や純増は分かりません']) assert.ok(ukCard.body.includes(v),v);
+ const ukStats=Object.fromEntries(d.editorial.observations.filter(o=>ukCard.observations.includes(o.id)).map(o=>[o.id,o.values]));
+ assert.deepEqual(ukStats,{'uk-revenue':{'2024':4.37,'2025':5.17},'uk-viewing':{svod_avod:42},'uk-households':{share_pct:70}});
  assert.match(ukCross.text,/図29では2024年が40分、2025年が42分/);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
