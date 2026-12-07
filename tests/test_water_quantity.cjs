@@ -55,6 +55,12 @@ function check(candidate=path.resolve(__dirname,'../index.html')){
   assert.equal(observation.values[prefix+'_growth_pct'],Number(actual[k].growth_pct.toFixed(2)));
  }
  assert.ok(html.includes("data.editorial.observations.forEach(o=>knownLocalRoutes.add('#observation/'+o.id));"));
+ for(const text of [q.body,q.text]) assert.ok(text.includes('月ごとの前年比を平均した値ではありません'));
+ const section = text => text.slice(text.indexOf('## 水運'),text.indexOf('## 支払額'));
+ assert.equal(section(q.body),section(q.text));
+ assert.ok(observation.observation_text.includes('前の12か月（2024年8月〜2025年7月）の合計'));
+ const readme=fs.readFileSync(path.join(root,'README.md'),'utf8');
+ assert.ok(readme.includes('前の12か月の合計が分母です'));
  const waterOnly=JSON.stringify({observation,summary,sources,body:q.body.slice(q.body.indexOf('## 水運'),q.body.indexOf('## 支払額'))});
  assert.ok(!/\/workspace\/|analysis-snapshot|coastwise-202608|000040523908|148679|9\.2348/.test(waterOnly));
  // Boundary/fault checks reject missing, duplicated, shifted, wrong-unit and vintage inputs.
