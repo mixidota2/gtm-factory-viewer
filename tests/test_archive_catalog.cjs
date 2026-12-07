@@ -931,6 +931,10 @@ for(const link of searchGuide.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs
 
 const sourceGuidePath='sources-and-validation-guide.md';
 const sourceGuide=fs.readFileSync(path.join(root,sourceGuidePath),'utf8');
+assert.deepEqual(catalog.files.find(entry=>entry.path===sourceGuidePath).editorial_later_revisions,[{
+ date:'2026-12-07',previous_bytes:3367,previous_sha256:'00a76d8ec79a708fffe5e86c14b8224ee8072d1994642eaee5266ee3c816e787'
+}]);
+for(const marker of ['組の数は2,674件','掲載先だけを重複なく数えると112ファイル','ビューアーがブラウザーで正しく動くかを確かめることも、この検査には含めていません']) assert.ok(sourceGuide.includes(marker),marker);
 assert.ok(archiveHome.includes(']('+sourceGuidePath+')'));
 const sourceEntries=JSON.parse(fs.readFileSync(path.join(root,'sources.json'),'utf8')).sources;
 const rawURLs=new Set(sourceEntries.map(e=>e.url));
