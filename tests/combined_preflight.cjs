@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'e6fa4aaad3d4a39df3bffbba4c59d4871cb2f8b74c3ced7635704da97b824f3d','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'9d1fc6abf23f23aa69e551b0290f948cc14dad114d81d3043b33281ddc69adc2','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -46,8 +46,15 @@ module.exports=function(candidate){
  assert(foodClaim.text.includes('103人のうち89.3%'));assert(foodClaim.source_locators.exact_primary_page.includes('n=899'));
  const air=d.markets.find(m=>m.id==='jp-aircon-rebound-divergence.md');
  assert.equal(air.proxy_map,false);assert(!d.themes.some(x=>x.memos.includes(air.id)));
- assert(air.text.includes(air.summary));assert(air.summary.includes('15,829円より18.1%多く'));
- assert(air.text.includes('対象と単位が違います')&&air.text.includes('75.1万台')&&air.text.includes('94.7%'));
+ assert.equal(air.text.split('\n\n')[0], '# '+air.title);
+ assert.equal(air.text.split('\n\n')[1], air.summary);
+ assert(air.summary.includes('15,829円より18.1%多く'));
+ for(const row of [
+  '| 2024年10月〜2025年9月 → 2025年10月〜2026年9月 | 15,829円 → 18,689円 | 0.109台 → 0.122台 |',
+  '| 2025年6〜8月 → 2026年6〜8月 | 7,242円 → 7,169円 | 0.053台 → 0.045台 |',
+  '| 2025年9月 → 2026年9月 | 1,600円 → 965円 | 0.009台 → 0.006台 |'
+ ])assert(air.text.includes(row),row);
+ for(const detail of ['買わなかった世帯も含めた1世帯当たりの平均','対象と単位が違います','75.1万台','94.7%','購入が持続的に増えていると確認できた市場には含めません'])assert(air.text.includes(detail),detail);
  const household=d.claims.find(c=>c.claim_id==='jp-aircon-rebound-divergence-household');
  assert(household.source_locators.table.includes('O314'));assert(household.values.includes('0.109台→0.122台'));
  const dental=d.markets.find(m=>m.id==='jp-dental-ehr-rececon-gap.md');
