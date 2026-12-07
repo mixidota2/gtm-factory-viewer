@@ -166,9 +166,15 @@ const dentalText=fs.readFileSync(path.join(root,dentalReport.path),'utf8');
 for(const link of dentalText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(dentalReport.path),link[1])));
 const dentalSeller=catalog.files.find(e=>e.path==="artifacts/series/2026-10-27/sellers/report-ja.md");
 assert.equal(dentalSeller.editorial_previous_sha256,'fffbfbe864c5bfaf13dda667e1438f8a811c91ab8f8dc371fce4e73965e0edbc');
-assert.deepEqual(dentalSeller.editorial_later_revisions,[{"date":"2026-12-04","previous_bytes":5018,"previous_sha256":"76feaba725065080eaed45bc499877938ec1d335bf60f7b9c48eab09f411ddaf"}]);
+assert.deepEqual(dentalSeller.editorial_later_revisions,[{"date":"2026-12-04","previous_bytes":5018,"previous_sha256":"76feaba725065080eaed45bc499877938ec1d335bf60f7b9c48eab09f411ddaf"},{"date":"2026-12-07","previous_bytes":5638,"previous_sha256":"06e0ce5d495dcc63dffc7234798f8265a719c152ca2ba6be32f9216d3cdbc57b"}]);
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+dentalSeller.path+')'));
 const dentalSellerText=fs.readFileSync(path.join(root,dentalSeller.path),'utf8');
+assert.match(dentalSellerText,/歯科医療費が2\.1%増え、延べ日数は1\.3%減りました。1日当たりの医療費は3\.5%増えています/);
+assert.match(dentalSellerText,/休日数などの影響を補正した歯科医療費は3\.9%増でした/);
+assert.match(dentalSellerText,/補正前の日数や1日当たりの金額と組み合わせず/);
+assert.match(dentalSellerText,/歯科の入院分も含む/);
+assert.match(dentalSellerText,/家計調査に期間と範囲をそろえた全国の受診量は確認できませんでした/);
+
 for(const link of dentalSellerText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(dentalSeller.path),link[1])));
 const jobsReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-31/people/expanded/report-ja.md");
 assert.equal(jobsReport.editorial_previous_sha256,'32aeea38c367c807e1d38a0d0b7d12760724159eec678c6e6951caa0c63d4588');
