@@ -409,7 +409,7 @@ const archivedSpending = [
       "previous_bytes": 3550,
       "previous_sha256": "b8394bdd3132d2de42ddfe8bdccf403e48d9c53020e57f507ebe44d63d7720f0"
     },
-    "016bc07005c6c444c1d4603e9fac683d648f21b0972e9d54d79be850fe13a6aa"
+    "feb0df9cda7bfc2c47819f65007608cef3759991b763a7a4f4150ca2f1ad55e9"
   ],
   [
     "reports/daily-2026-11-01.md",
@@ -442,12 +442,13 @@ for(const [file,originalHash,previous,newHash] of archivedSpending){
  }
  if(file==='reports/daily-2026-10-28.md'){
   revisions.push({"date": "2026-12-05", "previous_bytes": 3820, "previous_sha256": "31f49ff600654775685cef1a2b33a010f29a653c50412550704ae256fe2544e0"});
+  revisions.push({"date": "2026-12-08", "previous_bytes": 5504, "previous_sha256": "016bc07005c6c444c1d4603e9fac683d648f21b0972e9d54d79be850fe13a6aa"});
   const article=fs.readFileSync(path.join(root,file),'utf8');
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
   for(const link of article.matchAll(/]\((?!https?:)([^)]+)\)/g)) {
    assert.ok(fs.existsSync(path.resolve(root,path.dirname(file),link[1])));
   }
-  for(const marker of ['4,035円','4,938円','22.4%増','5.9%減','購入数量の公表値はありません','客数は2.7%減','計298行']) {
+  for(const marker of ['4,035円','4,938円','22.4%増','5.9%減','購入数量の公表値はありません','客数は2.7%減','計298行','2,841円 | 3,814円 | 973円増','1,194円 | 1,124円 | 70円減','客単価は12.5%、売上は9.5%増','公開中の需要地図に成長項目を加えず']) {
    assert.ok(article.includes(marker),marker);
   }
  }
