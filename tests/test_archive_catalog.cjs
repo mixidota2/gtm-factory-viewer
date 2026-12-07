@@ -413,7 +413,7 @@ const archivedSpending = [
       "previous_bytes": 2778,
       "previous_sha256": "bee5c93cda7eb082abf6e2c16d912399e761d39354bfe7af8d95b30057b9d5d0"
     },
-    "031c3386e00b1b6b4fde024a9e078ec99b98b9b80cea6fa9b395b5a30e159619"
+    "09dd88cc902eca82f1928b42020fb4d1f7d43131679070f9ce9cf31cb4650995"
   ]
 ];
 for(const [file,originalHash,previous,newHash] of archivedSpending){
@@ -422,11 +422,14 @@ for(const [file,originalHash,previous,newHash] of archivedSpending){
  const revisions=[previous];
  if (file==='reports/daily-2026-11-01.md') {
   revisions.push({"date": "2026-12-05", "previous_bytes": 2910, "previous_sha256": "bc6fd845118eafe25344da80f877710060a89c238d3021948175256666e2206a"});
+  revisions.push({"date": "2026-12-07", "previous_bytes": 4941, "previous_sha256": "031c3386e00b1b6b4fde024a9e078ec99b98b9b80cea6fa9b395b5a30e159619"});
   assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+file+')'));
   const article=fs.readFileSync(path.join(root,file),'utf8');
   for(const link of article.matchAll(/]\((?!https?:)([^)]+)\)/g)) {
    assert.ok(fs.existsSync(path.resolve(root,path.dirname(file),link[1])));
   }
+  assert.match(article, /2026年6〜8月（3か月） \| 378円 \| 396円 \| \+4\.8% \| −5\.9%/);
+  assert.match(article, /ゴルフ用具全体の価格や購入数量を測ったわけではありません/);
   for(const marker of ['1,608円','1,370円','17.4%','14.4%','5.9%減','購入数量を測ったわけではありません']) {
    assert.ok(article.includes(marker),marker);
   }
