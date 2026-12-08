@@ -878,6 +878,12 @@ const octoberSummaryReaderPath='context/historical-summary-2026-10-16-to-11-01.m
 assert.equal(catalog.files.find(e=>e.path===octoberSummarySourcePath).sha256,"52fd54e376d8abac213c1f99f2857be1a697ffdb4d80f59a84ec1c840d458493");
 for(const target of [octoberSummarySourcePath,octoberSummaryReaderPath]) assert.ok(archiveHome.includes(']('+target+')'));
 const octoberSummaryArticle=fs.readFileSync(path.join(root,octoberSummaryReaderPath),'utf8');
+assert.match(octoberSummaryArticle,/各見出しには調査日を示し/);
+assert.match(octoberSummaryArticle,/掲載が0件だったという意味ではありません/);
+assert.match(octoberSummaryArticle,/職業別の系列を再集計したわけではありません/);
+for(const source of ['https://anka-kashi.com/images/statistics/r07.pdf#page=8','https://www.mhlw.go.jp/stf/newpage_76960.html','https://www.stat.go.jp/data/kakei/sokuhou/tsuki/index.html']){
+ assert.ok(octoberSummaryArticle.includes(source),source);
+}
 const octoberSummarySource=JSON.parse(fs.readFileSync(path.join(root,octoberSummarySourcePath),'utf8'));
 const monthAndDay=octoberSummarySource.records.map(({analysis_date})=>analysis_date.split('-').slice(1).map(Number));
 assert.deepEqual([...octoberSummaryArticle.matchAll(/^## (\d+)月(\d+)日：/gm)].map(m=>m.slice(1).map(Number)),monthAndDay);
@@ -893,7 +899,7 @@ const observationsGuidePath='context/observations-guide.md';
 const observationsGuide=fs.readFileSync(path.join(root,observationsGuidePath),'utf8');
 assert.ok(archiveHome.includes(']('+observationsGuidePath+')'));
 assert.deepEqual(catalog.files.find(x=>x.path===observationsGuidePath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 17319, "previous_sha256": "e2a48377acee1066dbeaca1dbfd2317e98072fa348cf5a14709b19c60511922d"}, {"date": "2026-12-06", "previous_bytes": 17968, "previous_sha256": "0882dc508cbde26e2e0aa37c02c392436e40913637e79399024703b0b160ab1f"}, {"date": "2026-12-06", "previous_bytes": 18199, "previous_sha256": "0319f888a66c35f8b6443c350d5428286e8687b9af40cd6c0e5cddcbddb9d970"}, {"date": "2026-12-07", "previous_bytes": 18313, "previous_sha256": "3cc74583d0492d66bfeac07fe2fc0f2f01a767161ec1d163aafa7e99acd0cdc1"}, {"date":"2026-12-08","previous_bytes":18543,"previous_sha256":"637b916af8e7d850571ab3e54e526b185718249258ffa9fa74513349d34fd285"}]);
-assert.deepEqual(catalog.files.find(x=>x.path===octoberSummaryReaderPath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 10338, "previous_sha256": "f2deedc2a000ee76392d981c0d4ca96c90a5f21e43fdf1ce36b28f4bea10f8a9"}, {"date": "2026-12-06", "previous_bytes": 10474, "previous_sha256": "8d4d39079560c0528abe19128850be12eca5e60448a126b796f7bb6ed6215fae"}]);
+assert.deepEqual(catalog.files.find(x=>x.path===octoberSummaryReaderPath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 10338, "previous_sha256": "f2deedc2a000ee76392d981c0d4ca96c90a5f21e43fdf1ce36b28f4bea10f8a9"}, {"date": "2026-12-06", "previous_bytes": 10474, "previous_sha256": "8d4d39079560c0528abe19128850be12eca5e60448a126b796f7bb6ed6215fae"},{"date":"2026-12-08","previous_bytes":10611,"previous_sha256":"908157d9232711e602561dab6b37c2cfd8dbadeed5e0b53e8be2bd765e83f1b8"}]);
 const travelMarketFile='markets/foreign-package-travel.md';
 const travelMarket=catalog.files.find(x=>x.path===travelMarketFile);
 const travelMarketText=fs.readFileSync(path.join(root,travelMarketFile),'utf8');
