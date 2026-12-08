@@ -633,11 +633,14 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await waitForArticle(page,data.markets.find(m=>m.id===foodId).title);
    const foodPage=page.locator('#main');
    const foodText=await foodPage.innerText();
-   for(const phrase of ['1,929件','経営者・役員899人','導入済みは13.3%','22.0%','103人に限ると、89.3%'])
+   for(const phrase of ['1,929件','経営者・役員899人','導入済みは13.3%','22.0%','120人のうち99.2%','103人に限ると、89.3%','全国の飲食店を数えた導入率ではありません'])
     assert.ok(foodText.includes(phrase),phrase);
    assert.ok(!foodText.includes('導入済みは9.6%'));
-   for(const name of ['syoryokuka-1.pdf#page=6','/20260714','/20240603'])
+   for(const name of ['syoryokuka-1.pdf#page=7','/20260714','/20240603'])
     assert.ok(await foodPage.locator('a[href$="'+name+'"]').count()>0,name);
+   const foodObserved=foodPage.locator('details.claim-evidence').filter({hasText:'120人のうち99.2%'});
+   assert.equal(await foodObserved.count(),1);
+   assert.ok(await foodObserved.locator('a[href*="/2026/07/"][href$=".pdf#page=12"]').count()>0);
    const dentalId='jp-dental-ehr-rececon-gap.md';
    await page.goto(base+'#markets/'+dentalId);
    await waitForArticle(page,data.markets.find(m=>m.id===dentalId).title);
