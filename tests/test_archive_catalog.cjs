@@ -836,7 +836,7 @@ for(const marker of ['69.0分','76.1分','427円','572円','2,494グラム','2,5
 const observationsGuidePath='context/observations-guide.md';
 const observationsGuide=fs.readFileSync(path.join(root,observationsGuidePath),'utf8');
 assert.ok(archiveHome.includes(']('+observationsGuidePath+')'));
-assert.deepEqual(catalog.files.find(x=>x.path===observationsGuidePath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 17319, "previous_sha256": "e2a48377acee1066dbeaca1dbfd2317e98072fa348cf5a14709b19c60511922d"}, {"date": "2026-12-06", "previous_bytes": 17968, "previous_sha256": "0882dc508cbde26e2e0aa37c02c392436e40913637e79399024703b0b160ab1f"}, {"date": "2026-12-06", "previous_bytes": 18199, "previous_sha256": "0319f888a66c35f8b6443c350d5428286e8687b9af40cd6c0e5cddcbddb9d970"}, {"date": "2026-12-07", "previous_bytes": 18313, "previous_sha256": "3cc74583d0492d66bfeac07fe2fc0f2f01a767161ec1d163aafa7e99acd0cdc1"}]);
+assert.deepEqual(catalog.files.find(x=>x.path===observationsGuidePath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 17319, "previous_sha256": "e2a48377acee1066dbeaca1dbfd2317e98072fa348cf5a14709b19c60511922d"}, {"date": "2026-12-06", "previous_bytes": 17968, "previous_sha256": "0882dc508cbde26e2e0aa37c02c392436e40913637e79399024703b0b160ab1f"}, {"date": "2026-12-06", "previous_bytes": 18199, "previous_sha256": "0319f888a66c35f8b6443c350d5428286e8687b9af40cd6c0e5cddcbddb9d970"}, {"date": "2026-12-07", "previous_bytes": 18313, "previous_sha256": "3cc74583d0492d66bfeac07fe2fc0f2f01a767161ec1d163aafa7e99acd0cdc1"}, {"date":"2026-12-08","previous_bytes":18543,"previous_sha256":"637b916af8e7d850571ab3e54e526b185718249258ffa9fa74513349d34fd285"}]);
 assert.deepEqual(catalog.files.find(x=>x.path===octoberSummaryReaderPath).editorial_later_revisions,[{"date": "2026-12-06", "previous_bytes": 10338, "previous_sha256": "f2deedc2a000ee76392d981c0d4ca96c90a5f21e43fdf1ce36b28f4bea10f8a9"}, {"date": "2026-12-06", "previous_bytes": 10474, "previous_sha256": "8d4d39079560c0528abe19128850be12eca5e60448a126b796f7bb6ed6215fae"}]);
 const travelMarketFile='markets/foreign-package-travel.md';
 const travelMarket=catalog.files.find(x=>x.path===travelMarketFile);
@@ -891,13 +891,20 @@ for(const snapshot of observationSnapshots){
 }
 assert.equal(observationSnapshots.reduce((n,x)=>n+x.new_observations.length,0),131);
 assert.equal(observationKeys.size,30);
+for(const snapshot of observationSnapshots){
+ const original=snapshot.new_observations.find(x=>x.topic==='microwave_45X');
+ assert.ok(original);
+ assert.equal(original.growth_promoted,false);
+ assert.match(original.finding,/displayed monthly quantitysum \.048→\.055 but recent3months \.010→\.009/);
+}
+
 assert.equal([...observationKeys.values()].filter(xs=>xs.length===5).length,22);
 const followupIds=observationSnapshots[0].candidate_followups.map(x=>x.id);
 assert.equal(new Set(followupIds).size,11);
 for(const x of observationSnapshots) assert.deepEqual(x.candidate_followups.map(r=>r.id),followupIds);
 assert.deepEqual(followupIds.filter(id=>new Set(observationSnapshots.map(x=>JSON.stringify(x.candidate_followups.find(r=>r.id===id)))).size>1),['app-rank-continuity','household-ranking-classification-audit']);
 assert.deepEqual(observationsGuide.split(/^## /m).filter(x=>/^\d+件の|^10月28日以降/.test(x)).map(x=>[...x.matchAll(/^\d+\. /gm)].length),[22,8,11]);
-for(const marker of ['131行','観測は30件','累計15日分、連続14日','累計16日分・連続1日','13.34%減','3.15%減','4週間の条件','現在の需要や出典を確認し直した記事ではありません']){
+for(const marker of ['131行','観測は30件','累計15日分、連続14日','累計16日分・連続1日','13.34%減','3.15%減','4週間の条件','現在の需要を測り直したものではありません']){
  assert.ok(observationsGuide.includes(marker),marker);
 }
 for(const link of observationsGuide.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(observationsRoot,link[1].split('#')[0])),link[1]);
@@ -943,6 +950,26 @@ const searchGuidePath='context/search-findings-guide.md';
 const searchGuide=fs.readFileSync(path.join(root,searchGuidePath),'utf8');
 assert.ok(archiveHome.includes(']('+searchGuidePath+')'));
 assert.match(searchGuide,/12月7日の原典照合.*263分を採用/);
+assert.deepEqual(catalog.files.find(x=>x.path===searchGuidePath).editorial_later_revisions,[
+ {date:'2026-12-07',previous_bytes:10283,previous_sha256:'9c64178c9b107d1608318a249fbd5ace68621be5017cd3ea3564dea971d5100d'},
+ {date:'2026-12-08',previous_bytes:10442,previous_sha256:'c25457eab938b4d739c3428cbbb300b7186b56b03baf99bb32362532a3bd51b4'}
+]);
+const microwaveGuidePath='artifacts/series/2026-10-22/household/report-ja.md';
+const microwaveBasis=fs.readFileSync(path.join(root,microwaveGuidePath),'utf8');
+const microwaveObservation=observationsGuide.match(/^15\. \[電子レンジ\][\s\S]*?(?=^16\. )/m)?.[0];
+const microwaveSearch=searchGuide.match(/^\| 10月22日 \|.*$/m)?.[0];
+for(const section of [microwaveObservation,microwaveSearch]){
+ assert.ok(section?.includes('](../'+microwaveGuidePath+')'));
+ assert.match(section,/12か月で(?:は)?0\.048台から0\.055台、6〜8月で(?:は)?0\.010台から0\.009台/);
+ assert.doesNotMatch(section,/12か月で購入台数が増え/);
+}
+assert.match(microwaveSearch,/公表値の丸めだけを考慮しても、どちらの期間も増減の方向は断定できません/);
+assert.match(microwaveObservation,/0を含むため、丸める前の推計値が増えたか減ったかは断定できません/);
+assert.match(microwaveObservation,/調査対象に選ばれた世帯によるばらつきは含まれません/);
+for(const range of ['−0.005〜+0.019','−0.004〜+0.002','+0.007〜+0.017']){
+ assert.ok(microwaveBasis.includes(range),range);
+ assert.ok(microwaveObservation.includes(range+'台'),range);
+}
 assert.match(observationsGuide,/40分、2025年42分.*3分増.*合計.*263分/);
 assert.match(oct18Text,/概要.*267分.*本文と図11は263分/);
 assert.match(oct18Text,/northern-ireland-report\.pdf\?v=423149#page=9/);
