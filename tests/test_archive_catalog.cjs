@@ -62,7 +62,29 @@ for(const [file,originalHash,earlier] of archivedMethods){
   assert.ok(text.includes('159,846円、その前の12か月が161,689円'));
   assert.ok(text.includes('家計調査が公表した保険全体の金額ではありません'));
   assert.deepEqual(entry.editorial_later_revisions,[earlier,{"date": "2026-12-06", "previous_bytes": 2559, "previous_sha256": "412d2a1399c6e30f6c05bbc0b634a7431b0eb50499d5b8b0bb6914d6ffc83e7e"}]);
- }else assert.deepEqual(entry.editorial_later_revisions,[earlier]);
+ }else {
+  assert.deepEqual(entry.editorial_later_revisions,[earlier,{
+   date:'2026-12-08',previous_bytes:1281,previous_sha256:'151d282b7cc8676c74aa97114a5b7ac80765be625d46a14d13c1ceb31b13898a'
+  }]);
+  const method=fs.readFileSync(path.join(root,file),'utf8');
+  for(const link of method.matchAll(/\]\((?!https?:)([^)]+)\)/g)){
+   assert.ok(fs.statSync(path.resolve(root,path.dirname(file),link[1])).isFile(),link[1]);
+  }
+  const sections=method.split(/^## /m);
+  assert.match(sections[0],/現在の需要を判定するページではありません/);
+  assert.match(sections[2],/月ごとの購入台数を足すと.*0\.048台から0\.055台.*0\.010台から0\.009台/);
+  assert.match(sections[2],/12か月なら−0\.005〜\+0\.019台、6〜8月なら−0\.004〜\+0\.002台/);
+  assert.match(sections[2],/0を含むので.*断定できません/);
+  assert.match(sections[2],/標本誤差が入っていません/);
+  assert.match(sections[3],/月平均.*新規求人数は13\.2%増、就職件数は10\.3%増/);
+  assert.match(sections[3],/比べた2職業・5指標・12か月.*2019年まで一つの系列としてつないだりはできません/);
+  const overlapEvidence=JSON.parse(fs.readFileSync(path.join(root,'artifacts/series/2026-11-01/jobs-overlap.json'),'utf8'));
+  const firstPairs=overlapEvidence.prior_version_evidence.comparison.comparison_pairs;
+  const later=overlapEvidence.monthly_update.comparison;
+  assert.ok(sections[3].includes('月平均'+firstPairs+'組'));
+  assert.ok(sections[3].includes(later.equal_pairs+'組'));
+  assert.equal(later.classification_bridge_proven,false);
+ }
 }
 const archivedPurchaseComparisons=[
   [
