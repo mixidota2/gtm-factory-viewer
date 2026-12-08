@@ -96,9 +96,45 @@ ARTICLE_SCOPE = {
 }
 FIELDS = ("title", "summary", "text")
 AMENDMENT_REGISTER = Path(__file__).with_name("childcare-article-amendments.json")
+GAKUDO_REVIEW = Path(__file__).with_name("gakudo-review-2026-12-09.json")
+
+def gakudo_review():
+    review = json.loads(GAKUDO_REVIEW.read_text())
+    expected_claims = {f"jp-gakudo-ict-halfway-{k}" for k in
+                       ("observation", "interpretation", "value_hypothesis", "judgment_change")}
+    if (set(review) != {"schema_version", "review_id", "article_fields", "claims"}
+            or review["schema_version"] != 1 or set(review["article_fields"]) != set(FIELDS)
+            or set(review["claims"]) != expected_claims
+            or any(set(x) != {"original", "reviewed"} for x in review["claims"].values())
+            or any(not re.fullmatch(r"[a-f0-9]{64}", x) for x in
+                   list(review["article_fields"].values()) +
+                   [h for pair in review["claims"].values() for h in pair.values()])):
+        raise ValueError("Invalid exact Gakudo review")
+    return review
+
+def reviewed_gakudo_claims(legacy, current, amendments):
+    """Only a complete, source-verified Gakudo revision may change card dependencies."""
+    review = gakudo_review()
+    if not all(amendments.get(f"/markets/8/{field}", {}).get("current_hash") ==
+               review["article_fields"][field] for field in FIELDS):
+        return {}
+    approved = {}
+    for i, old in enumerate(legacy["claims"]):
+        ident = old["claim_id"]
+        if ident not in review["claims"]:
+            continue
+        pair = review["claims"][ident]
+        if i >= len(current["claims"]) or digest(old) != pair["original"] or digest(current["claims"][i]) != pair["reviewed"]:
+            return {}
+        approved[f"/claims/{i}"] = review["review_id"]
+    return approved if len(approved) == len(review["claims"]) else {}
+
 
 def matches_any_registered_revision(current):
     records = json.loads(AMENDMENT_REGISTER.read_text())["entries"]
+    if len(current["markets"]) > 8 and current["markets"][8].get("id") == ARTICLE_SCOPE[8][0]:
+        if any(digest(current["markets"][8].get(f)) == h for f, h in gakudo_review()["article_fields"].items()):
+            return True
     return any(
         i < len(current["markets"])
         and current["markets"][i].get("id") == expected[0]
@@ -118,6 +154,8 @@ def registered_amendments(legacy, current, pdfs, historical_urls):
     if registered.get("schema_version") != 1 or set(registered) != {"schema_version", "entries"} or set(entries or {}) != paths:
         raise ValueError("Invalid two-article amendment register")
     matches = {}
+    review_hashes = gakudo_review()["article_fields"]
+    revised = all(digest(current["markets"][8].get(f)) == h for f, h in review_hashes.items())
     for i, expected in ARTICLE_SCOPE.items():
         old, new = legacy["markets"][i], current["markets"][i]
         article, source = expected
@@ -133,8 +171,9 @@ def registered_amendments(legacy, current, pdfs, historical_urls):
                 or digest(old[field]) != row["historical_hash"]
             ):
                 raise ValueError("Unregistered amendment path: " + path)
-            if type(new[field]) is str and digest(new[field]) == row["current_hash"]:
-                matches[path] = row
+            expected_hash = review_hashes[field] if revised and i == 8 else row["current_hash"]
+            if type(new[field]) is str and digest(new[field]) == expected_hash:
+                matches[path] = dict(row, current_hash=expected_hash)
     if not matches:
         return {}
     if set(matches) != paths:

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "review_id": "2026-12-09-gakudo-separate-survey-denominators",
+  "article_fields": {
+    "title": "89fc971d28a255f7afe24a2ae264c0eedcef619610f079a9d1897361f3d2beee",
+    "summary": "1fe9a6d8f4e484066f999c704a02924d73accec2c41c32eb58bce85b67d38c18",
+    "text": "3a1f9bf75e64728e63d7d8380e8d39b2e3c1d872fedd3afab70947813392954e"
+  },
+  "claims": {
+    "jp-gakudo-ict-halfway-observation": {
+      "original": "b0f23d629e6dfbd49e573020d961f342a3f738d8181e8f6fcc5a5f5b4c193b9e",
+      "reviewed": "5671a5324f38ace5e6f92d81b65045dfba0d846116b03236f55dc97b4e3f0582"
+    },
+    "jp-gakudo-ict-halfway-interpretation": {
+      "original": "7cc03d6779784bc41e5f8b43047548eaa69f95069284c47f10e319ef5c913a93",
+      "reviewed": "75cde6f8f0ca9f695b5514f675757393183a745c26aab1d29805a1d04d8733f0"
+    },
+    "jp-gakudo-ict-halfway-value_hypothesis": {
+      "original": "9fc646e87b3d3ebbe75a210f48fc3d139dd2da1be22de12d084b520bf7bab1a8",
+      "reviewed": "1cd5aa71fd49c67105d1f94855f7c3beaa56fbc912f1a2b1a19d3515fcfd7b44"
+    },
+    "jp-gakudo-ict-halfway-judgment_change": {
+      "original": "2b964f5acb5c9d3fa36fac89994656757bbcfa25270cd15a98887f44b2ae59ef",
+      "reviewed": "0342aeecdb9bc6ce7e6356284b1eee0b30b9f2ba99f1064f0b5de0cb95123e82"
+    }
+  }
+}

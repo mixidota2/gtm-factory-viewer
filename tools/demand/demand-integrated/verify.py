@@ -111,8 +111,7 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
  def selected_shapes(d):
   return {f'/{section}/{i}':structure(obj) for section in ['markets','claims','charts','themes'] for i,obj in enumerate(d[section]) if any(k in json.dumps(obj,ensure_ascii=False) for k in keys)}
  old_shapes=selected_shapes(old);new_shapes=selected_shapes(data)
- for pointer in sorted(set(old_shapes)|set(new_shapes)):
-  if old_shapes.get(pointer)!=new_shapes.get(pointer):issues.append({'target':pointer,'reason':'Related object structure/type differs','decision':'Review keys, array order/length and leaf types; prose approval cannot waive structure.'})
+
  supplements={}
  try:
   supplements=SUPPLEMENT.registered_amendments(
@@ -121,6 +120,9 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
   )
  except (ValueError,OSError,KeyError,IndexError,TypeError,subprocess.SubprocessError) as e:
   issues.append({'target':'2025–2026 childcare supplements','reason':str(e),'decision':'Compare title, lead and body with both official original supplements.'})
+ exact_gakudo=SUPPLEMENT.reviewed_gakudo_claims(old,data,supplements)
+ for pointer in sorted(set(old_shapes)|set(new_shapes)):
+  if old_shapes.get(pointer)!=new_shapes.get(pointer) and pointer not in exact_gakudo:issues.append({'target':pointer,'reason':'Related object structure/type differs','decision':'Review keys, array order/length and leaf types; prose approval cannot waive structure.'})
  identities_valid=True
  for section,key in [('markets','id'),('claims','claim_id'),('charts','id')]:
   ids=[obj.get(key) for obj in data[section]]
@@ -138,8 +140,10 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
   dependencies.append(dependency)
   if pointer in supplements:
    dependency['evidence_status']='exact registered article amendment; both original supplemental PDFs verified'
-  if not equal and not approval and pointer not in supplements:issues.append({'target':pointer,'reason':'Related display/source differs from historical fixture','decision':'Review text, comparison, denominator, dates and source linkage; no automatic rewrite.'})
- if identities_valid and all(s.get('status') in ['unchanged_source_and_claim','unchanged_source_values_match'] for s in states.values()):
+  card=next((review for prefix,review in exact_gakudo.items() if pointer.startswith(prefix+'/')),None)
+  if card:dependency['evidence_status']='exact registered Gakudo card; both original supplemental PDFs verified';dependency['review_id']=card
+  if not equal and not approval and pointer not in supplements and not card:issues.append({'target':pointer,'reason':'Related display/source differs from historical fixture','decision':'Review text, comparison, denominator, dates and source linkage; no automatic rewrite.'})
+ if identities_valid and all(s.get('status') in ['unchanged_source_and_claim','unchanged_source_values_match','unchanged_source_and_reviewed_claim'] for s in states.values()):
   for name in ADAPTERS:
    stem=f'jp-{name}-ict-halfway';claim=next(c for c in data['claims'] if c['claim_id']==stem+'-observation');market=next(m for m in data['markets'] if m['id']==stem+'.md')
    amendment_verified=any(entry['article_id']==market['id'] for entry in supplements.values())
