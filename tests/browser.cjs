@@ -454,7 +454,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     await page.locator('#card-results a[href="#markets/jp-merihari-consumption.md"]').click();
     await page.waitForFunction(()=>document.querySelector('#main h1')?.textContent.includes('2026年7月'));
     const article=await page.locator('#main').innerText();
-    for(const phrase of ['8月に宿泊業と飲食店が売り上げたお金','2026年10月23日に公表した2026年8月速報','718,854','1,833,150','宿泊業は2.3%、飲食店は3.7%増えました','客数や実質利用量を測った値ではありません。','前月比ではありません','丸めている','全34業種','宿泊料と外食も物価の変化を除いた増減率です','全14頁の通読'])assert.ok(article.includes(phrase),phrase);
+    for(const phrase of ['宿泊業と飲食店が売り上げた金額は別の統計','10月23日公表','718,854','1,833,150','+2.3%','+3.7%','640,093','1,626,706','+11.4%','物価調整前','前月比ではありません','丸めている','全34業種','物価の変化を除いた実質値','全14頁の通読','17.1%増えましたが','勤労者世帯だけでは3.9%減りました','8月はこの表に入れておらず'])assert.ok(article.includes(phrase),phrase);
     assert.equal(await page.locator('#main details.claim-evidence').count(),6);
     assert.equal(await page.locator('#main a[href="https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040497870#page=7"]').count(),1);
     assert.equal(await page.locator('#main a[href="https://www.stat.go.jp/data/mbss/kekka/pdf/m202608.pdf#page=4"]').count(),1);
@@ -472,7 +472,8 @@ const server = http.createServer(require('./static_server.cjs')(html));
     const claimText=await detail.innerText();
     assert.ok(claimText.includes('2026年10月23日に保存した照合記録'));
     assert.ok(claimText.includes('公式PDFの1・4・5ページを画像で確認'));
-    assert.ok(claimText.includes('元のPDFを取り直して確認していません'));
+    assert.ok(claimText.includes('2026年12月9日に両月の公式PDFを取り直し'));
+    assert.ok(await detail.locator('a[href="https://www.stat.go.jp/data/mbss/kekka/pdf/m202609.pdf"]').count()>0);
     assert.ok(await detail.locator('a[href="https://www.stat.go.jp/data/mbss/kekka/pdf/m202608.pdf"]').count()>0);
    }
    console.log('PASS dated August addendum, source, search, article/back/reset and claim navigation at '+viewport.width);

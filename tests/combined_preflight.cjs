@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'824dbbc7c971a61537bd627b50167a427e95b989a89d0588fd61222ec58276d0','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'664b92f0b59a72752245478b79d7918f7ee314db9a3a3b20f87e8bbcf3375108','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -292,6 +292,19 @@ module.exports=function(candidate){
 
 
 
+ const merihari=d.markets.find(x=>x.id==='jp-merihari-consumption.md');
+ const householdSpend=d.claims.find(x=>x.claim_id==='jp-merihari-consumption-observation');
+ assert(householdSpend.source_urls.some(u=>u.includes('000040539063')),'October household data require the fixed monthly e-Stat PDF');
+ assert(householdSpend.source_urls.some(u=>u.includes('000040523986')),'September household data require the fixed monthly e-Stat PDF');
+ assert.equal(merihari.text.split('\n\n')[1],merihari.summary);
+ assert(merihari.text.includes('| 9月 | 289,536円／−6.8% | 3,452円／+17.1% | 16,722円／+2.3% |'));
+ assert(merihari.text.includes('| 10月 | 310,784円／−1.4% | 3,566円／+16.6% | 17,053円／+4.7% |'));
+ for(const phrase of ['勤労者世帯だけでは3.9%減りました','8月はこの表に入れておらず','9月のように調査月が重なっても','共通の利用量を求めることはできません'])assert(merihari.text.includes(phrase),phrase);
+ assert.deepEqual(householdSpend.source_locators.find(r=>r.url.includes('000040523986')).pdf_pages,[1,7,8]);
+ for(const [kind,val] of [['lodging','640,093'],['restaurants','1,626,706']]){
+  const c=d.claims.find(x=>x.claim_id==='jp-merihari-consumption-seller-2026-08-'+kind);
+  assert(c.text.includes(val)&&c.source_urls.some(u=>u.endsWith('m202609.pdf')));
+ }
  const sellerCases=[
   ['jp-merihari-consumption-seller-2026-08-lodging','718,854','2025年8月より2.3%','客数や利用量が増えたか'],
   ['jp-merihari-consumption-seller-2026-08-restaurants','1,833,150','2025年8月より3.7%','客数や利用量が増えたか'],
