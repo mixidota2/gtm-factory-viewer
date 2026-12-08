@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "review_id": "2026-12-09-nursery-usage-vs-subsidized-effects",
+  "article_fields": {
+    "title": "d4bdf42ebbe7ab40187e9e97ffb8a8a37bc40bb45ebf9fbbc5d1a45167ea614e",
+    "summary": "5524bc9e1dd9d2713c6231c5e0f3b3fdf1d9debe28ddef46a0b52decddfc04ae",
+    "text": "55640fa370fe24af9b7c775b45318e7e52c59ed67402972e34e32ea4bdde40ba"
+  },
+  "claims": {
+    "jp-nursery-ict-halfway-observation": {
+      "original": "7c1403289995a857d50abd4dec3896b1463db19e7f0aff643b2c13dda156e48c",
+      "reviewed": "4031ca3adf371654175156f4ab954c8643c3a63a2d6b28eeb6c0b02c49d58740"
+    },
+    "jp-nursery-ict-halfway-interpretation": {
+      "original": "55ece053ec2e1080ecfacfbaf5553ee22d1967b27a22e299f00aff1612dc3cd8",
+      "reviewed": "a4d0b71c69ae7d504a412a37fb7ecac566533eeccb573cd4f99bcf3cade78c52"
+    },
+    "jp-nursery-ict-halfway-value_hypothesis": {
+      "original": "66d8dea8e909d8606994ef701d5435ab1fd71ac0234ce2977a9a1239af8bffde",
+      "reviewed": "cf6b96af2c07eaecdee7bdbea82ca3bf3016e92dd511a138b386f93bfc00ddf7"
+    },
+    "jp-nursery-ict-halfway-judgment_change": {
+      "original": "a74f2a80247b8e1b2beea0e7c980371dae1d7c395c34726eeffd6cfc886d0b5f",
+      "reviewed": "33ac66c0d0336141f31b5229f600a51b1e5d5366624f97c4c8d054e0888b5fdc"
+    }
+  }
+}

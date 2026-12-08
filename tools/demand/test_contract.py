@@ -114,6 +114,24 @@ class ReviewedRenderer(unittest.TestCase):
     code,r=self.evaluate(raw);self.assertEqual(code,3)
     self.assertTrue(any(x['target'].startswith(f'/claims/{index}') for x in r['issues']))
 
+ def test_nursery_exact_review_does_not_accept_mixed_denominators_or_pdf_locators(self):
+  import copy,re
+  clean=self.check.snapshot(self.current)
+  index=next(i for i,c in enumerate(clean['claims']) if c['claim_id']=='jp-nursery-ict-halfway-observation')
+  status,r=self.evaluate(self.current)
+  self.assertEqual(status,0)
+  leaf=next(x for x in r['dependencies'] if x['json_pointer']==f'/claims/{index}/text')
+  self.assertIn('nursery-usage-vs-subsidized-effects',leaf.get('review_id',''))
+  for mutation in ['denominator','pdf_page','prior_card']:
+   changed=copy.deepcopy(clean);c=changed['claims'][index]
+   if mutation=='denominator':c['population_denominator']=c['population_denominator'].replace('1,305施設','16,709施設')
+   if mutation=='pdf_page':c['source_locators'][-1]['pdf_pages'][1]=4
+   if mutation=='prior_card':changed['claims'][index]=self.check.snapshot(self.baseline.read_bytes())['claims'][index]
+   raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+   with self.subTest(mutation=mutation):
+    code,r=self.evaluate(raw);self.assertEqual(code,3)
+    self.assertTrue(any(x['target'].startswith('/claims/') for x in r['issues']))
+
  def test_real_gakudo_adapter_requires_both_exact_card_and_original_values(self):
   import copy
   claim=next(c for c in self.check.snapshot(self.current)['claims'] if c['claim_id']=='jp-gakudo-ict-halfway-observation')

@@ -120,9 +120,9 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
   )
  except (ValueError,OSError,KeyError,IndexError,TypeError,subprocess.SubprocessError) as e:
   issues.append({'target':'2025–2026 childcare supplements','reason':str(e),'decision':'Compare title, lead and body with both official original supplements.'})
- exact_gakudo=SUPPLEMENT.reviewed_gakudo_claims(old,data,supplements)
+ exact_childcare=SUPPLEMENT.reviewed_childcare_claims(old,data,supplements)
  for pointer in sorted(set(old_shapes)|set(new_shapes)):
-  if old_shapes.get(pointer)!=new_shapes.get(pointer) and pointer not in exact_gakudo:issues.append({'target':pointer,'reason':'Related object structure/type differs','decision':'Review keys, array order/length and leaf types; prose approval cannot waive structure.'})
+  if old_shapes.get(pointer)!=new_shapes.get(pointer) and pointer not in exact_childcare:issues.append({'target':pointer,'reason':'Related object structure/type differs','decision':'Review keys, array order/length and leaf types; prose approval cannot waive structure.'})
  identities_valid=True
  for section,key in [('markets','id'),('claims','claim_id'),('charts','id')]:
   ids=[obj.get(key) for obj in data[section]]
@@ -140,8 +140,8 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
   dependencies.append(dependency)
   if pointer in supplements:
    dependency['evidence_status']='exact registered article amendment; both original supplemental PDFs verified'
-  card=next((review for prefix,review in exact_gakudo.items() if pointer.startswith(prefix+'/')),None)
-  if card:dependency['evidence_status']='exact registered Gakudo card; both original supplemental PDFs verified';dependency['review_id']=card
+  card=next((review for prefix,review in exact_childcare.items() if pointer.startswith(prefix+'/')),None)
+  if card:dependency['evidence_status']='exact registered childcare card; both original supplemental PDFs verified';dependency['review_id']=card
   if not equal and not approval and pointer not in supplements and not card:issues.append({'target':pointer,'reason':'Related display/source differs from historical fixture','decision':'Review text, comparison, denominator, dates and source linkage; no automatic rewrite.'})
  if identities_valid and all(s.get('status') in ['unchanged_source_and_claim','unchanged_source_values_match','unchanged_source_and_reviewed_claim'] for s in states.values()):
   for name in ADAPTERS:

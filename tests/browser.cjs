@@ -653,7 +653,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.ok(await dentalPage.locator('a[href$="'+name+'"]').count()>0,name);
    for(const [slug,phrases,link] of [
     ['jp-gakudo-ict-halfway.md',['13,339か所（51.4%）','25,928か所','1年間の伸びとはみなしません','1,004','30.5%','オンラインで申し込んだ割合には使えません'],'80.pdf#page=28'],
-    ['jp-nursery-ict-halfway.md',['16,709施設','1,305施設','82.7%','会計・勤怠記録'],'250.pdf#page=1'],
+    ['jp-nursery-ict-halfway.md',['16,709施設','1,305施設','82.7%','会計・勤怠記録','238施設','21〜30分','全1,305施設の平均でも、職員1人当たりの実測値でもありません'],'250.pdf#page=1'],
    ]){
     await page.goto(base+'#markets/'+slug);
     await waitForArticle(page,data.markets.find(m=>m.id===slug).title);
