@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'8aa98a01009f6f59b98110ad0fedd0be3c5c14a4cdf03b3a3a3615371a3eb069','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'42dc4b7eabed331f348a6d8fe58cf569c15cf0b7d09e0711b533ee37fd56a62f','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -44,6 +44,14 @@ module.exports=function(candidate){
  assert(food.text.includes(food.summary));assert(food.summary.includes('899人のうち13.3%'));
  assert(food.text.includes('導入済みは13.3%、検討中を含めた割合は22.0%'));
  assert(foodClaim.text.includes('103人のうち89.3%'));assert(foodClaim.source_locators.exact_primary_page.includes('n=899'));
+ assert(foodClaim.source_urls.includes('https://www.maff.go.jp/j/shokusan/gaisyoku/attach/pdf/syoryokuka-1.pdf#page=7'),'job ratios are on printed page 6 but PDF page 7');
+ assert(!foodClaim.source_urls.some(u=>u.endsWith('syoryokuka-1.pdf#page=6')));
+ assert(foodClaim.source_urls.some(u=>u.includes('/2026/07/')&&u.endsWith('.pdf#page=12')));
+ assert(foodClaim.text.includes('120人のうち99.2%'));
+ for(const token of ['ハローワークを通さない募集は入りません','全国の飲食店を数えた導入率ではありません','120人のうち99.2%','103人に限ると、89.3%','効果が改善したかどうかも分かりません'])assert(food.text.includes(token),token);
+ assert.match(foodClaim.population_denominator,/899人.*120人.*103人/);
+ const foodInterpretation=d.claims.find(c=>c.claim_id==='jp-food-store-ops-shortage-interpretation');
+ assert.match(foodInterpretation.text,/作業時間や支払いを計測した結果ではありません/);
  const air=d.markets.find(m=>m.id==='jp-aircon-rebound-divergence.md');
  assert.equal(air.proxy_map,false);assert(!d.themes.some(x=>x.memos.includes(air.id)));
  assert.equal(air.text.split('\n\n')[0], '# '+air.title);
