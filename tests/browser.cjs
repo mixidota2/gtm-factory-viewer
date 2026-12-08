@@ -269,6 +269,18 @@ const server = http.createServer(require('./static_server.cjs')(html));
     const globalTitle=data.editorial.cards.find(c=>c.id===id).title;
     await page.waitForFunction(({id,title})=>location.hash==='#global/'+id && document.querySelector('#main h1')?.textContent===title,{id,title:globalTitle});
     assert.ok(await page.locator('#main a[href^="http"]').count()>0);
+
+    if(id==='us-electricity'){
+     const archive='https://www.eia.gov/electricity/monthly/archive/september2026.zip';
+     assert.equal(await page.locator('#main .observation').count(),4);
+     for(const key of ['us-household','us-commercial','us-industrial','us-all']){
+      const expected=data.editorial.observations.find(o=>o.id===key);
+      const row=page.locator('#main .observation').filter({has:page.getByRole('heading',{name:expected.label,exact:true})});
+      assert.equal(await row.locator('a[href="'+archive+'"]').count(),1,key);
+      assert.ok((await row.innerText()).includes('B54:F55'),key);
+     }
+     assert.equal(await page.locator('#main a[href*="/monthly/xls/table_5_0"]').count(),0);
+    }
     assert.equal(await page.evaluate(()=>document.activeElement?.id),'main','overseas article owns keyboard focus');
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('href')),'#global-library');

@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c55a17ed4412129257903d2e49132dc573eaba3ea87a38d4fcd48310b90f2391','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'1cb8aa9626ae84df4918c4c8e3f71fa093d45d73f866d81a09b0bbc49676c10b','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -265,7 +265,7 @@ module.exports=function(candidate){
  assert.equal(money.observations.length,5);
  for(const fact of ['27.51%','0.28%','6.62%','0.06%','1.38%','7.32%','7.92%','0.54%','0.03%減','延べ宿泊数と客室単価を掛けても、客室の売上は求められません'])assert(money.body.includes(fact),fact);
  for(const fact of ['348.6768円','443.3427円','6.56%','166.90ユーロ','6.34%','品質を固定した価格指数でもありません'])assert(money.text.includes(fact),fact);
- assert.equal(new Set([...money.text.matchAll(/https:\/\/[^)\s]+/g)].map(m=>m[0])).size,15);
+ assert.equal(new Set([...money.text.matchAll(/https:\/\/[^)\s]+/g)].map(m=>m[0])).size,14); // Two rolling XLSX links now point to one fixed-edition archive.
  for(const [id,v,scope] of [
   ['jp-coffee',27.51,'品質や銘柄を固定した価格指数ではありません'],
   ['us-household',6.56,'自家発電や自家消費を含む全需要'],
@@ -335,6 +335,7 @@ module.exports=function(candidate){
   assert(c.source_urls.length&&c.verification.read_scope&&c.verification.unread,id+' source');
  }
  require('./test_source_documentation.cjs')();
+ checkVintageElectricity(d);
  console.log('PASS combined fixed-content contract, construction displays, security sources');return html;
 };
 
@@ -346,3 +347,34 @@ function checkElectronicPrescriptionArticle(text) {
 }
 
 module.exports.checkElectronicPrescriptionArticle = checkElectronicPrescriptionArticle;
+
+function checkVintageElectricity(data) {
+ const {cards,observations,cross_industry_entries}=data.editorial;
+ const archive='https://www.eia.gov/electricity/monthly/archive/september2026.zip';
+ const power=cards.find(c=>c.id==='us-electricity');
+ const names=['us-household','us-commercial','us-industrial','us-all'];
+ assert.deepEqual(power.observations,names);
+ assert.equal(power.body.split(archive).length,2);
+ assert.equal(power.text.split(archive).length,6); // Article and all four source sections.
+ assert.ok(power.body.includes('2026年9月24日に公表した2026年7月までの月報'));
+ assert.ok(power.body.includes('確報に置き換えていません'));
+ assert.ok(power.body.includes('AIやデータセンターが使った電気が増えたとは判断できません'));
+ for(const [i, id] of names.entries()){
+  const record=observations.find(o=>o.id===id);
+  assert.deepEqual(record.source_urls,[archive],id);
+  assert.equal(record.source_publication_date,'2026-09-24',id);
+  assert.equal(record.verification_as_of,'2026-10-16',id);
+  for(const anchor of ['Table_5_01.xlsx','Table_5_02.xlsx','B54:F55'])assert.ok(record.source_locator.includes(anchor),id+': '+anchor);
+  const expected=[
+   [1511.617,1512.462,255.238,272.140,0.06,6.62,6.56],
+   [1477.431,1523.363,193.253,210.918,3.11,9.14,5.85],
+   [1042.720,1046.292,87.564,93.267,0.34,6.51,6.15],
+   [4039.004,4089.342,537.016,577.419,1.25,7.52,6.20],
+  ][i];
+  const keys=['volume_previous','volume_current','revenue_previous','revenue_current','volume_change_pct','revenue_change_pct','calculated_unit_price_change_pct'];
+  assert.deepEqual(keys.map(k=>record.values[k]),expected,id);
+ }
+ const comparison=cross_industry_entries.find(e=>e.id==='money-and-quantity');
+ assert.ok(comparison.text.includes(archive) && comparison.text.includes('B54:F55'));
+ assert.ok(!JSON.stringify(data.editorial).match(/monthly\/xls\/table_5_0[12]\.xlsx/));
+}
