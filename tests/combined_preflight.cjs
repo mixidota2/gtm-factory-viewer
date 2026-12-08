@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'7d781b61f770e5a7af3815a3461e58c476f5b8ab19f0286cf5723691ea79bbaf','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c55a17ed4412129257903d2e49132dc573eaba3ea87a38d4fcd48310b90f2391','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -312,6 +312,16 @@ module.exports=function(candidate){
   const c=d.claims.find(x=>x.claim_id==='jp-merihari-consumption-seller-2026-08-'+kind);
   assert(c.text.includes(val)&&c.source_urls.some(u=>u.endsWith('m202609.pdf')));
  }
+ const mediaArticle=d.markets.find(x=>x.id==='jp-phone-daily-stack.md');
+ const mediaClaim=d.claims.find(x=>x.claim_id==='jp-phone-daily-stack-observation');
+ assert(mediaClaim.text.includes('32.31%から31.86%へ下がり'),'mobile-only reach moved in the opposite direction from all-device video');
+ assert.equal(mediaArticle.text.split('\n\n')[1],mediaArticle.summary);
+ assert.match(mediaArticle.summary,/2020年度.*2025年度.*一方、2024年度と2025年度の日記を比べると、.*32\.31%から31\.86%/);
+ assert.match(mediaClaim.text,/別の日記式集計.*2024年度から2025年度.*同じ2024年度と2025年度の日記で.*32\.31%から31\.86%/);
+ assert.match(mediaClaim.population_denominator,/13〜79歳1,800人を対象にした2025年度調査/);
+ assert.match(mediaClaim.source_locators.mobile_video,/22行目.*E・H・I列/);
+ for(const phrase of ['32.31% → 31.86%','31.67% → 30.11%','35.96分 → 38.32分','47.36分 → 49.43分','111.30分 → 120.26分','149.57分 → 164.16分','3,600日分と1,800日分','ダウンロード済み動画を見る時間は、この行には含みません','標本誤差'])assert(mediaArticle.text.includes(phrase),phrase);
+ assert.match(mediaClaim.population_denominator,/1,800人.*3,600日分.*1,800日分/);
  const sellerCases=[
   ['jp-merihari-consumption-seller-2026-08-lodging','718,854','2025年8月より2.3%','客数や利用量が増えたか'],
   ['jp-merihari-consumption-seller-2026-08-restaurants','1,833,150','2025年8月より3.7%','客数や利用量が増えたか'],
