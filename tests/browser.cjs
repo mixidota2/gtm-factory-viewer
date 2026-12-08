@@ -597,9 +597,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await page.goto(base+'#markets/'+wasteId);
    await waitForArticle(page,data.markets.find(m=>m.id===wasteId).title);
    const waste=page.locator('#main');
-   for(const phrase of ['470万9,308件','400,664者','約16.1%','1億6,000万トン','2025年度の実績ではない'])
+   for(const phrase of ['470万9,308件','4,474,883件','404,017者','約16.4%','11月の件数は10月を下回りました','1億6,000万トン','7,000万件','66.5%は重量、電子化率67.9%は件数'])
     assert.ok((await waste.innerText()).includes(phrase),phrase);
-   for(const name of ['2026_10jwnet_toukei.pdf','2025_10jwnet_toukei.pdf','2025jwnet_toukei.pdf#page=5'])
+   for(const name of ['2026_10jwnet_toukei.pdf','2025_10jwnet_toukei.pdf','2026_11jwnet_toukei.pdf','2025_11jwnet_toukei.pdf','2025jwnet_toukei.pdf#page=5'])
     assert.ok(await waste.locator('a[href$="'+name+'"]').count()>0,name);
    const reuseId='jp-reuse-quality-trust.md';
    await page.goto(base+'#markets/'+reuseId);
