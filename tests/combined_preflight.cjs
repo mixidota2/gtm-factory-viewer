@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'61350dfec5ebfc23e7d28c96bdc5a9c661819cd7d3e40345430756e9f8e5bfc0','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'f347b26fedb21105bbfa5024f6e92c50ba8084f0f5a083a9cef40a1a395fb76d','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -68,6 +68,16 @@ module.exports=function(candidate){
  assert(air.text.includes('表示上の丸めだけでは')&&air.text.includes('標本誤差を考慮した増減の幅は調べていません'));
  const household=d.claims.find(c=>c.claim_id==='jp-aircon-rebound-divergence-household');
  assert(household.source_locators.table.includes('O314'));assert(household.values.includes('0.109台→0.122台'));
+ const waste=d.markets.find(m=>m.id==='jp-waste-emanifest-catchup.md');
+ assert.equal(waste.text.split('\n\n')[0],'# '+waste.title);
+ assert.equal(waste.text.split('\n\n')[1],waste.summary);
+ const wasteRows=[...waste.text.matchAll(/^\| (\d{2})月の登録件数 \| ([\d,]+)件 \| ([\d,]+)件 \| ([\d.]+)%増 \|$/gm)];
+ assert.deepEqual(wasteRows.map(m=>m[1]),['10','11']);
+ const wasteCounts=wasteRows.map(m=>m.slice(2,4).map(n=>Number(n.replaceAll(',',''))));
+ assert.deepEqual(wasteCounts,[[4289209,4709308],[3830156,4474883]]);
+ assert.equal(wasteRows[1][4],((wasteCounts[1][1]/wasteCounts[1][0]-1)*100).toFixed(1));
+ assert(wasteCounts[1][1]<wasteCounts[0][1]&&waste.summary.includes('11月の件数は10月を下回りました'));
+ for(const token of ['404,017者','捕捉率66.5%は重量、電子化率67.9%は件数','1億6,000万トン','7,000万件','実測した総件数や総重量を分母に使っていません','2026_11jwnet_toukei.pdf','2025_11jwnet_toukei.pdf'])assert(waste.text.includes(token),token);
  const dental=d.markets.find(m=>m.id==='jp-dental-ehr-rececon-gap.md');
  const dentalClaim=d.claims.find(c=>c.claim_id==='jp-dental-ehr-rececon-gap-observation');
  assert.equal(dental.summary,dentalClaim.text);assert(dental.text.includes(dental.summary));
