@@ -88,7 +88,7 @@ function searchLibrary(query,filter='all',kind='all'){
  return [...libraryNodes['card-results'].innerHTML.matchAll(/data-memo="([^"]+)"/g)].map(m=>m[1]);
 }
 const summaryMemo=libraryData.markets.find(m=>m.id==='jp-careplan-link-surge.md');
-const summaryTerm='有効ライセンスをもとにした導入率は';
+const summaryTerm='有効ライセンスを数えて算出した導入率';
 assert.ok(summaryMemo.summary.includes(summaryTerm));
 assert.ok(!summaryMemo.text.includes(summaryTerm));
 const ownTheme=libraryData.themes.find(t=>t.memos.includes(summaryMemo.id));
