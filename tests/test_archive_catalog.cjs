@@ -794,17 +794,20 @@ for(const marker of ['2024年12月','リンク係数','事業従事者数','比�
 
 const researchMemoPath='historical/research-findings-2026-09-27-to-10-08.json';
 const researchArticlePath='historical/research-findings-2026-09-27-to-10-08.md';
-assert.deepEqual(catalog.files.find(e=>e.path===researchArticlePath).editorial_later_revisions,[{date:'2026-12-06',previous_bytes:5231,previous_sha256:'da32fa2129a5875286ea7979ba7df120b849a0a857aedaba2c1baecff269606b'}]);
+assert.deepEqual(catalog.files.find(e=>e.path===researchArticlePath).editorial_later_revisions,[{date:'2026-12-06',previous_bytes:5231,previous_sha256:'da32fa2129a5875286ea7979ba7df120b849a0a857aedaba2c1baecff269606b'},{date:'2026-12-08',previous_bytes:5914,previous_sha256:'f383e6fa85395762bfaff7c99c8f57082528a1c0b49fd8a5dc728314cad63614'}]);
 assert.equal(catalog.files.find(e=>e.path===researchMemoPath).sha256,"4be632263983eccf40d16ebf4fe87690cefc79daf3498ca52035244c365f2956");
 assert.ok(archiveHome.includes(']('+researchArticlePath+')'));
 const researchArticle=fs.readFileSync(path.join(root,researchArticlePath),'utf8');
 const researchOriginal=JSON.parse(fs.readFileSync(path.join(root,researchMemoPath),'utf8'));
+assert.match(researchArticle,/生成AIを使った経験があるという回答は75%.*ルールや制限が定められていないという回答は70%/);
+assert.match(researchArticle,/15\.2%を計算した期間.*同じ期間の数字としては使いません/);
+assert.match(researchArticle,/同じ世帯の保険料を手続きの経路別に分けたデータではありません/);
 assert.equal([...researchArticle.matchAll(/^### /gm)].length,researchOriginal.findings.length);
 assert.ok(researchArticle.includes(']('+path.basename(researchMemoPath)+')'));
 for(const link of researchArticle.matchAll(/]\((?!https?:)([^)]+)\)/g)){
  assert.ok(fs.existsSync(path.resolve(root,path.dirname(researchArticlePath),link[1])),link[1]);
 }
-for(const marker of ['1.5ポイント','75%','70%','14.9%から36.7%','36.1%から54.8%','581円から2025年の1,262円','15.2%を計算した期間','12,854.42円から13,457円','1.14%減','割合は求めません','コンビニなどで支払った場合も含みます','約1割減','資料4点には、事業計画名が載っていませんでした']){
+for(const marker of ['1.5ポイント','75%','70%','14.9%から36.7%','36.1%から54.8%','581円から2025年の1,262円','15.2%を計算した期間','12,854.42円から13,457円','1.14%減','割合は求めません','コンビニなどで支払った場合も含みます','約1割減','交付決定資料4点には事業計画名が載っていませんでした']){
  assert.ok(researchArticle.includes(marker),marker);
 }
 
