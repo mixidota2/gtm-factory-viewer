@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'0b10a4563458647a7d78f1d097a8ed021797f80555a0191bc72b4de69d424219','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'14b09a66c8e70da02546dcde496d5b1301630b61f53432ecd8a2009f869eb05e','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -101,6 +101,8 @@ module.exports=function(candidate){
  assert.deepEqual(dentalClaim.source_locators[0].visual_pages,[14,36]);
  assert.match(dentalClaim.verification.read_scope,/2026年12月2日.*2026年12月8日/);
  assert.equal(dentalClaim.source_locators[1].url,'https://www.mhlw.go.jp/content/10808000/001748290.pdf#page=6');
+ assert.deepEqual(dentalClaim.source_locators[1].visual_pages,[]);
+ assert.deepEqual(d.claims.find(c=>c.claim_id==='jp-dental-ehr-rececon-gap-value_hypothesis').source_locators[1].visual_pages,[]);
  for(const phrase of ['2027年度中から対応製品の普及を始めることを目指します','2029年度から共有を始めることを目指します','既存レセコンに電子カルテの一部の機能を追加する改修も含まれます','001748290.pdf#page=15','001748290.pdf#page=16'])assert(dental.text.includes(phrase),phrase);
  const latestDate='主要記事の内容を更新した日：2026年12月2日（日本時間）';
  assert(html.includes('<p class="meta">'+latestDate+'。電子処方箋の10月分'));
