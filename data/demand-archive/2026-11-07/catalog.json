@@ -580,8 +580,8 @@
     },
     {
       "path": "artifacts/series/2026-10-20/sellers/report-ja.md",
-      "bytes": 5371,
-      "sha256": "89d118b47073a98c04424d404dec12e13fe2ada2f539e10bd9953ba93715fb12",
+      "bytes": 5171,
+      "sha256": "04689c8be4e6be6ff51d18dd6c489c1311429123618063ff7d9aae064570c465",
       "editorial_previous_sha256": "967051a255979106dd5e33c5421b5a433eb13056295e9dfcd3f2ab716202113b",
       "editorial_previous_bytes": 2522,
       "editorial_revision_date": "2026-11-18",
@@ -590,6 +590,11 @@
           "date": "2026-12-05",
           "previous_bytes": 2534,
           "previous_sha256": "0007369d3cb2f14aae983e02db8520ac769c3a26cd33a0d08a79321af2665c1b"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 5371,
+          "previous_sha256": "89d118b47073a98c04424d404dec12e13fe2ada2f539e10bd9953ba93715fb12"
         }
       ]
     },
