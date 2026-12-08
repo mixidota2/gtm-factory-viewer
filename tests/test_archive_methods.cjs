@@ -34,9 +34,11 @@ function verify(candidate){
  const methods = fs.readFileSync(path.join(root,prefix,links[0][0]),'utf8');
  const limits = fs.readFileSync(path.join(root,prefix,links[1][0]),'utf8');
  const methodClaims = [
-  ['ある時点の値が高いだけでは、どれだけ伸びたかは分からない。','ある時点の値が高いと、どれだけ伸びたかが分かる。'],
-  ['制度変更だけで支出や利用が増えたとは言えない。','制度変更だけで支出や利用が増えたと言える。'],
-  ['需要の拡大が続いているとは判断しない。','需要の拡大が続いていると判断する。'],
+  ['今の値が高いことと、前より伸びたことは別です。','今の値が高ければ、前より伸びたと言えます。'],
+  ['変更があっただけで支出や利用が増えたとは言えません。','変更があれば支出や利用が増えたと言えます。'],
+  ['順位の入れ替わりや資料の更新も、需要の拡大が続いた証拠にはなりません。','順位の入れ替わりや資料の更新は、需要の拡大が続いた証拠になります。'],
+  ['この範囲には調査対象に選ばれた世帯によるばらつき、つまり標本誤差が入っていません。','この範囲には標本誤差も入っています。'],
+  ['この比較から「その期間に出た求人の何割を埋められたか」は分かりません。','この比較から「その期間に出た求人の何割を埋められたか」が分かります。'],
  ];
  const limitsClaims = [
   ['全国の導入率が同じ方向に変わったとは判断しません。','全国の導入率が同じ方向に変わったと判断します。'],
@@ -49,7 +51,7 @@ function verify(candidate){
   check(record);
   for(const [correct,bad] of claims){a.throws(()=>check(record.replace(correct,bad)));}
  }
- console.log('PASS rendered historical overview links, scope/date banner, two navigation and seven interpretation mutations');
+ console.log('PASS rendered historical overview links, scope/date banner, two navigation and nine interpretation mutations');
  return {overview,entry};
 };
 module.exports=verify;

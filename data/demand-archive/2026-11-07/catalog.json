@@ -1743,8 +1743,8 @@
     },
     {
       "path": "historical/research-method.md",
-      "bytes": 1281,
-      "sha256": "151d282b7cc8676c74aa97114a5b7ac80765be625d46a14d13c1ceb31b13898a",
+      "bytes": 5889,
+      "sha256": "4195d022e846bf73cbd5467ed3d938c7caa2ac6f69ef204c334d412e2308f94e",
       "editorial_previous_sha256": "3d07ca178a7362090ea521529fe1671b29abb98601e43e24b357027db8d54e09",
       "editorial_previous_bytes": 1113,
       "editorial_revision_date": "2026-11-18",
@@ -1753,6 +1753,11 @@
           "date": "2026-11-23",
           "previous_bytes": 1107,
           "previous_sha256": "f51d0b7fa7e6c32ff761707bbfaf5f16d99f035e00dd2b0ecf845527b7d01bb3"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 1281,
+          "previous_sha256": "151d282b7cc8676c74aa97114a5b7ac80765be625d46a14d13c1ceb31b13898a"
         }
       ]
     },
