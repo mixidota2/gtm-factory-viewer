@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'14b09a66c8e70da02546dcde496d5b1301630b61f53432ecd8a2009f869eb05e','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'5179648f4e885a97430104a38f7311a04c3e840adf1f13022a93934e8e371d99','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -110,9 +110,15 @@ module.exports=function(candidate){
  const ep=d.markets.find(m=>m.id==='jp-e-prescription-clinic-lag.md');
  const epChart=d.charts.find(c=>c.memo===ep.id),epClaim=d.claims.find(c=>c.claim_id==='jp-e-prescription-clinic-lag-observation');
  assert(ep.text.includes(ep.summary));
+ checkElectronicPrescriptionArticle(ep.text);
  assert.deepEqual(epChart.rows.map(r=>r.value),[92.1,32.8,22.7,13.8]);
  assert(epClaim.source_urls.some(u=>u.includes('20261113_resources')));
  assert(ep.text.includes('800,760件')&&ep.text.includes('17,172,681件')&&ep.text.includes('全処方箋の件数にはならず'));
+ for(const phrase of ['8,954施設（41.6%）','21,517施設','4,611施設（8.5%）','54,183施設','2026年3月以前に運用を始めた施設','10月の対応施設の表とは分母も時期も違います','24,049薬局','13,384薬局','約0.3〜0.4日','医療機関側の導入の効果を含めていません'])assert(ep.text.includes(phrase),phrase);
+ assert(epClaim.source_urls.includes('https://www.mhlw.go.jp/content/12401000/001742903.pdf#page=9'));
+ assert.match(epClaim.verification.read_scope,/2026年12月2日.*2026年12月8日.*PDF9ページ/);
+ const epEffects=d.claims.find(c=>c.claim_id==='jp-e-prescription-clinic-lag-value_hypothesis');
+ assert.deepEqual(epEffects.source_urls.slice(-2),['https://www.mhlw.go.jp/content/12401000/001742903.pdf#page=7','https://www.mhlw.go.jp/content/12401000/001742903.pdf#page=8']);
  const care=d.markets.find(m=>m.id==='jp-care-layers-not-one.md');
  assert(care.text.includes(care.summary));
  for(const n of ['262／269（97.40%）','29／68（42.65%）','8,899','72.2%','13.2%','53.8%'])assert(care.text.includes(n),n);
@@ -264,3 +270,12 @@ module.exports=function(candidate){
  require('./test_source_documentation.cjs')();
  console.log('PASS combined fixed-content contract, construction displays, security sources');return html;
 };
+
+// Run the same text assertions on the snapshot before starting Chrome.
+function checkElectronicPrescriptionArticle(text) {
+  for (const phrase of ['800,760件','17,172,681件','398,478件','11,353,304件','692,818件','15,294,344件','653,972件','14,102,630件','登録する施設も段階も違います','同じ施設を1年間追った結果ではありません','診療所や薬局がシステムに支払った費用は、この推定では測っていません','全処方箋の件数にはならず','8,954施設（41.6%）','4,611施設（8.5%）','24,049薬局','13,384薬局','約0.3〜0.4日']) {
+    assert.ok(text.includes(phrase), phrase);
+  }
+}
+
+module.exports.checkElectronicPrescriptionArticle = checkElectronicPrescriptionArticle;
