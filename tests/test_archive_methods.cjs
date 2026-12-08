@@ -1,13 +1,21 @@
 const fs = require('node:fs'),path = require('node:path'),vm = require('node:vm'),a = require('node:assert/strict');
 function renderHome(html){
+ const appScripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].filter(m=>!m[1].includes('application/json'));
+ a.equal(appScripts.length,1,'expected exactly one executable inline script');
+ new vm.Script(appScripts[0][2],{filename:'index.html inline JavaScript'});
  const snapshot = html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
  const start = html.indexOf('const data=JSON.parse('), end=html.indexOf('function readSearchState(');
  const first = html.indexOf('function home(){'), last=html.indexOf('function render(){',first);
  a.ok(start>=0&&end>start&&first>end&&last>first);
+ const claimCode=['const claimLabels=','function locatorDetails(','function claimCard('].map(prefix=>{
+  const lines=html.split('\n').filter(line=>line.startsWith(prefix));
+  a.equal(lines.length,1,prefix);
+  return lines[0];
+ }).join('\n');
  const main={};
  const noop=()=>'',ctx={document:{getElementById:id=>id==='main'?main:id==='snapshot-data'?{textContent:snapshot}:{addEventListener:noop},querySelectorAll:()=>[]}};
- Object.assign(ctx,{drawTheme:noop,drawQuestion:noop,drawCards:noop,candidateUpdates:[],editorialHome:noop,candidateHome:noop,themeButton:noop,chart:noop,comparison:noop,claimCard:noop,state:{query:'',filter:'all',kind:'all'}});
- vm.runInNewContext(html.slice(start,end)+html.slice(first,last)+"\nhome();",ctx);
+ Object.assign(ctx,{drawTheme:noop,drawQuestion:noop,drawCards:noop,candidateUpdates:[],editorialHome:noop,candidateHome:noop,themeButton:noop,chart:noop,comparison:noop,state:{query:'',filter:'all',kind:'all'}});
+ vm.runInNewContext(html.slice(start,end)+"\n"+claimCode+"\n"+html.slice(first,last)+"\nhome();",ctx);
  return main.innerHTML;
 }
 function overviewIn(home){
@@ -17,7 +25,11 @@ function overviewIn(home){
 function verify(candidate){
  const root=path.dirname(candidate);
  const html=fs.readFileSync(candidate,'utf8');
- const overview=overviewIn(renderHome(html));
+ const home=renderHome(html);
+ const claims=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]).claims;
+ a.match(home,/<aside class="hero-note">[\s\S]*?主要記事の内容を更新した日：/);
+ for(const {claim_id} of claims) a.ok(home.includes('id="claim-'+claim_id+'"'),claim_id+' must render on the homepage');
+ const overview=overviewIn(home);
  const prefix='data/demand-archive/2026-11-07/historical/';
  const site='https://mixidota2.github.io/gtm-factory-viewer/';
  const links=[['research-method.md','需要研究の読み方'],['interpretation-limitations.md','需要分析で区別するもの']];
@@ -51,7 +63,7 @@ function verify(candidate){
   check(record);
   for(const [correct,bad] of claims){a.throws(()=>check(record.replace(correct,bad)));}
  }
- console.log('PASS rendered historical overview links, scope/date banner, two navigation and nine interpretation mutations');
+ console.log('PASS startup JavaScript compiles; homepage renders its freshness banner and every real claim card; historical overview links and mutations');
  return {overview,entry};
 };
 module.exports=verify;
