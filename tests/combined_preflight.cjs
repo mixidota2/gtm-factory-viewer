@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'d6486492f1cecedf520ee5a5721fdfe4de917b4aad444a4ea8bf7dc3ed6d9824','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'0ec166abfbb72b4f00e617fda73b9f1192219e56e1c23617e495a2381eba4fe1','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -56,21 +56,22 @@ module.exports=function(candidate){
  assert.equal(air.proxy_map,false);assert(!d.themes.some(x=>x.memos.includes(air.id)));
  assert.equal(air.text.split('\n\n')[0], '# '+air.title);
  assert.equal(air.text.split('\n\n')[1], air.summary);
- assert(air.summary.includes('15,829円から18,689円へ18.1%増'));
+ assert.match(air.summary,/974円.*542円より79\.7%.*0\.003台から0\.006台/);
  for(const row of [
-  '| 2024年10月〜2025年9月 → 2025年10月〜2026年9月 | 15,829円 → 18,689円 | 0.109台 → 0.122台 |',
+  '| 2024年11月〜2025年10月 → 2025年11月〜2026年10月 | 15,606円 → 19,121円 | 0.107台 → 0.125台 |',
   '| 2025年6〜8月 → 2026年6〜8月 | 7,242円 → 7,169円 | 0.053台 → 0.045台 |',
-  '| 2025年9月 → 2026年9月 | 1,600円 → 965円 | 0.009台 → 0.006台 |'
+  '| 2025年9月 → 2026年9月 | 1,600円 → 965円 | 0.009台 → 0.006台 |',
+  '| 2025年10月 → 2026年10月 | 542円 → 974円 | 0.003台 → 0.006台 |'
  ])assert(air.text.includes(row),row);
  for(const detail of ['エアコンを買わなかった世帯も含め','対象と単位が違います','75.1万台','94.7%','109.5%（9.5%増）','86.4%（13.6%減）','購入が持続的に増えていると確認できた市場には含めません'])assert(air.text.includes(detail),detail);
  const rawQuantities=[...air.text.matchAll(/\| (0\.\d{3})台 → (0\.\d{3})台 \|/g)];
- assert.equal(rawQuantities.length,3);
+ assert.equal(rawQuantities.length,4);
  const roundedDifferenceRanges=rawQuantities.map((m,i)=>{
-  const n=[12,3,1][i], first=Number(m[1].slice(2)), second=Number(m[2].slice(2));
+  const n=[12,3,1,1][i], first=Number(m[1].slice(2)), second=Number(m[2].slice(2));
   // Integer thousandths of a unit: each of the 2n months contributes at most half.
   return [second-first-n, second-first+n];
  });
- assert.deepEqual(roundedDifferenceRanges,[[1,25],[-11,-5],[-4,-2]]);
+ assert.deepEqual(roundedDifferenceRanges,[[6,30],[-11,-5],[-4,-2],[2,4]]);
  const formatMilli=n=>(n>0?'+':'−')+(Math.abs(n)/1000).toFixed(3);
  for(const interval of roundedDifferenceRanges)assert(air.text.includes(interval.map(formatMilli).join('〜')+'台'));
  assert(air.text.includes('公表時の丸めだけを考えても')&&air.text.includes('標本誤差を考慮した増減の幅は調べていません'));
@@ -82,7 +83,14 @@ module.exports=function(candidate){
  assert.match(retail.population_denominator,/コジマ全店がPOSに記録したエアコンの注文/);
  assert.deepEqual([647,947,1095,864].map(t=>t-1000),[-353,-53,95,-136]);
  const household=d.claims.find(c=>c.claim_id==='jp-aircon-rebound-divergence-household');
- assert(household.source_locators.table.includes('O314'));assert(household.values.includes('0.109台→0.122台'));
+ assert(household.source_locators.table.includes('O314'));assert(household.values.includes('0.107台→0.125台'));assert(household.values.includes('542円→974円'));
+ for (const [year,id] of [[2024,'000040226501'],[2025,'000040378872'],[2026,'000040539058']]){
+  const latest='https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId='+id;
+  assert(household.source_urls.includes(latest)&&air.text.includes(latest));
+  assert(household.source_locators[year+'年10月'].includes('O314・P314'));
+ }
+ assert(!JSON.stringify(household).includes('000040539059'),'not the household age table');
+ assert.deepEqual([15829-765+542,18689-542+974,109-5+3,122-3+6],[15606,19121,107,125]);
  const waste=d.markets.find(m=>m.id==='jp-waste-emanifest-catchup.md');
  assert.equal(waste.text.split('\n\n')[0],'# '+waste.title);
  assert.equal(waste.text.split('\n\n')[1],waste.summary);
@@ -332,7 +340,7 @@ module.exports=function(candidate){
  const sellerCases=[
   ['jp-merihari-consumption-seller-2026-08-lodging','718,854','2025年8月より2.3%','客数や利用量が増えたか'],
   ['jp-merihari-consumption-seller-2026-08-restaurants','1,833,150','2025年8月より3.7%','客数や利用量が増えたか'],
-  ['jp-aircon-rebound-divergence-household','18,689円','0.009台から0.006台','買わなかった世帯を含む平均'],
+  ['jp-aircon-rebound-divergence-household','19,121円','0.003台から0.006台','0.009台から0.006台','買わなかった世帯も含めて'],
   ['jp-aircon-rebound-divergence-shipments','75.1万台','711億円','家計が購入した台数は、この集計では分かりません'],
   ['jp-aircon-rebound-divergence-retail','35.3%減り','11月は9.5%増えました','9〜11月の合計は前年同期より13.6%','全国の販売台数ではありません']
  ];
