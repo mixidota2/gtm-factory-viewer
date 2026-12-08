@@ -633,10 +633,11 @@ for(const m of archiveHome.matchAll(/]\((?!https?:)([^)]+)\)/g)){
 const oct20SellerInterim=catalog.files.find(e=>e.path==='artifacts/series/2026-10-20/sellers/report-ja.md');
 assert.equal(oct20SellerInterim.editorial_previous_sha256,'967051a255979106dd5e33c5421b5a433eb13056295e9dfcd3f2ab716202113b');
 assert.deepEqual(oct20SellerInterim.editorial_later_revisions,[
- {date:'2026-12-05',previous_bytes:2534,previous_sha256:'0007369d3cb2f14aae983e02db8520ac769c3a26cd33a0d08a79321af2665c1b'}
+ {date:'2026-12-05',previous_bytes:2534,previous_sha256:'0007369d3cb2f14aae983e02db8520ac769c3a26cd33a0d08a79321af2665c1b'},
+ {date:'2026-12-08',previous_bytes:5371,previous_sha256:'89d118b47073a98c04424d404dec12e13fe2ada2f539e10bd9953ba93715fb12'}
 ]);
 const oct20SellerText=fs.readFileSync(path.join(root,oct20SellerInterim.path),'utf8');
-for(const distinction of ['2025年4〜6月と2026年4〜6月','720万本から1,154万本','消費者が店頭で買った本数だけを数えたものではありません','2025年の図ではさらに潜在ユーザー217.2万人','0.97%減も、ゲーム人口の正しい増減率と断定しません','需要の伸びが確認できた項目には加えていません'])assert.ok(oct20SellerText.includes(distinction),distinction);
+for(const distinction of ['2025年4〜6月','2026年4〜6月','720万本から2026年4〜6月の1,154万本','全国の消費者が買った本数ではありません','311万本、約72%','217.2万人','209.2万人','0.97%減ります','約0.80%減ります','実際に遊ぶ人が減ったとは断定しません','全国のゲーム需要が伸びたとは判断しませんでした'])assert.ok(oct20SellerText.includes(distinction),distinction);
 assert.ok(oct20SellerText.includes('[後日の照合記事](evidence-gap-review/report-ja.md)'));
 assert.ok(seen.has(path.posix.join(path.posix.dirname(oct20SellerInterim.path),'evidence-gap-review/report-ja.md')));
 
