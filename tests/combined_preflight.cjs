@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'198f12e31276b639ce487c194b01507157810afd09936a1aa2e389a3c06683cb','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'824dbbc7c971a61537bd627b50167a427e95b989a89d0588fd61222ec58276d0','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -245,6 +245,14 @@ module.exports=function(candidate){
  assert.equal(observation('jp-law-concerns').source_publication_date,'未確認');
  assert.equal(observation('jp-reuse-intent').source_publication_date,'2026-07-14');
  assert(observation('jp-reuse-intent').population.includes('520人')&&observation('jp-reuse-intent').unconfirmed.includes('実際に買った割合'));
+ const reuseArticle=d.markets.find(m=>m.id==='jp-reuse-quality-trust.md');
+ const reuseObservation=d.claims.find(c=>c.claim_id==='jp-reuse-quality-trust-observation');
+ assert(reuseObservation.source_urls.includes('https://about.mercari.com/press/news/articles/20260910_newsletter/'),'retail result requires the later first-party release');
+ assert.equal(reuseArticle.text.split('\n\n')[1],reuseArticle.summary);
+ assert(reuseObservation.text.includes('7月14日〜8月30日')&&reuseObservation.text.includes('84.5%'));
+ assert.match(reuseObservation.population_denominator,/520人.*専用サイト.*購入者数は公表していません/);
+ assert.match(reuseObservation.source_locators.early_buyers,/4節.*購入経験.*図の脚注/);
+ for(const phrase of ['67.6%','16.9%','約3万台','売れた台数ではありません','中古品を初めて買った人の割合とは読めません','開始時は対象商品の割引'])assert(reuseArticle.text.includes(phrase),phrase);
  const money=d.editorial.cross_industry_entries.find(e=>e.id==='money-and-quantity');
  assert.equal(money.entry,money.text.split('\n\n')[1]);
  assert.equal(money.observations.length,5);
