@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'664b92f0b59a72752245478b79d7918f7ee314db9a3a3b20f87e8bbcf3375108','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'7d781b61f770e5a7af3815a3461e58c476f5b8ab19f0286cf5723691ea79bbaf','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -169,6 +169,13 @@ module.exports=function(candidate){
  assert.deepEqual(gakudoEvidence.source_locators[0].pdf_pages,[2,3,5]);
  for(const phrase of ['業務支援システムの導入率はこの速報には載っていません','3,288事業所に占める割合','472 | 14.4%','693事業所（21.1%）','全回答施設のうち15.0%','5,392人の回答'])assert(gakudo.text.includes(phrase),phrase);
  assert(d.claims.find(c=>c.claim_id==='jp-nursery-ict-halfway-observation').text.includes('2024年'));
+ const nurseryEvidence=d.claims.find(c=>c.claim_id==='jp-nursery-ict-halfway-observation');
+ assert(nurseryEvidence.source_urls.some(u=>u.endsWith('20261117_policies_hoiku_250.pdf#page=1')),'2026 subsidized cohort needs the official report in the evidence card');
+ assert.match(nurseryEvidence.population_denominator,/16,709施設.*1,305施設/);
+ assert.match(nurseryEvidence.text,/活用している割合は82.7%.*[\s\S]*業務時間が減ったと答えた施設は82.7%/);
+ const cohort=nurseryEvidence.source_locators.find(r=>r.key==='subsidy');
+ assert.deepEqual(cohort.pdf_pages,[1,2,3,8]);assert.deepEqual(cohort.visual_pages,[]);
+ for(const phrase of ['21〜30分','238施設','全1,305施設の平均でも、職員1人当たりの実測値でもありません','件数は足しません'])assert(nursery.text.includes(phrase),phrase);
  const agent=d.markets.find(m=>m.id==='agent-ops-harness-demand.md');
  const pricing=d.markets.find(m=>m.id==='ai-pricing-renewal.md');
  for(const article of [agent,pricing]){
