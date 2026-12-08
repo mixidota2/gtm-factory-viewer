@@ -10,6 +10,15 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def field(pattern,text):
  m=re.search(pattern,text);require(m is not None,'Source field missing: '+pattern);return m
 
+def reviewed_claim_matches(claim, metrics):
+ """Admit one exact revised card only when its 2024 display matches the original rows."""
+ reviewed=pathlib.Path(__file__).resolve().parent.parent/'demand-integrated'/'gakudo-review-2026-12-09.json'
+ expected=json.loads(reviewed.read_text())['claims'][CLAIM]['reviewed']
+ if sha(json.dumps(claim,ensure_ascii=False,sort_keys=True).encode())!=expected:return False
+ labels={'contact':'連絡','entry':'入退室','absence':'欠席・遅刻','application':'利用申請の管理','calculation':'利用料・延長料の計算','payment':'決済','linked':'自治体連携','counter':'窓口','online':'オンライン'}
+ return all(f'{label}{metrics[k]["numerator"]:,}（{metrics[k]["percent"]}%）' in claim['values']
+            for k,label in labels.items()) and f'{metrics["adoption"]["numerator"]:,}／{metrics["adoption"]["denominator"]:,}（{metrics["adoption"]["percent"]}%）' in claim['values']
+
 def run(pdf,html,out):
  raw=pdf.read_bytes();viewer=html.read_bytes();out.mkdir(parents=True,exist_ok=False)
  report={'implementation':'new reconstruction from recovered source; not old code recovery','source_url':URL,'source_sha256':sha(raw),'registered_source_sha256':HASH,'viewer_sha256':sha(viewer),'claim_id':CLAIM,'publish_allowed':False,'update_applied':False}
@@ -33,8 +42,14 @@ def run(pdf,html,out):
   om,od,em,ed=office_period;pm,pd,qm,qd=parent_period;require(om==em,'Cross-month office period requires formatting review')
   text=f'2024年{om}月{od}〜{ed}日のオンライン調査では、回答した{respondents:,}事業所の{value("adoption")}%（{adopted:,}事業所）が、業務を支援する情報機器・ソフト（ICT）を導入していました。\n\n導入済み{adopted:,}事業所に、使える機能を複数選んでもらった結果では、保護者連絡は{value("contact")}%、入退室管理は{value("entry")}%、欠席・遅刻の受付は{value("absence")}%、利用料・延長料の決済は{value("payment")}%でした。\n\n自治体システムとの連携も、同じ{adopted:,}事業所を対象に尋ねています。こちらは一つを選ぶ形式で、連携ありは{value("linked")}%でした。\n\n別の保護者調査は2024年{pm}月{pd}日〜{qm}月{qd}日に実施されました。抽出した{municipalities}自治体で、学童を利用中・利用予定の保護者{parents:,}人に申込方法を一つ選んでもらったところ、窓口提出は{value("counter")}%、オンラインは{value("online")}%でした。'
   snapshot=json.loads(field(r'<script id="snapshot-data" type="application/json">(.*?)</script>',viewer.decode())[1]);claims=[c for c in snapshot['claims'] if c['claim_id']==CLAIM];require(len(claims)==1,'Claim must be unique');claim=claims[0];require(URL in claim['source_urls'],'Claim/source binding differs')
-  matched=claim['text'].strip()==text.strip();report.update(status='unchanged_source_and_claim' if matched else 'claim_difference_review_required',candidate_created=True,metrics=metrics,periods={'office':[2024,*office_period],'parents':[2024,*parent_period]},source_changed=False,claim_text_equal=matched,existing_claim_text=claim['text'],candidate_text=text,limitations=['Only selected pages/rows were parsed; not whole-document review.','Response bias, causal effects and editorial interpretation are not reverified.','Changed source bytes are held, never automatically promoted.'])
-  (out/'candidate.txt').write_text(text+'\n');save();return 0 if matched else 3
+  matched=claim['text'].strip()==text.strip()
+  reviewed_match=False
+  if not matched:
+   row('application','利用申請の管理',p,adopted,5)
+   row('calculation','利用料・延長料の計算',p,adopted,5)
+   reviewed_match=reviewed_claim_matches(claim,metrics)
+  report.update(status='unchanged_source_and_claim' if matched else 'unchanged_source_and_reviewed_claim' if reviewed_match else 'claim_difference_review_required',candidate_created=True,metrics=metrics,periods={'office':[2024,*office_period],'parents':[2024,*parent_period]},source_changed=False,claim_text_equal=matched,exact_reviewed_claim=reviewed_match,existing_claim_text=claim['text'],candidate_text=text,limitations=['Only selected pages/rows were parsed; not whole-document review.','Response bias, causal effects and editorial interpretation are not reverified.','Changed source bytes are held, never automatically promoted.'])
+  (out/'candidate.txt').write_text(text+'\n');save();return 0 if matched or reviewed_match else 3
  except Exception as e:
   report.update(status='failed',candidate_created=False,error=str(e));save();raise
 if __name__=='__main__':

@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'42dc4b7eabed331f348a6d8fe58cf569c15cf0b7d09e0711b533ee37fd56a62f','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'198f12e31276b639ce487c194b01507157810afd09936a1aa2e389a3c06683cb','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -159,6 +159,13 @@ module.exports=function(candidate){
  for(const phrase of ['16,709施設','1,305施設','82.7%','決済は15.0%','会計・勤怠記録','250.pdf#page=1'])assert(nursery.text.includes(phrase),phrase);
  const gakudoEvidence=d.claims.find(c=>c.claim_id==='jp-gakudo-ict-halfway-observation');
  assert(gakudoEvidence.text.includes('39.1%'));
+ assert(gakudoEvidence.text.includes('25,928か所のうち13,339か所（51.4%）'),'observation card must lead with the article’s national result');
+ assert.match(gakudoEvidence.population_denominator,/25,928.*8,404.*3,288.*5,392/);
+ assert.deepEqual(gakudoEvidence.source_locators.find(r=>r.key==='national').pdf_pages,[28,44]);
+ assert(gakudoEvidence.source_urls.some(u=>u.endsWith('80.pdf#page=28')));
+ const gakudoInterpretation=d.claims.find(c=>c.claim_id==='jp-gakudo-ict-halfway-interpretation');
+ assert(gakudoInterpretation.source_urls.some(u=>u.endsWith('koukai_250515_01.pdf#page=39')));
+ for(const phrase of ['1,004 | 30.5%','641 | 19.5%','4,126人（77%）','912人（17%）','30.5%を、保護者がオンラインで申し込んだ割合には使えません'])assert(gakudo.text.includes(phrase),phrase);
  assert.deepEqual(gakudoEvidence.source_locators[0].pdf_pages,[2,3,5]);
  for(const phrase of ['業務支援システムの導入率はこの速報には載っていません','3,288事業所に占める割合','472 | 14.4%','693事業所（21.1%）','全回答施設のうち15.0%','5,392人の回答'])assert(gakudo.text.includes(phrase),phrase);
  assert(d.claims.find(c=>c.claim_id==='jp-nursery-ict-halfway-observation').text.includes('2024年'));

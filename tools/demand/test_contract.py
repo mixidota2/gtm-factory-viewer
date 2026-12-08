@@ -100,6 +100,33 @@ class ReviewedRenderer(unittest.TestCase):
   code,r=self.evaluate(self.current)
   self.assertEqual(code,0);self.assertEqual(len(r['registered_childcare_amendments']),6)
   self.assertFalse(r['publish_allowed'])
+ def test_gakudo_registered_bundle_does_not_accept_partial_card_changes(self):
+  import copy,re
+  clean=self.check.snapshot(self.current)
+  index=next(i for i,c in enumerate(clean['claims']) if c['claim_id']=='jp-gakudo-ict-halfway-interpretation')
+  for mutation in ['scope','link','page']:
+   changed=copy.deepcopy(clean);c=changed['claims'][index]
+   if mutation=='scope':c['verification']['read_scope']+='_changed'
+   if mutation=='link':c['source_urls'][-1]+='0'
+   if mutation=='page':c['source_locators'][-1]['pdf_pages'][0]=40
+   raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+   with self.subTest(mutation=mutation):
+    code,r=self.evaluate(raw);self.assertEqual(code,3)
+    self.assertTrue(any(x['target'].startswith(f'/claims/{index}') for x in r['issues']))
+
+ def test_real_gakudo_adapter_requires_both_exact_card_and_original_values(self):
+  import copy
+  claim=next(c for c in self.check.snapshot(self.current)['claims'] if c['claim_id']=='jp-gakudo-ict-halfway-observation')
+  metrics={k:{'numerator':n,'percent':pct} for k,n,pct in [
+   ('adoption',3288,'39.1'),('contact',2550,'77.6'),('entry',2522,'76.7'),('absence',2464,'74.9'),
+   ('application',1004,'30.5'),('calculation',641,'19.5'),('payment',472,'14.4'),('linked',693,'21.1'),
+   ('counter',4126,'77'),('online',912,'17')]}
+  metrics['adoption']['denominator']=8404
+  check=self.check.ADAPTERS['gakudo'].reviewed_claim_matches
+  self.assertTrue(check(claim,metrics))
+  mutated=copy.deepcopy(metrics);mutated['calculation']['numerator']=642
+  self.assertFalse(check(claim,mutated))
+  self.assertFalse(check(dict(claim,limits=claim['limits']+' altered'),metrics))
  def test_adapter_failure_propagates_for_each_source(self):
   for name in self.check.ADAPTERS:
    with self.subTest(name=name):
