@@ -110,6 +110,7 @@ module.exports=function(candidate){
  const ep=d.markets.find(m=>m.id==='jp-e-prescription-clinic-lag.md');
  const epChart=d.charts.find(c=>c.memo===ep.id),epClaim=d.claims.find(c=>c.claim_id==='jp-e-prescription-clinic-lag-observation');
  assert(ep.text.includes(ep.summary));
+ checkElectronicPrescriptionArticle(ep.text);
  assert.deepEqual(epChart.rows.map(r=>r.value),[92.1,32.8,22.7,13.8]);
  assert(epClaim.source_urls.some(u=>u.includes('20261113_resources')));
  assert(ep.text.includes('800,760件')&&ep.text.includes('17,172,681件')&&ep.text.includes('全処方箋の件数にはならず'));
@@ -269,3 +270,12 @@ module.exports=function(candidate){
  require('./test_source_documentation.cjs')();
  console.log('PASS combined fixed-content contract, construction displays, security sources');return html;
 };
+
+// Run the same text assertions on the snapshot before starting Chrome.
+function checkElectronicPrescriptionArticle(text) {
+  for (const phrase of ['800,760件','17,172,681件','398,478件','11,353,304件','692,818件','15,294,344件','653,972件','14,102,630件','登録する施設も段階も違います','同じ施設を1年間追った結果ではありません','診療所や薬局がシステムに支払った費用は、この推定では測っていません','全処方箋の件数にはならず','8,954施設（41.6%）','4,611施設（8.5%）','24,049薬局','13,384薬局','約0.3〜0.4日']) {
+    assert.ok(text.includes(phrase), phrase);
+  }
+}
+
+module.exports.checkElectronicPrescriptionArticle = checkElectronicPrescriptionArticle;
