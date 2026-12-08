@@ -575,10 +575,14 @@ const server = http.createServer(require('./static_server.cjs')(html));
    const phoneTitle=data.markets.find(m=>m.id===phoneId).title;
    await waitForArticle(page,phoneTitle);
    const phone=page.locator('#main');
-   for(const phrase of ['動画を見た日の割合','49.33% → 50.42%','139.80分 → 150.98分','196.75分 → 204.40分','人数ではなく日ごとの記録'])
+   for(const phrase of ['動画を見た日の割合','49.33% → 50.42%','139.80分 → 150.98分','196.75分 → 204.40分','人数ではなく日ごとの記録','32.31% → 31.86%','31.67% → 30.11%','111.30分 → 120.26分','3,600日分と1,800日分'])
     assert.ok((await phone.innerText()).includes(phrase),phrase);
    for(const book of ['001017277.xlsx','001079079.xlsx'])
     assert.ok(await phone.locator('a[href$="'+book+'"]').count()>0,book);
+   const mediaObservation=phone.locator('details.claim-evidence').filter({hasText:'32.31%から31.86%へ下がり'});
+   assert.equal(await mediaObservation.count(),1);
+   await mediaObservation.locator('summary').click();
+   assert.match(await mediaObservation.innerText(),/22行目/);
    const logisticsId='jp-logistics-wait-report.md';
    await page.goto(base+'#markets/'+logisticsId);
    await waitForArticle(page,data.markets.find(m=>m.id===logisticsId).title);
