@@ -147,6 +147,7 @@ for(const [file,originalHash,earlier] of archivedPurchaseComparisons){
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17252, "previous_sha256": "3e40005f13fd0f4e094a261093f6b15f97731ca624c883c26b6183522bd37d79"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17256, "previous_sha256": "b7fed84af9f6a4883358ee8cca8b54ef92e4ab95160b38c4601632ef388c9f2f"});
  if(file==="README.md") later.push({"date": "2026-12-06", "previous_bytes": 17334, "previous_sha256": "3149f9f9dafe59498f67054f23828fff53b438938a69f3b2b331bd211c0900c0"});
+ if(file==="README.md") later.push({"date":"2026-12-08","previous_bytes":17385,"previous_sha256":"29bab64ee4a4e7329bafcb82733ac6dbf98fcd1757b79fc6de6a194ee0d2ff94"});
  if(file==="markets/foreign-package-travel.md") later.push({"date":"2026-12-06","previous_bytes":3211,"previous_sha256":"029682f64644e6241c6969eb2fb818af82b56e3c1be08629741cb3200c8cf358"});
  if(file==="markets/foreign-package-travel.md") later.push({"date":"2026-12-08","previous_bytes":3442,"previous_sha256":"da8a9960bed877468813fdf4fd1831b384cc926822cd8d7031018b6ccf807dc2"});
  if(file==="markets/lighting.md") later.push({date:"2026-12-07",previous_bytes:2682,previous_sha256:"74898b55cc903522313f139e8bc37618ca89942acc76ee39c8079283dbd0eede"});
@@ -659,8 +660,23 @@ const archiveGroups=new Map(archiveHome.split(/^### /m).slice(1).map(section=>{
  return [section.slice(0,split),section.slice(split+1).split(/^## /m)[0]];
 }));
 for(const [heading,link] of navigationGroups) assert.ok(archiveGroups.get(heading)?.includes(']('+link+')'),heading);
-assert.ok(archiveHome.includes('](historical/research-method.md)'));
-for(const m of archiveHome.matchAll(/]\((?!https?:)([^)]+)\)/g)){
+
+const archiveDestinationList=[...new Set([...archiveHome.matchAll(/\]\((?!#)([^)]+)\)/g)].map(m=>m[1]))].sort();
+assert.equal(archiveDestinationList.length,59);
+assert.equal(crypto.createHash('sha256').update(archiveDestinationList.join('\n')).digest('hex'),'f05af0ebb8ab094e3ba3f4056a0be6413cc4fe109020ce59d15f730468fe29e1');
+const archiveLead=archiveHome.split(/^## /m)[0];
+const mainSections=[...archiveHome.matchAll(/^## (.+)$/gm)].map(m=>m[1]);
+assert.deepEqual([...archiveLead.matchAll(/\]\(#([^)]+)\)/g)].map(m=>m[1]),mainSections.slice(0,3));
+assert.deepEqual(mainSections.slice(0,3),['数字の比べ方','資料の見つけ方','テーマ別の記事']);
+const firstSections=archiveHome.split(/^## /m);
+assert.match(firstSections[1],/\]\(historical\/research-method\.md\)/);
+assert.match(firstSections[2],/\]\(sources-and-validation-guide\.md\)/);
+const gameIndexRow=archiveGroups.get('メディアの利用時間とApp Store順位').split('\n').find(l=>l.includes('2026-10-20/people/report-ja.md'));
+assert.match(gameIndexRow,/ゲームの利用者数・遊んだ時間.*ファミ通.*数えた対象が違う.*遊んだ日の割合.*平均時間/);
+const plumbingIndexRow=archiveGroups.get('サービスへの支払いと利用・受注').split('\n').find(l=>l.includes('reports/2026-10-24.md'));
+assert.match(plumbingIndexRow,/給排水・衛生設備を含む工事の受注件数は住宅で減り、非住宅で増えました。非住宅のリフォーム・リニューアル工事全体の受注件数・金額とは区別/);
+
+for(const m of archiveHome.matchAll(/]\((?!https?:|#)([^)]+)\)/g)){
  assert.ok(m[1]==='catalog.json'||seen.has(m[1]),'unlisted archive link: '+m[1]);
  assert.ok(fs.statSync(path.join(root,m[1])).isFile(),m[1]);
 }
@@ -1090,7 +1106,7 @@ for(const link of overlapText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs
 const homeGames='artifacts/series/2026-10-20/household/report-ja.md';
 const gameGuide=fs.readFileSync(path.join(root,'README.md'),'utf8').split('\n')
  .find(line=>line.includes(']('+homeGames+')'));
-assert.ok(gameGuide?.includes('二人以上世帯の支払額を比べます。家計調査では購入本数は分かりません。'),gameGuide);
+assert.ok(gameGuide?.includes('二人以上の世帯が払った額を比べます。支払いから購入本数は分かりません。'),gameGuide);
 assert.ok(gameGuide.includes('指定されたゲームソフト') && gameGuide.includes('追加料金や周辺機器は含みません。'));
 const gameSource=fs.readFileSync(path.join(root,homeGames));
 assert.equal(crypto.createHash('sha1').update(Buffer.from('blob '+gameSource.length+'\0')).update(gameSource).digest('hex'),'224a337e07e90f26f0791170327c35578d767cf6');
