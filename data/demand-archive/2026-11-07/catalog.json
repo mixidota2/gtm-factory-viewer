@@ -1574,13 +1574,18 @@
     },
     {
       "path": "context/release-calendar-guide.md",
-      "bytes": 6317,
-      "sha256": "5dab88d766bf5f13511bf3a3e6c94b319458cfbe7c180b8eae39e218ba7bf5b8",
+      "bytes": 7290,
+      "sha256": "33b114175c3392ee60328ba9720d9375fc3c83524211334d9d5818919a3d70e0",
       "editorial_later_revisions": [
         {
           "date": "2026-12-07",
           "previous_bytes": 6005,
           "previous_sha256": "e0da77d1ba62a8ac6569aa4893185a56d3bc91366425c491626dfbaa3152e4ac"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 6317,
+          "previous_sha256": "5dab88d766bf5f13511bf3a3e6c94b319458cfbe7c180b8eae39e218ba7bf5b8"
         }
       ]
     },
