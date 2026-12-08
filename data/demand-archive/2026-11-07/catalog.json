@@ -1746,13 +1746,18 @@
     },
     {
       "path": "historical/research-findings-2026-09-27-to-10-08.md",
-      "bytes": 5914,
-      "sha256": "f383e6fa85395762bfaff7c99c8f57082528a1c0b49fd8a5dc728314cad63614",
+      "bytes": 7336,
+      "sha256": "ec38b97cc87c31e36430317948840b1ebae3820d174ded76a926fe69eb306bd9",
       "editorial_later_revisions": [
         {
           "date": "2026-12-06",
           "previous_bytes": 5231,
           "previous_sha256": "da32fa2129a5875286ea7979ba7df120b849a0a857aedaba2c1baecff269606b"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 5914,
+          "previous_sha256": "f383e6fa85395762bfaff7c99c8f57082528a1c0b49fd8a5dc728314cad63614"
         }
       ]
     },
