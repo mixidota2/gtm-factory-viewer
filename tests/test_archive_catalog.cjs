@@ -973,11 +973,13 @@ for(const link of observationsGuide.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert
 
 const releaseGuidePath='context/release-calendar-guide.md';
 const releaseGuide=fs.readFileSync(path.join(root,releaseGuidePath),'utf8');
-assert.deepEqual(catalog.files.find(e=>e.path===releaseGuidePath).editorial_later_revisions,[{date:'2026-12-07',previous_bytes:6005,previous_sha256:'e0da77d1ba62a8ac6569aa4893185a56d3bc91366425c491626dfbaa3152e4ac'}]);
+assert.deepEqual(catalog.files.find(e=>e.path===releaseGuidePath).editorial_later_revisions,[{date:'2026-12-07',previous_bytes:6005,previous_sha256:'e0da77d1ba62a8ac6569aa4893185a56d3bc91366425c491626dfbaa3152e4ac'},{date:'2026-12-08',previous_bytes:6317,previous_sha256:'5dab88d766bf5f13511bf3a3e6c94b319458cfbe7c180b8eae39e218ba7bf5b8'}]);
 assert.match(releaseGuide, /10月30日に公表しました。.*10月31日午前3時7分/);
 assert.match(releaseGuide, /10月27日午前3時11分42秒（日本時間、原記録は10月26日18時11分42秒 UTC）/);
 assert.match(releaseGuide, /10月31日午前3時7分16\.915162秒（日本時間、原記録は10月30日18時07分16\.915162秒 UTC）/);
-assert.match(releaseGuide, /m202607\.pdf.*m202608\.pdf.*PDF全体ではありません/);
+assert.match(releaseGuide, /7月の速報 .*m202607\.pdf.*8月の速報 .*m202608\.pdf.*PDF全体ではありません/);
+assert.match(releaseGuide, /求人統計の行がありません。行がないだけでは、統計が未公表だったとは言えません/);
+assert.match(releaseGuide, /メーカー団体の公表予定を11月19日14時ごろ.*実際に結果が公表されたかも、何台出荷されたかも分かりません/);
 
 assert.ok(archiveHome.includes(']('+releaseGuidePath+')'));
 const releaseSnapshots=[1,2,3].map(i=>{
