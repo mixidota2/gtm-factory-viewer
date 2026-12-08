@@ -606,8 +606,26 @@ for(const link of mediaFullText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(
 const airConditionerPath="markets/aircon-rebound-divergence.md";
 const airConditionerEntry=catalog.files.find(e=>e.path===airConditionerPath);
 assert.equal(airConditionerEntry.editorial_previous_sha256,'a195095d5da55cc9374a7ab1f2ab4f1947104fe1a1442c960461e07d4f372d8d');
-assert.deepEqual(airConditionerEntry.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 5536, "previous_sha256": "add226831785d8de90b7c4edb73b62392dc0a7077a5ba03015b110bdb5a42cf6"}]);
+assert.deepEqual(airConditionerEntry.editorial_later_revisions,[{"date": "2026-12-04", "previous_bytes": 5536, "previous_sha256": "add226831785d8de90b7c4edb73b62392dc0a7077a5ba03015b110bdb5a42cf6"},{"date":"2026-12-08","previous_bytes":6653,"previous_sha256":"07aed95542978e5c4b919400466cfb67da1277dd27ba2377087f1906c7f6074d"}]);
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+airConditionerPath+')'));
+const airConditionerText=fs.readFileSync(path.join(root,airConditionerPath),'utf8');
+const airConditionerRows=[...airConditionerText.matchAll(/^\| (\d{4}年[^|]+) \| ([\d,]+)円 \| 0\.(\d{3})台 \|$/gm)];
+assert.deepEqual(airConditionerRows.map(m=>m.slice(1)),[
+ ['2024年9月〜2025年8月','15,528','108'],
+ ['2025年9月〜2026年8月','19,324','125'],
+ ['2025年6〜8月','7,242','053'],
+ ['2026年6〜8月','7,169','045'],
+]);
+for(const [i,months,verb] of [[0,12,'増加'],[2,3,'減少']]){
+ // Express the published quantities in thousandths of a unit per household.
+ // Two periods have 2 * months observations with a half-thousandth allowance each.
+ const diff=Number(airConditionerRows[i+1][3])-Number(airConditionerRows[i][3]);
+ const [low,high]=[diff-months,diff+months];
+ assert.ok(verb==='増加'?low>0:high<0);
+ const [min,max]=verb==='増加'?[low,high]:[-high,-low];
+ assert.ok(airConditionerText.includes(`${(min/1000).toFixed(3)}〜${(max/1000).toFixed(3)}台の${verb}`));
+}
+for(const scope of ['丸めの影響だけを見積もった範囲','標本誤差）は含まず','全店で前年同月の64.7%','732.3万台','0004023602']) assert.ok(airConditionerText.includes(scope),scope);
 console.log('PASS archive catalog: '+seen.size+' unique paths, exact bytes and SHA-256');
 
 const oct30Article=catalog.files.find(e=>e.path==="artifacts/series/2026-10-30/people/expanded/report-ja.md");
