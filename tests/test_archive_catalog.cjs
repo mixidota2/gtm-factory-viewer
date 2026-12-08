@@ -512,12 +512,12 @@ assert.equal(archivedAirConditioning.editorial_previous_sha256,'740640d6ae0ddca9
 assert.equal(archivedAirConditioning.editorial_previous_bytes,4802);
 assert.deepEqual(archivedAirConditioning.editorial_later_revisions,[{
  date:'2026-11-24',previous_bytes:4844,previous_sha256:'a06e12a1334cec456dea02de67e5cb0a99e12b34894f04e511fac8085716f0ff'
-},{date:'2026-12-06',previous_bytes:5922,previous_sha256:'65a10c3dc4636f900ce0b3e943ebfc5c1fc3c8d69332abbab339add80498193b'}]);
-assert.equal(archivedAirConditioning.sha256,'d1776b84f50da2c62243365bde4c6d90aa19a13c37096b316a069a20c324a4d0');
+},{date:'2026-12-06',previous_bytes:5922,previous_sha256:'65a10c3dc4636f900ce0b3e943ebfc5c1fc3c8d69332abbab339add80498193b'},{date:'2026-12-08',previous_bytes:5094,previous_sha256:'d1776b84f50da2c62243365bde4c6d90aa19a13c37096b316a069a20c324a4d0'}]);
+assert.equal(archivedAirConditioning.sha256,'4f17ce6786db4806af09e52ab42a56ac187cdfa5332d40d080c9ee1069b5c17a');
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedAirConditioning.path+')'));
 const dailyAirconText=fs.readFileSync(path.join(root,archivedAirConditioning.path),'utf8');
 for(const link of dailyAirconText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,'reports',link[1])),link[1]);
-for(const marker of ['前年同期より約16%増えました','6〜8月だけでは約15%減','15,528円','19,324円','0.108台から0.125台','0.053台から0.045台','25.5%増','35.3%減','累計12日分','連続では11日分','現在の画面や動作を確認した結果ではありません']) assert.ok(dailyAirconText.includes(marker),marker);
+for(const marker of ['1世帯当たりで約16%増えました','6〜8月だけでは約15%減','15,528円','19,324円','0.108台 | 0.125台','0.053台 | 0.045台','0.005〜0.029台の増加','0.005〜0.011台の減少','標本誤差）は、この範囲に含めていません','25.5%増','35.3%減','累計12日分','連続では11日分','現在の画面や動作を確認した結果ではありません']) assert.ok(dailyAirconText.includes(marker),marker);
 
 const archivedMicrowave=catalog.files.find(e=>e.path==='artifacts/series/2026-10-22/household/report-ja.md');
 assert.equal(archivedMicrowave.editorial_previous_sha256,'bf61efdd71ab85a91db5e3f04437c9b30b34a62cc7ee16ddf93bb6491008e317');
