@@ -492,16 +492,16 @@ const server = http.createServer(require('./static_server.cjs')(html));
 
 
    await page.goto(base);
-   for(const query of ['エアコン','18,689','POS受注売上','jp-aircon-rebound-divergence.md','jp-aircon-rebound-divergence-household']){
+   for(const query of ['エアコン','19,121','POS受注売上','jp-aircon-rebound-divergence.md','jp-aircon-rebound-divergence-household']){
     await page.locator('#search').fill(query);
     assert.equal(await page.locator('#card-results a[href="#markets/jp-aircon-rebound-divergence.md"]').count(),1);
     await page.locator('#card-results a[href="#markets/jp-aircon-rebound-divergence.md"]').click();
     await page.waitForFunction(()=>document.querySelector('#main h1')?.textContent.includes('エアコン'));
     const body=await page.locator('#main').innerText();
-    for(const phrase of ['18,689円','15,829円','0.109台 → 0.122台','0.009台 → 0.006台','965円','0.053台 → 0.045台','0.001台単位','+0.001〜+0.025台','−0.011〜−0.005台','−0.004〜−0.002台','標本誤差を考慮した増減の幅は調べていません','732.3万台','91.5万台','75.1万台','58.7%','94.7%','64.7%','35.3%減','109.5%（9.5%増）','86.4%（13.6%減）','購入が持続的に増えていると確認できた市場には含めません'])assert.ok(body.includes(phrase),phrase);
-    const periods=page.locator('#main article.prose table').filter({hasText:'0.109台 → 0.122台'});
+    for(const phrase of ['19,121円','15,606円','0.107台 → 0.125台','542円 → 974円','0.003台 → 0.006台','0.009台 → 0.006台','965円','0.053台 → 0.045台','0.001台単位','+0.006〜+0.030台','+0.002〜+0.004台','−0.011〜−0.005台','−0.004〜−0.002台','標本誤差を考慮した増減の幅は調べていません','732.3万台','91.5万台','75.1万台','58.7%','94.7%','64.7%','35.3%減','109.5%（9.5%増）','86.4%（13.6%減）','購入が持続的に増えていると確認できた市場には含めません'])assert.ok(body.includes(phrase),phrase);
+    const periods=page.locator('#main article.prose table').filter({hasText:'0.107台 → 0.125台'});
     assert.equal(await periods.count(),1,'aircon household periods must render as one table');
-    assert.equal(await periods.locator('tbody tr').count(),3);
+    assert.equal(await periods.locator('tbody tr').count(),4);
     const comparison=page.locator('#main article.prose p').filter({hasText:'メーカーなどの出荷台数と、コジマが販売システム（POS）に記録した注文金額では、対象と単位が違います。'});
     assert.equal(await comparison.count(),1,'aircon article must distinguish the shipment count and Kojima order amount in one comparison');
     assert.ok((await comparison.innerText()).includes('全国の店頭販売や流通在庫が増えたかは判断できません。'),'aircon comparison must not infer national retail sales or distribution inventory from the one-company monthly figure');
@@ -520,7 +520,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     const detail=page.locator('#claim-'+id);await detail.waitFor({state:'visible'});
     assert.equal(await detail.evaluate(el=>el.open),true);
     const scope={
-     household:['2024年、2025年、2026年の9月の家計調査','2026年10月26日の確認記録'],
+     household:['2024年、2025年、2026年の9月の家計調査','同じ3年の10月分','2026年10月26日の確認記録'],
      shipments:['2026年10月資料の1・2ページ','2026年10月26日の確認記録'],
      retail:['11月5日発表資料','12月7日発表資料の1ページ','日本語・英語版のテキスト']
     };
