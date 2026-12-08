@@ -1465,8 +1465,8 @@
     },
     {
       "path": "context/historical-summary-2026-10-16-to-11-01.md",
-      "bytes": 10611,
-      "sha256": "908157d9232711e602561dab6b37c2cfd8dbadeed5e0b53e8be2bd765e83f1b8",
+      "bytes": 12283,
+      "sha256": "2c5feeaed05abed40f7d3021ab5b1e98f38ec85ca6ab71a038e36c72716a05ec",
       "editorial_later_revisions": [
         {
           "date": "2026-12-06",
@@ -1477,6 +1477,11 @@
           "date": "2026-12-06",
           "previous_bytes": 10474,
           "previous_sha256": "8d4d39079560c0528abe19128850be12eca5e60448a126b796f7bb6ed6215fae"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 10611,
+          "previous_sha256": "908157d9232711e602561dab6b37c2cfd8dbadeed5e0b53e8be2bd765e83f1b8"
         }
       ]
     },
