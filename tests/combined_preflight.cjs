@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'7629d2286cec8db0a7e4347ddb264fd2fe62ffaad869d90feea8c7a98fea611d','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'e1f5d13ad34635c485f23a5d066a7b4818b6caee2eabb81d8a4ab0700b1467f5','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -124,7 +124,10 @@ module.exports=function(candidate){
  assert.equal(nursery.text.split('\n\n')[1],nursery.summary);
  for(const phrase of ['13,339か所（51.4%）','25,928か所','8,404事業所','1年間の伸びとはみなしません','80.pdf#page=28'])assert(gakudo.text.includes(phrase),phrase);
  for(const phrase of ['16,709施設','1,305施設','82.7%','決済は15.0%','会計・勤怠記録','250.pdf#page=1'])assert(nursery.text.includes(phrase),phrase);
- assert(d.claims.find(c=>c.claim_id==='jp-gakudo-ict-halfway-observation').text.includes('39.1%'));
+ const gakudoEvidence=d.claims.find(c=>c.claim_id==='jp-gakudo-ict-halfway-observation');
+ assert(gakudoEvidence.text.includes('39.1%'));
+ assert.deepEqual(gakudoEvidence.source_locators[0].pdf_pages,[2,3,5]);
+ for(const phrase of ['業務支援システムの導入率はこの速報には載っていません','3,288事業所に占める割合','472 | 14.4%','693事業所（21.1%）','全回答施設のうち15.0%','5,392人の回答'])assert(gakudo.text.includes(phrase),phrase);
  assert(d.claims.find(c=>c.claim_id==='jp-nursery-ict-halfway-observation').text.includes('2024年'));
  const agent=d.markets.find(m=>m.id==='agent-ops-harness-demand.md');
  const pricing=d.markets.find(m=>m.id==='ai-pricing-renewal.md');
