@@ -635,8 +635,8 @@
     },
     {
       "path": "artifacts/series/2026-10-22/household/report-ja.md",
-      "bytes": 10588,
-      "sha256": "23adfc394b48a4c0ecc284d03a10b5b2ddc356c7c66f490b3d06bcec78ea0fac",
+      "bytes": 9469,
+      "sha256": "df6c08cacb003b96e0ee34f3a037eed4ff58285181bbfef1abdaa278452437fc",
       "editorial_previous_sha256": "bf61efdd71ab85a91db5e3f04437c9b30b34a62cc7ee16ddf93bb6491008e317",
       "editorial_previous_bytes": 7629,
       "editorial_revision_date": "2026-11-18",
@@ -655,6 +655,11 @@
           "date": "2026-12-06",
           "previous_bytes": 9702,
           "previous_sha256": "6be44c7a7575e640caeb90053299d295f6902d62aa9b2237f385cce7b383bed8"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 10588,
+          "previous_sha256": "23adfc394b48a4c0ecc284d03a10b5b2ddc356c7c66f490b3d06bcec78ea0fac"
         }
       ]
     },
