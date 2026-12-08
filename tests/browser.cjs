@@ -249,9 +249,10 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await overview.getByRole('link',{name:'ケアプラン連携の記事',exact:true}).click();
    await page.waitForFunction(()=>location.hash==='#markets/jp-careplan-link-surge.md' && document.querySelector('#main h1')?.textContent.includes('61.3%'));
    const careplanArticle=page.locator('#main');
-   for(const item of ['居宅介護支援9事業所','訪問系・通所系の22事業所','0.39時間減','0.73時間増','全業務の時間ではありません','2027年1月13日午前8時','2027年3月中を目安','相手が古いシステムに残っていれば'])
+   for(const item of ['居宅介護支援9事業所','訪問系・通所系の22事業所','0.39時間減','0.73時間増','全業務の時間ではありません','2027年1月13日午前8時','2027年3月中を目安','相手が古いシステムに残っていれば','介護WEBサービス同士、または旧システム同士','全ての取引先と試すことまでは求めていません','相手がダウンロードできたか'])
     assert.ok((await careplanArticle.innerText()).includes(item),item);
    assert.ok(await careplanArticle.locator('a[href="https://www.mhlw.go.jp/content/001772420.pdf#page=3"]').count()>0);
+   for(const p of [5,10,11,12])assert.ok(await careplanArticle.locator('a[href="https://www.mhlw.go.jp/content/12306000/001777064.pdf#page='+p+'"]').count()>0,p);
 
    await page.goto(base);
    await page.screenshot({path:`browser-evidence/home-${viewport.width}.png`,fullPage:true});
