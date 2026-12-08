@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'9d1fc6abf23f23aa69e551b0290f948cc14dad114d81d3043b33281ddc69adc2','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'61350dfec5ebfc23e7d28c96bdc5a9c661819cd7d3e40345430756e9f8e5bfc0','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -48,13 +48,24 @@ module.exports=function(candidate){
  assert.equal(air.proxy_map,false);assert(!d.themes.some(x=>x.memos.includes(air.id)));
  assert.equal(air.text.split('\n\n')[0], '# '+air.title);
  assert.equal(air.text.split('\n\n')[1], air.summary);
- assert(air.summary.includes('15,829円より18.1%多く'));
+ assert(air.summary.includes('15,829円より18.1%増'));
  for(const row of [
   '| 2024年10月〜2025年9月 → 2025年10月〜2026年9月 | 15,829円 → 18,689円 | 0.109台 → 0.122台 |',
   '| 2025年6〜8月 → 2026年6〜8月 | 7,242円 → 7,169円 | 0.053台 → 0.045台 |',
   '| 2025年9月 → 2026年9月 | 1,600円 → 965円 | 0.009台 → 0.006台 |'
  ])assert(air.text.includes(row),row);
  for(const detail of ['買わなかった世帯も含めた1世帯当たりの平均','対象と単位が違います','75.1万台','94.7%','購入が持続的に増えていると確認できた市場には含めません'])assert(air.text.includes(detail),detail);
+ const rawQuantities=[...air.text.matchAll(/\| (0\.\d{3})台 → (0\.\d{3})台 \|/g)];
+ assert.equal(rawQuantities.length,3);
+ const roundedDifferenceRanges=rawQuantities.map((m,i)=>{
+  const n=[12,3,1][i], first=Number(m[1].slice(2)), second=Number(m[2].slice(2));
+  // Integer thousandths of a unit: each of the 2n months contributes at most half.
+  return [second-first-n, second-first+n];
+ });
+ assert.deepEqual(roundedDifferenceRanges,[[1,25],[-11,-5],[-4,-2]]);
+ const formatMilli=n=>(n>0?'+':'−')+(Math.abs(n)/1000).toFixed(3);
+ for(const interval of roundedDifferenceRanges)assert(air.text.includes(interval.map(formatMilli).join('〜')+'台'));
+ assert(air.text.includes('表示上の丸めだけでは')&&air.text.includes('標本誤差を考慮した増減の幅は調べていません'));
  const household=d.claims.find(c=>c.claim_id==='jp-aircon-rebound-divergence-household');
  assert(household.source_locators.table.includes('O314'));assert(household.values.includes('0.109台→0.122台'));
  const dental=d.markets.find(m=>m.id==='jp-dental-ehr-rececon-gap.md');

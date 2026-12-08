@@ -482,7 +482,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     await page.locator('#card-results a[href="#markets/jp-aircon-rebound-divergence.md"]').click();
     await page.waitForFunction(()=>document.querySelector('#main h1')?.textContent.includes('エアコン'));
     const body=await page.locator('#main').innerText();
-    for(const phrase of ['18,689円','15,829円','0.109台 → 0.122台','0.009台 → 0.006台','965円','0.053台 → 0.045台','0.001台単位','標本誤差を考慮した増減の幅は調べていません','732.3万台','91.5万台','75.1万台','58.7%','94.7%','64.7%','35.3%減','購入が持続的に増えていると確認できた市場には含めません'])assert.ok(body.includes(phrase),phrase);
+    for(const phrase of ['18,689円','15,829円','0.109台 → 0.122台','0.009台 → 0.006台','965円','0.053台 → 0.045台','0.001台単位','+0.001〜+0.025台','−0.011〜−0.005台','−0.004〜−0.002台','標本誤差を考慮した増減の幅は調べていません','732.3万台','91.5万台','75.1万台','58.7%','94.7%','64.7%','35.3%減','購入が持続的に増えていると確認できた市場には含めません'])assert.ok(body.includes(phrase),phrase);
     const periods=page.locator('#main article.prose table').filter({hasText:'0.109台 → 0.122台'});
     assert.equal(await periods.count(),1,'aircon household periods must render as one table');
     assert.equal(await periods.locator('tbody tr').count(),3);
