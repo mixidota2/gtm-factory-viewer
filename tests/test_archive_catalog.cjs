@@ -491,12 +491,14 @@ assert.equal(archivedMicrowave.editorial_previous_bytes,7629);
 assert.deepEqual(archivedMicrowave.editorial_later_revisions,[{
  date:'2026-11-24',previous_bytes:7635,previous_sha256:'b3efc1168394b314524c1ae2fe0d5281a87f7f87aa30ace23aaecf006bcfeb30'
 },{date:'2026-12-05',previous_bytes:8601,previous_sha256:'2a7f47f0cf4b27f041cfaa90b62fac57cfc08bbaf3d9884c704bba34cfa38981'
-},{date:'2026-12-06',previous_bytes:9702,previous_sha256:'6be44c7a7575e640caeb90053299d295f6902d62aa9b2237f385cce7b383bed8'}]);
-assert.equal(archivedMicrowave.sha256,'23adfc394b48a4c0ecc284d03a10b5b2ddc356c7c66f490b3d06bcec78ea0fac');
+},{date:'2026-12-06',previous_bytes:9702,previous_sha256:'6be44c7a7575e640caeb90053299d295f6902d62aa9b2237f385cce7b383bed8'},{
+ date:'2026-12-08',previous_bytes:10588,previous_sha256:'23adfc394b48a4c0ecc284d03a10b5b2ddc356c7c66f490b3d06bcec78ea0fac'
+}]);
+assert.equal(archivedMicrowave.sha256,'df6c08cacb003b96e0ee34f3a037eed4ff58285181bbfef1abdaa278452437fc');
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+archivedMicrowave.path+')'));
 const microwaveText=fs.readFileSync(path.join(root,archivedMicrowave.path),'utf8');
 for(const link of microwaveText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(archivedMicrowave.path),link[1])));
-for(const marker of ['0.048台から0.055台','0.010台から0.009台','100.825から99.150','最大0.006台','最大0.0015台','丸める前も','収録していない']) assert.ok(microwaveText.includes(marker),marker);
+for(const marker of ['0.048台→0.055台','0.019台→0.031台','0.010台→0.009台','100.825から99.150','最大0.006台','最大0.0015台','丸める前も','収録していません','−0.005〜+0.019','+0.007〜+0.017','−0.004〜+0.002','標本調査で生じる誤差','新たな成長分野として加えていません']) assert.ok(microwaveText.includes(marker),marker);
 const archivedTravelCpi=catalog.files.find(e=>e.path==='artifacts/series/2026-10-19/cpi05/report.md');
 assert.equal(archivedTravelCpi.editorial_previous_sha256,'545c123ed89ff30332cf643da896b76e3fa2acdde216ff2c8f5233279df662e0');
 assert.equal(archivedTravelCpi.editorial_previous_bytes,2358);
