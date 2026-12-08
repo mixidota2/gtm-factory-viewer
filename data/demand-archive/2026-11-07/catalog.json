@@ -1517,8 +1517,8 @@
     },
     {
       "path": "context/observations-guide.md",
-      "bytes": 18543,
-      "sha256": "637b916af8e7d850571ab3e54e526b185718249258ffa9fa74513349d34fd285",
+      "bytes": 21035,
+      "sha256": "b5fa354c2f564d3aee6b20acca3d1e88d9c239154e86e07ad4edf02eb902d735",
       "editorial_later_revisions": [
         {
           "date": "2026-12-06",
@@ -1539,6 +1539,11 @@
           "date": "2026-12-07",
           "previous_bytes": 18313,
           "previous_sha256": "3cc74583d0492d66bfeac07fe2fc0f2f01a767161ec1d163aafa7e99acd0cdc1"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 18543,
+          "previous_sha256": "637b916af8e7d850571ab3e54e526b185718249258ffa9fa74513349d34fd285"
         }
       ]
     },
@@ -1611,13 +1616,18 @@
     },
     {
       "path": "context/search-findings-guide.md",
-      "bytes": 10442,
-      "sha256": "c25457eab938b4d739c3428cbbb300b7186b56b03baf99bb32362532a3bd51b4",
+      "bytes": 10701,
+      "sha256": "156050cf3e7319ce9d113dcd11eac2817044a71c18d130b9edaf5190a4fe6187",
       "editorial_later_revisions": [
         {
           "date": "2026-12-07",
           "previous_bytes": 10283,
           "previous_sha256": "9c64178c9b107d1608318a249fbd5ace68621be5017cd3ea3564dea971d5100d"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 10442,
+          "previous_sha256": "c25457eab938b4d739c3428cbbb300b7186b56b03baf99bb32362532a3bd51b4"
         }
       ]
     },
