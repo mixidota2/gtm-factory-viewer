@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'6819623b253d03cd8d2bc35fd5a1b391ce6efbf506cde1b8ced24d28a178fd7d','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'7629d2286cec8db0a7e4347ddb264fd2fe62ffaad869d90feea8c7a98fea611d','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -38,7 +38,7 @@ module.exports=function(candidate){
  assert.match(ukCross.text,/図29では2024年が40分、2025年が42分/);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
  const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
- assert.equal(construction.text,market.summary);assert(market.text.includes(construction.text));assert(construction.text.includes('136件の回答'));assert(security.source_urls.some(u=>u.endsWith('r5keibigyougaikyou.pdf#page=6')));assert(!JSON.stringify(security).includes('印刷5頁'));
+ assert.equal(construction.text,market.summary);assert(market.text.includes(construction.text));assert.match(construction.text,/136件の回答のうち62\.5%/);assert.match(construction.text,/同じ職場を導入前後で追ったものではありません/);for(const entry of ['426件のうち136件（31.9%）','68.5% | 62.5%','8.5% | 20.6%','元請けへの提出時に転記した人だけを数えたものではありません','独立した2件の調査として数えていません','kinoyoken_rev58_kaisetsu.pdf#page=14']) assert.ok(market.text.includes(entry),entry);assert(security.source_urls.some(u=>u.endsWith('r5keibigyougaikyou.pdf#page=6')));assert(!JSON.stringify(security).includes('印刷5頁'));
  const food=d.markets.find(m=>m.id==='jp-food-store-ops-shortage.md');
  const foodClaim=d.claims.find(c=>c.claim_id==='jp-food-store-ops-shortage-observation');
  assert(food.text.includes(food.summary));assert(food.summary.includes('899人のうち13.3%'));

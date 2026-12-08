@@ -615,7 +615,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await page.goto(base+'#markets/'+constructionId);
    await waitForArticle(page,data.markets.find(m=>m.id===constructionId).title);
    const constructionPage=page.locator('#main');
-   for(const phrase of ['136件の回答','20.6%','5.9%','32.2%','1時点の回答'])
+   for(const phrase of ['136件の回答のうち62.5%','20.6%','5.9%','32.2%','同じ職場を導入前後で追ったものではありません'])
     assert.ok((await constructionPage.innerText()).includes(phrase),phrase);
    for(const name of ['survey-sekokanridx-03-modified.webp','survey-sekokanridx-04.webp','kinoyoken_rev58_kaisetsu.pdf#page=8'])
     assert.ok(await constructionPage.locator('a[href$="'+name+'"]').count()>0,name);
