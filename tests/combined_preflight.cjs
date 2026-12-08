@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'1cb8aa9626ae84df4918c4c8e3f71fa093d45d73f866d81a09b0bbc49676c10b','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'d6486492f1cecedf520ee5a5721fdfe4de917b4aad444a4ea8bf7dc3ed6d9824','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -56,13 +56,13 @@ module.exports=function(candidate){
  assert.equal(air.proxy_map,false);assert(!d.themes.some(x=>x.memos.includes(air.id)));
  assert.equal(air.text.split('\n\n')[0], '# '+air.title);
  assert.equal(air.text.split('\n\n')[1], air.summary);
- assert(air.summary.includes('15,829円より18.1%増'));
+ assert(air.summary.includes('15,829円から18,689円へ18.1%増'));
  for(const row of [
   '| 2024年10月〜2025年9月 → 2025年10月〜2026年9月 | 15,829円 → 18,689円 | 0.109台 → 0.122台 |',
   '| 2025年6〜8月 → 2026年6〜8月 | 7,242円 → 7,169円 | 0.053台 → 0.045台 |',
   '| 2025年9月 → 2026年9月 | 1,600円 → 965円 | 0.009台 → 0.006台 |'
  ])assert(air.text.includes(row),row);
- for(const detail of ['買わなかった世帯も含めた1世帯当たりの平均','対象と単位が違います','75.1万台','94.7%','購入が持続的に増えていると確認できた市場には含めません'])assert(air.text.includes(detail),detail);
+ for(const detail of ['エアコンを買わなかった世帯も含め','対象と単位が違います','75.1万台','94.7%','109.5%（9.5%増）','86.4%（13.6%減）','購入が持続的に増えていると確認できた市場には含めません'])assert(air.text.includes(detail),detail);
  const rawQuantities=[...air.text.matchAll(/\| (0\.\d{3})台 → (0\.\d{3})台 \|/g)];
  assert.equal(rawQuantities.length,3);
  const roundedDifferenceRanges=rawQuantities.map((m,i)=>{
@@ -73,7 +73,14 @@ module.exports=function(candidate){
  assert.deepEqual(roundedDifferenceRanges,[[1,25],[-11,-5],[-4,-2]]);
  const formatMilli=n=>(n>0?'+':'−')+(Math.abs(n)/1000).toFixed(3);
  for(const interval of roundedDifferenceRanges)assert(air.text.includes(interval.map(formatMilli).join('〜')+'台'));
- assert(air.text.includes('表示上の丸めだけでは')&&air.text.includes('標本誤差を考慮した増減の幅は調べていません'));
+ assert(air.text.includes('公表時の丸めだけを考えても')&&air.text.includes('標本誤差を考慮した増減の幅は調べていません'));
+ const retail=d.claims.find(c=>c.claim_id==='jp-aircon-rebound-divergence-retail');
+ const decemberKojima='https://www.kojima.net/corporation/ir/pdf/bulletin_20261207.pdf#page=1';
+ assert(retail.source_urls.includes(decemberKojima)&&air.text.includes(decemberKojima));
+ assert.equal(retail.source_locators.find(s=>s.url===decemberKojima).visual_pages[0],1);
+ assert.match(retail.calculation,/各月の割合を平均していません/);
+ assert.match(retail.population_denominator,/コジマ全店がPOSに記録したエアコンの注文/);
+ assert.deepEqual([647,947,1095,864].map(t=>t-1000),[-353,-53,95,-136]);
  const household=d.claims.find(c=>c.claim_id==='jp-aircon-rebound-divergence-household');
  assert(household.source_locators.table.includes('O314'));assert(household.values.includes('0.109台→0.122台'));
  const waste=d.markets.find(m=>m.id==='jp-waste-emanifest-catchup.md');
@@ -327,7 +334,7 @@ module.exports=function(candidate){
   ['jp-merihari-consumption-seller-2026-08-restaurants','1,833,150','2025年8月より3.7%','客数や利用量が増えたか'],
   ['jp-aircon-rebound-divergence-household','18,689円','0.009台から0.006台','買わなかった世帯を含む平均'],
   ['jp-aircon-rebound-divergence-shipments','75.1万台','711億円','家計が購入した台数は、この集計では分かりません'],
-  ['jp-aircon-rebound-divergence-retail','64.7%','94.7%','全国の小売店が売った台数は分かりません']
+  ['jp-aircon-rebound-divergence-retail','35.3%減り','11月は9.5%増えました','9〜11月の合計は前年同期より13.6%','全国の販売台数ではありません']
  ];
  for(const [id,...phrases] of sellerCases){
   const c=d.claims.find(x=>x.claim_id===id);assert(c,id);
