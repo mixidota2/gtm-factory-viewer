@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'e1f5d13ad34635c485f23a5d066a7b4818b6caee2eabb81d8a4ab0700b1467f5','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'34de41f21b4b4e525d3a30f8e154acfc4c34f72fd43ad3601c9c7117dd3046f5','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -138,6 +138,11 @@ module.exports=function(candidate){
  }
  for(const phrase of ['約5,400件','約7,300件','約6,500件','約5,500件','売上や継続利用の証拠には含めません'])assert(agent.text.includes(phrase),phrase);
  for(const phrase of ['月39米ドル','1件0.99米ドル','追加の助けを求めず','どの方式が更新につながるかは判断しません'])assert(pricing.text.includes(phrase),phrase);
+ const pricingObservation=d.claims.find(c=>c.claim_id==='ai-pricing-renewal-observation');
+ assert(pricingObservation.source_urls.includes('https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes'));
+ assert.match(pricingObservation.verification.read_scope,/2026年12月2日.*2026年12月8日/);
+ assert.match(pricingObservation.source_locators['2026-12-08'],/9061614.*8205718.*Outcome pricing/);
+ for(const phrase of ['課金は1会話につき最大1件','解決とは別の種類の課金対象','音声の料金とは別','更新時期を迎えた契約全体'])assert(pricing.text.includes(phrase),phrase);
  assert(html.includes('公開料金を確認。契約実績は未確認'));
  require('child_process').execFileSync(process.execPath,[path.join(__dirname,'test_card.cjs'),candidate],{stdio:'inherit'});
  require('./test_water_quantity.cjs')(candidate);
