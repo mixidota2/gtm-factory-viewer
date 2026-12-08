@@ -535,8 +535,8 @@
     },
     {
       "path": "artifacts/series/2026-10-20/people/report-ja.md",
-      "bytes": 8249,
-      "sha256": "dbc9f1020aed69e55f401e1d47aa9905cab91dbfbf40200c8da287becb032e46",
+      "bytes": 10204,
+      "sha256": "f9cb2f8ad71aa19186714db1efd4a2656d93f0e3c0b7715ecd49301db23c099f",
       "editorial_previous_sha256": "02d3dbc8bb857810606caa772c681429f1c54daacedd4acfbc97b0ed2c14416a",
       "editorial_previous_bytes": 5940,
       "editorial_revision_date": "2026-11-18",
@@ -550,6 +550,11 @@
           "date": "2026-12-07",
           "previous_bytes": 8168,
           "previous_sha256": "a704383ceac7263603037876b402c90bf580b7a07a65f471076677ed2a7de72d"
+        },
+        {
+          "date": "2026-12-08",
+          "previous_bytes": 8249,
+          "previous_sha256": "dbc9f1020aed69e55f401e1d47aa9905cab91dbfbf40200c8da287becb032e46"
         }
       ]
     },

@@ -137,9 +137,20 @@ assert.deepEqual(gameReport.editorial_later_revisions,[{"date": "2026-12-03", "p
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+gameReport.path+')'));
 const appStoreReport=catalog.files.find(e=>e.path==="artifacts/series/2026-10-20/people/report-ja.md");
 assert.equal(appStoreReport.editorial_previous_sha256,'02d3dbc8bb857810606caa772c681429f1c54daacedd4acfbc97b0ed2c14416a');
-assert.deepEqual(appStoreReport.editorial_later_revisions,[{"date": "2026-12-03", "previous_bytes": 5946, "previous_sha256": "67e7e576e89c4a55e8e22fb2161308e4606db04a738f2815acd445e57577bd0f"}, {"date": "2026-12-07", "previous_bytes": 8168, "previous_sha256": "a704383ceac7263603037876b402c90bf580b7a07a65f471076677ed2a7de72d"}]);
+assert.deepEqual(appStoreReport.editorial_later_revisions,[{"date": "2026-12-03", "previous_bytes": 5946, "previous_sha256": "67e7e576e89c4a55e8e22fb2161308e4606db04a738f2815acd445e57577bd0f"}, {"date": "2026-12-07", "previous_bytes": 8168, "previous_sha256": "a704383ceac7263603037876b402c90bf580b7a07a65f471076677ed2a7de72d"}, {"date": "2026-12-08", "previous_bytes": 8249, "previous_sha256": "dbc9f1020aed69e55f401e1d47aa9905cab91dbfbf40200c8da287becb032e46"}]);
 assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(']('+appStoreReport.path+')'));
 const appStoreText=fs.readFileSync(path.join(root,appStoreReport.path),'utf8');
+assert.equal(appStoreReport.sha256,'f9cb2f8ad71aa19186714db1efd4a2656d93f0e3c0b7715ecd49301db23c099f');
+assert.equal((5422.1-5475.3+217.2).toFixed(1),'164.0');
+assert.equal((5475.3/7579*100).toFixed(2),'72.24');
+assert.equal((5422.1/7518*100).toFixed(2),'72.12');
+for(const marker of ['5,475.3万人','5,422.1万人','53.2万人減','2025年の潜在ユーザー217.2万人を片方だけ足す','72.24%から72.12%','調査方法や推計方法が同じかは確認できず','17.08%→15.19%','104.33→119.83','16.50%→14.50%','146.36→162.05','回答者の延べ3,600日','応答本文を再検算できません']) assert.ok(appStoreText.includes(marker),marker);
+const ranksPrev20=JSON.parse(fs.readFileSync(path.join(root,'artifacts/series/2026-10-19/people/app-ranks-2026-10-19.json'),'utf8'));
+const ranksNext20=JSON.parse(fs.readFileSync(path.join(root,'artifacts/series/2026-10-20/people/app-ranks-2026-10-20.json'),'utf8'));
+for(const [k,found,entered,left] of [['free',82,18,18],['grossing',90,10,10],['paid',87,12,12]]) {
+ const a=new Set(ranksPrev20[k].map(row=>row.id)), b=new Set(ranksNext20[k].map(row=>row.id));
+ assert.deepEqual([[...a].filter(id=>b.has(id)).length,[...b].filter(id=>!a.has(id)).length,[...a].filter(id=>!b.has(id)).length],[found,entered,left]);
+}
 for(const link of appStoreText.matchAll(/]\((?!https?:)([^)]+)\)/g)) assert.ok(fs.existsSync(path.resolve(root,path.dirname(appStoreReport.path),link[1])));
 const oct18Report=catalog.files.find(e=>e.path==="artifacts/series/2026-10-18/report-ja.md");
 assert.equal(oct18Report.editorial_previous_sha256,"2cd99487335c1cdacb292d47fb94f7a4b56b1478baa3f75c2dc041a0068a84a8");
