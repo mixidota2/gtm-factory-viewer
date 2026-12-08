@@ -542,7 +542,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     await page.locator('#card-results a[href="#markets/jp-e-prescription-clinic-lag.md"]').click();
     await page.waitForFunction(()=>document.querySelector('#main h1')?.textContent.includes('医科診療所の32.8%が電子処方箋に対応'));
     const article=await page.locator('#main').innerText();
-    for(const phrase of ['800,760件','17,172,681件','398,478件','11,353,304件','692,818件','15,294,344件','653,972件','14,102,630件','登録する施設も段階も違います','同じ施設を1年間追った結果ではありません','施設がシステムに支払った費用','全処方箋の件数にはならず'])assert.ok(article.includes(phrase),phrase);
+    for(const phrase of ['800,760件','17,172,681件','398,478件','11,353,304件','692,818件','15,294,344件','653,972件','14,102,630件','登録する施設も段階も違います','同じ施設を1年間追った結果ではありません','施設がシステムに支払った費用','全処方箋の件数にはならず','8,954施設（41.6%）','4,611施設（8.5%）','24,049薬局','13,384薬局','約0.3〜0.4日'])assert.ok(article.includes(phrase),phrase);
     assert.equal(await page.locator('#main details.claim-evidence').count(),4);
     for(const source of data.claims.find(c=>c.claim_id===epPrefix+'observation').source_urls)assert.ok(await page.locator('#main a').evaluateAll((links,url)=>links.some(a=>a.getAttribute('href')===url),source),source);
     assert.equal(await page.locator('#main a[href="#markets/jp-dental-ehr-rececon-gap.md"]').count()>0,true);
