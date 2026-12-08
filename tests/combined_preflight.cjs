@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'e1a33a1c4c5dd664f72d00d2bc880c8ed890555f7c0fa4addf2190f04dcf0850','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'6819623b253d03cd8d2bc35fd5a1b391ce6efbf506cde1b8ced24d28a178fd7d','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -84,6 +84,15 @@ module.exports=function(candidate){
  for(const token of ['有効ライセンスを数えて算出した導入率','61.3%','毎月使った事業所の割合は分かっていません','2027年1月13日','旧システム'])assert(careplan.summary.includes(token),token);
  for(const token of ['月6.51時間減','0.39時間減','0.73時間増','全業務の時間ではありません','未導入の事業所を同じ時期に測って比べたものではない','介護WEBサービス同士、または旧システム同士','全ての取引先と試すことまでは求めていません','相手がダウンロードできたか','履歴を開けなくなる'])assert(careplan.text.includes(token),token);
  for(const page of [5,10,11,12])assert(careplan.text.includes('https://www.mhlw.go.jp/content/12306000/001777064.pdf#page='+page));
+ const logistics=d.markets.find(m=>m.id==='jp-logistics-wait-report.md');
+ assert.equal(logistics.text.split('\n\n')[1],logistics.summary);
+ const durations=[...logistics.text.matchAll(/^\| (荷待ち|荷役|付随する作業|荷待ち・荷役・付随する作業の合計) \| ([^|]+) \| ([^|]+) \| ([^|]+)減 \|$/gm)];
+ const toMin=s=>(Number(s.match(/(\d+)時間/)?.[1]??0)*60+Number(s.match(/(\d+)分/)?.[1]??0));
+ const changes=durations.map(row=>row.slice(2,5).map(toMin));
+ assert.deepEqual(changes,[[88,60,28],[94,48,46],[16,14,2],[198,122,76]]);
+ assert(changes.every(([before,after,diff])=>before-after===diff));
+ assert.equal(changes.slice(0,3).reduce((sum,row)=>sum+row[2],0),changes[3][2]);
+ for(const term of ['2時間以内にする目標','2時間を超えた運行がどのくらいあったか','平均時間を施設ごとに報告','専用ソフトの購入が増えたかは分かりません','002011131.pdf#page=2'])assert(logistics.text.includes(term),term);
  const dental=d.markets.find(m=>m.id==='jp-dental-ehr-rececon-gap.md');
  const dentalClaim=d.claims.find(c=>c.claim_id==='jp-dental-ehr-rececon-gap-observation');
  assert.equal(dental.summary,dentalClaim.text);assert(dental.text.includes(dental.summary));
