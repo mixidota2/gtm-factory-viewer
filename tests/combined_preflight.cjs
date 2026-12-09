@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'03ac9fbc929f0e76a613413e969397d66a54e8b91174f2d3f1f4365fd1508066','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'3f9e27cc995b433c343ed87074ac8e867fe1db15c2827daed69401e55713135d','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -209,6 +209,7 @@ module.exports=function(candidate){
  require('child_process').execFileSync(process.execPath,[path.join(__dirname,'test_card.cjs'),candidate],{stdio:'inherit'});
  require('./test_water_quantity.cjs')(candidate);
  require('./test_fastfood.cjs')(candidate);
+ require('./test_homecenter.cjs')(candidate);
  require('./test_archive_catalog.cjs');
  require('./test_archive_methods.cjs')(candidate);
  const home=require('./test_archive_methods.cjs').renderHome(html);

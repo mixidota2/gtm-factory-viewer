@@ -80,7 +80,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.equal(await page.locator('.hero-note a[href="#candidates"]').innerText(),'調査を続ける候補5件を読む');
    await recordFonts(page,viewport.width);
    if(beforeFonts){await page.close();continue;}
-   assert.equal(await page.locator('#card-results a.card').count(),18);
+   assert.equal(await page.locator('#card-results a.card').count(),19);
    for(const theme of data.themes){
     await page.locator(`[data-theme="${theme.id}"]`).click();
     const detail=page.locator('#theme-detail');
@@ -101,7 +101,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.equal(await page.locator('#card-results .empty').innerText(),'条件に合う国内の調査記事はありません。検索語を変えるか、「すべてのテーマ」「すべての記事」を選んでください。');
    assert.equal(await page.locator('#global-results').innerText(),'検索語に合う海外記事はありません。検索語に合う個別の調査結果（観測）があれば、下に表示します。');
    await page.locator('#reset').click();
-   assert.equal(await page.locator('#card-results a.card').count(),18);
+   assert.equal(await page.locator('#card-results a.card').count(),19);
    await page.locator('#search').fill('コーヒー');
    assert.ok((await page.locator('#claim-results').innerText()).includes('概要全文'));
    await page.locator('#reset').click();
@@ -132,9 +132,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
     console.log('PASS comparison actual horizontal wheel scroll: '+JSON.stringify(metrics));
    }
 
-   assert.equal(await page.locator('[id^="claim-"][class="claim-evidence"]').count(),99);
+   assert.equal(await page.locator('[id^="claim-"][class="claim-evidence"]').count(),100);
    assert.equal(await page.locator('#main').evaluate(el=>new Set([...el.querySelectorAll('[id]')].map(n=>n.id)).size === el.querySelectorAll('[id]').length),true);
-   assert.equal(await page.locator('#result-count').innerText(),'18記事のうち18記事を表示しています');
+   assert.equal(await page.locator('#result-count').innerText(),'19記事のうち19記事を表示しています');
    assert.equal(await page.locator('#candidate-results article').count(),5);
    for(const [id,query,claim,limit,sourceCount] of [
     ['foreign-package-travel','旅行の出発月','45.6%','旅行人数の増加まで確認できた項目には加えません',11],
@@ -202,7 +202,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     await page.waitForFunction(()=>!!document.querySelector('#candidate-results'));
     await page.locator('#reset').click();
     assert.equal(await page.locator('#candidate-results article').count(),5);
-    assert.equal(await page.locator('#card-results a.card').count(),18);
+    assert.equal(await page.locator('#card-results a.card').count(),19);
    }
    console.log(`PASS candidate display/search/source links/back/reset at ${viewport.width}: overseas travel, lighting and accommodation remain candidates`);
    for(const entry of data.editorial.cross_industry_entries){
@@ -355,7 +355,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await waterResult.click();
    await page.waitForFunction(()=>document.getElementById('observation-jp-water-sales-coastwise-quantity')?.open===true);
    await page.locator('#editorial-reset').click();
-   assert.equal(await page.locator('#card-results a.card').count(),18);
+   assert.equal(await page.locator('#card-results a.card').count(),19);
    assert.equal(await page.locator('[data-theme]').count(),5);
    console.log('PASS water supplement, sources, monthly data link, search/route and unchanged theme/article counts at '+viewport.width);
    for(const query of ['jp-water-sales-coastwise-quantity','2026-11-09 000040521357']){
@@ -367,7 +367,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.ok((await page.locator('#observation-jp-water-sales-coastwise-quantity').innerText()).includes('2026-11-09'));
     await page.locator('#editorial-reset').click();
     assert.equal(await page.locator('#observation-results a').count(),0);
-    assert.equal(await page.locator('#card-results a.card').count(),18);
+    assert.equal(await page.locator('#card-results a.card').count(),19);
    }
    console.log('PASS observation metadata search, original detail route and reset at '+viewport.width);
    // Keyboard navigation must continue at the selected observation, not at search results.
@@ -437,7 +437,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await page.locator('#reset').click();
    await page.locator('[data-search-link="#library"]').click();
    assert.equal(new URL(page.url()).search,'');
-   assert.equal(await page.locator('#card-results a.card').count(),18);
+   assert.equal(await page.locator('#card-results a.card').count(),19);
    await page.goto(base+'?q=000040521357&filter=invalid&kind=invalid#questions');
    assert.equal(await page.locator('#global-results a').count(),0);
    assert.equal(await page.locator('#global-results').innerText(),'検索語に合う海外記事はありません。検索語に合う個別の調査結果（観測）があれば、下に表示します。');
@@ -462,7 +462,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await page.waitForFunction(()=>document.querySelector('#overview')?.open);
    assert.ok((await page.locator('#overview').innerText()).includes('レンタカー'));
    await page.locator('#reset').click();
-   assert.equal(await page.locator('#card-results a.card').count(),18);
+   assert.equal(await page.locator('#card-results a.card').count(),19);
 
    await page.goto(base);
    for(const query of ['718,854','1,833,150','2026年8月速報']){
@@ -479,7 +479,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     await page.screenshot({path:'browser-evidence/august-'+viewport.width+'.png',fullPage:true});
     await page.locator('#main').getByText('調査記事の一覧に戻る',{exact:true}).first().click();
     await page.locator('#reset').click();
-    assert.equal(await page.locator('#card-results a.card').count(),18);
+    assert.equal(await page.locator('#card-results a.card').count(),19);
    }
    for(const id of ['lodging','restaurants']){
     await page.goto(base+'#claim/jp-merihari-consumption-seller-2026-08-'+id);
@@ -516,7 +516,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     if(query==='エアコン')await page.screenshot({path:'browser-evidence/aircon-'+viewport.width+'.png',fullPage:true});
     await page.locator('#main').getByText('調査記事の一覧に戻る',{exact:true}).first().click();
     await page.locator('#reset').click();
-    assert.equal(await page.locator('#card-results a.card').count(),18);
+    assert.equal(await page.locator('#card-results a.card').count(),19);
     assert.equal(await page.locator('#candidate-results article').count(),5);
    }
    for(const slug of ['household','shipments','retail']){
@@ -569,7 +569,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.ok(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth));
     if(query==='電子処方箋')await page.screenshot({path:'browser-evidence/eprescription-'+viewport.width+'.png',fullPage:true});
     await page.locator('#main').getByText('調査記事の一覧に戻る',{exact:true}).first().click();
-    await page.locator('#reset').click();assert.equal(await page.locator('#card-results a.card').count(),18);
+    await page.locator('#reset').click();assert.equal(await page.locator('#card-results a.card').count(),19);
    }
    // Electronic prescription has no theme membership in the preserved snapshot.
    assert.equal(data.themes.some(t=>t.memos.includes(ep.id)),false);
@@ -581,7 +581,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.deepEqual((await page.locator('#card-results a.card').evaluateAll(links=>links.map(a=>a.getAttribute('href')))).sort(),phoneTheme.memos.map(id=>'#markets/'+id).sort());
    await page.locator('#reset').click();
    assert.equal(await page.locator('#filter').inputValue(),'all');
-   assert.equal(await page.locator('#card-results a.card').count(),18);
+   assert.equal(await page.locator('#card-results a.card').count(),19);
    assert.equal(await page.locator('#card-results a[href="#markets/jp-e-prescription-clinic-lag.md"]').count(),1);
    await page.goto(base+'#claim/'+epPrefix+'observation');
    const detail=page.locator('#claim-'+epPrefix+'observation');await detail.waitFor({state:'visible'});assert.equal(await detail.evaluate(el=>el.open),true);
@@ -628,6 +628,23 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.equal(await november.count(),1);
    await november.locator('summary').click();
    assert.match(await november.innerText(),/すき家は1日平均/);
+   const homecenterId='jp-homecenter-existing-stores.md';
+   await page.goto(base+'#markets/'+homecenterId);
+   await waitForArticle(page,data.markets.find(m=>m.id===homecenterId).title);
+   const homecenter=page.locator('#main');
+   const hTable=homecenter.locator('table').filter({hasText:'11月の既存店客数'});
+   assert.equal(await hTable.count(),1);
+   for(const row of [
+    ['コメリ（速報）','0.0%','−6.7%','+6.5%','−0.6%'],
+    ['DCM（速報）','−0.5%','−6.2%','+5.7%','−0.8%'],
+    ['コーナン商事','+1.4%','−3.6%','+5.8%','+1.9%']
+   ])assert.deepEqual(await hTable.locator('tr').filter({hasText:row[0]}).locator('td').allTextContents(),row);
+   const hEvidence=homecenter.locator('details.claim-evidence').filter({hasText:'コメリとDCMで減りました'});
+   assert.equal(await hEvidence.count(),1);
+   await hEvidence.locator('summary').click();
+   assert.match(await hEvidence.innerText(),/コメリとDCMの11月は速報/);
+   assert.equal(await hEvidence.locator('a').count(),3);
+   assert.equal(await homecenter.locator('a[href$="/data/homecenter-existing-stores/2026-11.json"]').count(),1);
    const wasteId='jp-waste-emanifest-catchup.md';
    await page.goto(base+'#markets/'+wasteId);
    await waitForArticle(page,data.markets.find(m=>m.id===wasteId).title);
