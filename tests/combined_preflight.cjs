@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'022a4205e06f9fe4d8a300f3dddb6632d2421803d1d654795c9cd8836a7824e3','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'eded2c5527737f85c15674f81b37d730cf6d2fea73d9a7c2556baf25348cb2c1','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -164,9 +164,13 @@ module.exports=function(candidate){
  const law=d.markets.find(m=>m.id==='jp-law-firm-ai-rules-lag.md');
  const lawClaim=d.claims.find(c=>c.claim_id==='jp-law-firm-ai-rules-lag-observation');
  assert(law.text.includes(law.summary));
- assert(law.text.includes('14件（24.6%）')&&law.text.includes('1件（1.1%）')&&law.text.includes('有料版')&&law.text.includes('121人（78.1%）'));
+ assert(law.text.includes('14件（24.6%）')&&law.text.includes('1件（1.1%）')&&law.text.includes('有料版')&&law.text.includes('121件（78.1%）'));
  assert.deepEqual(lawClaim.source_locators[0].visual_pages,[62,69,74,92]);
  assert(lawClaim.verification.checked_this_pass);
+ const lawLimit=d.claims.find(c=>c.claim_id==='jp-law-firm-ai-rules-lag-interpretation');
+ assert.match(lawLimit.text,/91件.*23件.*1件÷68件で1\.5%.*需要地図の再計算.*どちらが先だったかは分かりません/);
+ assert.equal((100*1/(91-23)).toFixed(1),'1.5');
+
  const gakudo=d.markets.find(m=>m.id==='jp-gakudo-ict-halfway.md');
  const nursery=d.markets.find(m=>m.id==='jp-nursery-ict-halfway.md');
  assert.equal(gakudo.text.split('\n\n')[1],gakudo.summary);
