@@ -1,0 +1,61 @@
+{
+  "checked_date": "2026-12-09",
+  "basis": "each month versus same month prior year, each company’s existing stores only",
+  "metrics": [
+    "oct_customer_change",
+    "nov_customer_change",
+    "nov_spend_per_customer_change",
+    "nov_sales_change"
+  ],
+  "rows": [
+    {
+      "label": "マクドナルド",
+      "source": "https://www2.jpx.co.jp/disc/27020/140120261204591783.pdf",
+      "locator": "PDF1頁の既存店・月次動向。13か月以上開店している店舗。",
+      "source_sha256": "c85267f1f1f1988e68462c3b66659c3cdd38d5b2c665e60cc91d9431931ab845",
+      "values": [
+        "+5.7%",
+        "+4.8%",
+        "+2.9%",
+        "+7.8%"
+      ]
+    },
+    {
+      "label": "吉野家",
+      "source": "https://www.yoshinoya-holdings.com/ir/report/yoshinoya/",
+      "locator": "当年度の既存店表。2025年2月28日以前に開店した店舗。",
+      "source_sha256": "ca2676ef88e6405f4b09d65aaf993e93961c87da735648accddd68308f9e22ae",
+      "values": [
+        "+9.2%",
+        "+5.8%",
+        "+5.1%",
+        "+11.3%"
+      ]
+    },
+    {
+      "label": "すき家",
+      "source": "https://www.zensho.co.jp/jp/ir/finance/monthly/sukiya/",
+      "locator": "2027年3月期の既存店表。1日平均で比較し、一時休業店を除く。",
+      "source_sha256": "aeea7d55b45c6caa8530711da3426c036b1d60d6fb824aedfd78ab11f6edf49c",
+      "values": [
+        "+4.7%",
+        "+1.2%",
+        "+5.3%",
+        "+6.5%"
+      ]
+    },
+    {
+      "label": "松屋フーズの牛めし事業店（速報）",
+      "source": "https://www.matsuyafoods-holdings.co.jp/ir/monthly/",
+      "locator": "2027年3月期の10月と11月速報。牛めし事業店の既存店、期初より1年以上前に開店。",
+      "source_sha256": "5e1562058942cf3d82b00b9644aab9b08c757572a904efe3c343bc0b688ac3cf",
+      "values": [
+        "+3.1%",
+        "−1.8%",
+        "+0.9%",
+        "−1.0%"
+      ]
+    }
+  ],
+  "aggregate_source": "https://www.jfnet.or.jp/industry_report/"
+}
