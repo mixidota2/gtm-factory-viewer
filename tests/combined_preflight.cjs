@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'b5a620d950c468052b17da10c6530262274c8f73033d8660b01335cf903d7e6d','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'022a4205e06f9fe4d8a300f3dddb6632d2421803d1d654795c9cd8836a7824e3','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -56,7 +56,8 @@ module.exports=function(candidate){
  assert.equal(air.proxy_map,false);assert(!d.themes.some(x=>x.memos.includes(air.id)));
  assert.equal(air.text.split('\n\n')[0], '# '+air.title);
  assert.equal(air.text.split('\n\n')[1], air.summary);
- assert.match(air.summary,/974円.*542円より79\.7%.*0\.003台から0\.006台/);
+ assert.match(air.summary,/11月.*30\.8%.*24\.5%.*10\.3%.*9\.5%.*全国の販売台数/);
+ assert.match(air.text,/974円.*542円より79\.7%.*0\.003台から0\.006台/);
  for(const row of [
   '| 2024年11月〜2025年10月 → 2025年11月〜2026年10月 | 15,606円 → 19,121円 | 0.107台 → 0.125台 |',
   '| 2025年6〜8月 → 2026年6〜8月 | 7,242円 → 7,169円 | 0.053台 → 0.045台 |',
@@ -383,6 +384,7 @@ module.exports=function(candidate){
   for(const phrase of phrases)assert(c.text.includes(phrase),id+' keeps '+phrase);
   assert(c.source_urls.length&&c.verification.read_scope&&c.verification.unread,id+' source');
  }
+ require('./test_aircon_retail.cjs')(d);
  require('./test_source_documentation.cjs')();
  checkVintageElectricity(d);
  console.log('PASS combined fixed-content contract, construction displays, security sources');return html;
