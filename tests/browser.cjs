@@ -624,7 +624,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    const matsuya=chainTable.locator('tr').filter({hasText:'松屋フーズの牛めし事業店（速報）'});
    assert.deepEqual(await matsuya.locator('td').allTextContents(),['松屋フーズの牛めし事業店（速報）','+3.1%','−1.8%','+0.9%','−1.0%']);
    assert.ok(await fast.locator('a[href$="/140120261204591783.pdf"]').count()>0);
-   const november=fast.locator('#claim-jp-fastfood-customer-count-nov-chain-examples');
+   const november=fast.locator('details.claim-evidence').filter({hasText:'各社の既存店の前年同月比で、マクドナルドの客数は10月5.7%増・11月4.8%増'});
    assert.equal(await november.count(),1);
    await november.locator('summary').click();
    assert.match(await november.innerText(),/すき家は1日平均/);
