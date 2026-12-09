@@ -632,18 +632,20 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await page.goto(base+'#markets/'+homecenterId);
    await waitForArticle(page,data.markets.find(m=>m.id===homecenterId).title);
    const homecenter=page.locator('#main');
-   const hTable=homecenter.locator('table').filter({hasText:'11月の既存店客数'});
+   const hTable=homecenter.locator('table').filter({hasText:'11月度の既存店客数'});
    assert.equal(await hTable.count(),1);
    for(const row of [
     ['コメリ（速報）','0.0%','−6.7%','+6.5%','−0.6%'],
     ['DCM（速報）','−0.5%','−6.2%','+5.7%','−0.8%'],
-    ['コーナン商事','+1.4%','−3.6%','+5.8%','+1.9%']
+    ['コーナン商事','+1.4%','−3.6%','+5.8%','+1.9%'],
+    ['ナフコ（速報）','−2.4%','−7.8%','+3.3%','−4.7%'],
+    ['ジョイフル本田（速報・20日締め）','−0.8%','−2.0%','+4.6%','+2.5%']
    ])assert.deepEqual(await hTable.locator('tr').filter({hasText:row[0]}).locator('td').allTextContents(),row);
-   const hEvidence=homecenter.locator('details.claim-evidence').filter({hasText:'コメリとDCMで減りました'});
+   const hEvidence=homecenter.locator('details.claim-evidence').filter({hasText:'売上が増えたのはコーナン商事とジョイフル本田です'});
    assert.equal(await hEvidence.count(),1);
    await hEvidence.locator('summary').click();
-   assert.match(await hEvidence.innerText(),/コメリとDCMの11月は速報/);
-   assert.equal(await hEvidence.locator('a').count(),3);
+   assert.match(await hEvidence.innerText(),/ジョイフル本田は毎月20日締め/);
+   assert.equal(await hEvidence.locator('a').count(),5);
    assert.equal(await homecenter.locator('a[href$="/data/homecenter-existing-stores/2026-11.json"]').count(),1);
    const wasteId='jp-waste-emanifest-catchup.md';
    await page.goto(base+'#markets/'+wasteId);

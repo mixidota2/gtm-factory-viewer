@@ -21,12 +21,14 @@ module.exports=function(candidate){
  assert.deepEqual(rows.map(([name,r])=>[name,r.same_store]),[
   ['コメリ',[['3.1','0.0','3.1'],['-0.6','-6.7','6.5']]],
   ['DCM',[['2.2','-0.5','2.7'],['-0.8','-6.2','5.7']]],
-  ['コーナン商事',[['5.3','1.4','3.9'],['1.9','-3.6','5.8']]]
+  ['コーナン商事',[['5.3','1.4','3.9'],['1.9','-3.6','5.8']]],
+  ['ナフコ',[['-0.8','-2.4','1.6'],['-4.7','-7.8','3.3']]],
+  ['ジョイフル本田',[['3.4','-0.8','4.3'],['2.5','-2.0','4.6']]]
  ]);
  const pct=v=>v==='0.0'?'0.0%':v.startsWith('-')?'−'+v.slice(1)+'%':'+'+v+'%';
  for(const [name,r] of rows){
   const [oct,nov]=r.same_store;
-  assert.ok(m.text.includes('| '+(name==='コーナン商事'?name:name+'（速報）')+' | '+[oct[1],nov[1],nov[2],nov[0]].map(pct).join(' | ')+' |'));
+  assert.ok(m.text.includes('| '+(name==='ジョイフル本田'?name+'（速報・20日締め）':(name==='コーナン商事'?name:name+'（速報）'))+' | '+[oct[1],nov[1],nov[2],nov[0]].map(pct).join(' | ')+' |'));
   assert.match(r.sha256,/^[a-f0-9]{64}$/);
   assert.ok(m.text.includes(r.source),r.source);
   assert.equal(c.source_locators[name],r.locator);
@@ -35,7 +37,13 @@ module.exports=function(candidate){
  assert.equal(receipt.companies['コメリ'].nov_same_store_sales_excluding_kerosene_pct,'-1.4');
  assert.deepEqual(receipt.companies['コメリ'].by_format['ＰＲＯ既存店'][1],['10.6','-0.4','11.0']);
  assert.deepEqual(receipt.companies['コメリ'].by_format['Ｈ＆Ｇ既存店'][1],['-2.0','-7.7','6.1']);
- for(const s of ['前年の同じ月','11月の客数が10月より少なかったことを示す表ではありません','灯油そのものの売上が何%増減したかは分かりません','天候によって売上がいくら増減したかは分かりません','エンチョーを含めていません','全国の売上や客数は分かりません','各社の利益や販売数量も、この資料では確認できません'])assert(m.text.includes(s),s);
+ for(const s of ['前年の同じ月度','10月21日から11月20日まで','暦月の11月とは異なります','売上は2社で増え、3社で減った','コタツや石油暖房は低調','11月の客数が10月より少なかったことを示す表ではありません','灯油そのものの売上が何%増減したかは分かりません','天候によって売上がいくら増減したかは分かりません','エンチョーを含めていません','全国の売上や客数は分かりません','各社の利益や販売数量も、この資料では確認できません'])assert(m.text.includes(s),s);
+ assert.deepEqual(receipt.companies['ジョイフル本田'].reported_periods,{
+  '2026-10':['2026-09-21','2026-10-20'],'2026-11':['2026-10-21','2026-11-20']
+ });
+ assert.match(receipt.period_label_note,/共通の集計開始日・終了日ではありません/);
+ assert.equal(rows.filter(([,r])=>Number(r.same_store[1][0])>0).length,2);
+ assert.ok(rows.every(([,r])=>Number(r.same_store[1][1])<0&&Number(r.same_store[1][2])>0));
  assert.match(m.text,/\/data\/homecenter-existing-stores\/2026-11.json/);
  console.log('PASS home-center primary-source values, scope, article and evidence parity');
 };
