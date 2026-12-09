@@ -132,7 +132,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     console.log('PASS comparison actual horizontal wheel scroll: '+JSON.stringify(metrics));
    }
 
-   assert.equal(await page.locator('[id^="claim-"][class="claim-evidence"]').count(),98);
+   assert.equal(await page.locator('[id^="claim-"][class="claim-evidence"]').count(),99);
    assert.equal(await page.locator('#main').evaluate(el=>new Set([...el.querySelectorAll('[id]')].map(n=>n.id)).size === el.querySelectorAll('[id]').length),true);
    assert.equal(await page.locator('#result-count').innerText(),'18記事のうち18記事を表示しています');
    assert.equal(await page.locator('#candidate-results article').count(),5);
@@ -619,6 +619,15 @@ const server = http.createServer(require('./static_server.cjs')(html));
    for(const phrase of ['10月','5.6%','+8.9%','+3.2%','+1.7%'])
     assert.ok((await fast.locator('table').allTextContents()).some(t=>t.includes(phrase)),phrase);
    assert.ok(await fast.locator('a[href$="/getujidata-2026-10.pdf"]').count()>0);
+   const chainTable=fast.locator('table').filter({hasText:'松屋フーズの牛めし事業店（速報）'});
+   assert.equal(await chainTable.count(),1);
+   const matsuya=chainTable.locator('tr').filter({hasText:'松屋フーズの牛めし事業店（速報）'});
+   assert.deepEqual(await matsuya.locator('td').allTextContents(),['松屋フーズの牛めし事業店（速報）','+3.1%','−1.8%','+0.9%','−1.0%']);
+   assert.ok(await fast.locator('a[href$="/140120261204591783.pdf"]').count()>0);
+   const november=fast.locator('details.claim-evidence').filter({hasText:'各社の既存店の前年同月比で、マクドナルドの客数は10月5.7%増・11月4.8%増'});
+   assert.equal(await november.count(),1);
+   await november.locator('summary').click();
+   assert.match(await november.innerText(),/すき家は1日平均/);
    const wasteId='jp-waste-emanifest-catchup.md';
    await page.goto(base+'#markets/'+wasteId);
    await waitForArticle(page,data.markets.find(m=>m.id===wasteId).title);
