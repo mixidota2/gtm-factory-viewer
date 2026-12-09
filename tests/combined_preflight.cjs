@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'a3bc677bba6d8f2cc0c1b507894df34f64c9fde87ea2f01f54b5b2b9d4478e1d','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'49a74e537a97c93fa19bb7057a95fd89f660bd481e0a452884e0e4cc3906ccd8','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -292,14 +292,30 @@ module.exports=function(candidate){
  assert.match(reuseObservation.population_denominator,/520人.*専用サイト.*購入者数は公表していません/);
  assert.match(reuseObservation.source_locators.early_buyers,/4節.*購入経験.*図の脚注/);
  for(const phrase of ['67.6%','16.9%','約3万台','売れた台数ではありません','中古品を初めて買った人の割合とは読めません','開始時は対象商品の割引'])assert(reuseArticle.text.includes(phrase),phrase);
+ const coffee=d.editorial.observations.find(x=>x.id==='jp-coffee');
+ assert.deepEqual(coffee.values,{expenditure_previous:9082,expenditure_current:11259,expenditure_change_pct:23.97,quantity_previous:2462,quantity_current:2556,quantity_change_pct:3.82,unit_value_previous:368.8871,unit_value_current:440.493,unit_value_change_pct:19.41});
+ assert.match(coffee.unconfirmed,/食品の調査方法に従った推計値/);
+ const coffeeIds=['000040221821','000040226501','000040364569','000040378872','000040523970','000040539058'];
+ for(const id of coffeeIds){
+  assert(coffee.source_urls.some(x=>x.endsWith(id)));
+  assert(d.overview.text.includes(id));
+ }
+ for(const line of ['11,259円','2,556g','905円','214g','19.4%','全調査世帯が記録した重量を合計した値ではありません'])
+  assert(d.overview.text.includes(line),line);
+ assert.deepEqual([8696-498-621+668+837,11088-668-837+771+905,2494-180-202+162+188,2501-162-188+191+214],[9082,11259,2462,2556]);
  const money=d.editorial.cross_industry_entries.find(e=>e.id==='money-and-quantity');
  assert.equal(money.entry,money.text.split('\n\n')[1]);
  assert.equal(money.observations.length,5);
- for(const fact of ['27.51%','0.28%','6.62%','0.06%','1.38%','7.32%','7.92%','0.54%','0.03%減','延べ宿泊数と客室単価を掛けても、客室の売上は求められません'])assert(money.body.includes(fact),fact);
- for(const fact of ['348.6768円','443.3427円','6.56%','166.90ユーロ','6.34%','品質を固定した価格指数でもありません'])assert(money.text.includes(fact),fact);
- assert.equal(new Set([...money.text.matchAll(/https:\/\/[^)\s]+/g)].map(m=>m[0])).size,14); // Two rolling XLSX links now point to one fixed-edition archive.
+ for(const fact of ['24.0%','3.8%','6.62%','0.06%','1.38%','7.32%','7.92%','0.54%','0.03%減','延べ宿泊数と客室単価を掛けても、客室の売上は求められません'])assert(money.body.includes(fact),fact);
+ for(const fact of ['100g当たり369円から440円へ19.4%','6.56%','166.90ユーロ','6.34%','品質を固定した価格指数でもありません'])assert(money.text.includes(fact),fact);
+ const moneyLinks=new Set([...money.text.matchAll(/https:\/\/[^)\s]+/g)].map(m=>m[0]));
+ assert.equal(moneyLinks.size,13); // New coffee sources here link to the full source set in #overview.
+ for(const link of ['https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040539058','https://www.stat.go.jp/data/kakei/kaisetsu.htm','https://www.eia.gov/electricity/monthly/archive/september2026.zip'])
+  assert(moneyLinks.has(link),link);
+ assert(money.text.includes('[10月までの比較と出典](#overview)'));
+ assert(!money.text.includes('11,088円') && !money.text.includes('2,501g'));
  for(const [id,v,scope] of [
-  ['jp-coffee',27.51,'品質や銘柄を固定した価格指数ではありません'],
+  ['jp-coffee',23.97,'品質や銘柄を固定した価格指数ではありません'],
   ['us-household',6.56,'自家発電や自家消費を含む全需要'],
   ['es-nights',1.38,'重複を除いた宿泊者の人数'],
   ['es-adr',7.32,'客室の売上は求められません'],

@@ -96,7 +96,7 @@ class ReviewedRenderer(unittest.TestCase):
   actual=baseline['overview']['text']
   row=json.loads(self.check.TV_SECTION_FILE.read_text())
   heading=row['candidate_heading']
-  coffee=row['next_heading']
+  coffee=next(line for line in actual.splitlines() if line.startswith('## コーヒー'))
   variants={
    'new measurement':actual.replace('6.35億回','6.36億回',1),
    'new source':actual.replace('000000542.000002492.html','000000543.000002492.html',1),
@@ -116,6 +116,46 @@ class ReviewedRenderer(unittest.TestCase):
     self.assertIsNone(report['reviewed_tver_overview'])
     self.assertTrue(any(x['target']=='/overview/text' for x in report['issues']))
     self.assertFalse(report['publish_allowed'])
+
+ def test_coffee_review_preserves_both_existing_receipts_and_original_sources(self):
+  import copy,re
+  base=self.check.snapshot(self.current)
+  actual=base['overview']['text']
+  scope=base['editorial']['scope_text']
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  review=report['reviewed_coffee_overview']
+  self.assertEqual(review['json_pointers'],['/overview/text','/editorial/scope_text'])
+  self.assertEqual(review['scope_review_id'],'yomiyasu-whole-document-2026-11-18')
+  self.assertEqual(review['predecessor_sha256'],report['reviewed_tver_overview']['candidate_overview_sha256'])
+  self.assertEqual(len(report['registered_childcare_amendments']),6)
+  self.assertFalse(report['publish_allowed'])
+  variants=[
+   ('overview','text',actual.replace('2,556g','2,566g',1)),
+   ('overview','text',actual.replace('000040539058','000040539059',1)),
+   ('editorial','scope_text',scope.replace('コーヒーの購入量より','コーヒーの購入量よりも',1)),
+   ('editorial','scope_text',scope.replace('保育','別の記述',1)),
+  ]
+  for group,key,changed in variants:
+   with self.subTest(group=group,key=key):
+    self.assertNotEqual(base[group][key],changed)
+    next=copy.deepcopy(base)
+    next[group][key]=changed
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(next,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_coffee_overview'])
+    self.assertFalse(report['publish_allowed'])
+  approvals=self.check.load_reviewed_prose(self.check.PROSE_FILE)
+  del approvals['/editorial/scope_text']
+  with patch.object(self.check,'load_reviewed_prose',return_value=approvals):
+   code,report=self.evaluate(self.current)
+  self.assertEqual(code,3)
+  self.assertIsNone(report['reviewed_coffee_overview'])
+  with patch.object(self.check,'reviewed_tver_overview',return_value=None):
+   code,report=self.evaluate(self.current)
+  self.assertEqual(code,3)
+  self.assertIsNone(report['reviewed_coffee_overview'])
 
  def test_unknown_style_code_and_label_fail(self):
   for old,new in [(b'<style>',b'<style>/* changed */'),(b'function inline(text){',b'function inline(text){/* changed */'),('日本の8観測'.encode(),'日本の9観測'.encode()),(b'/historical/research-method.md',b'/historical/research-method-v2.md'),(b'5d9df3ce/20261113_resources_govdashboard_electronic_prescription_table.zip")',b'5d9df3ce/20261113_unknown.zip")')]:
