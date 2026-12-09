@@ -110,6 +110,59 @@ def reviewed_tver_overview(previous, current, approvals, childcare_keys):
          'prior_review_id':prior_approval['review_id'],'prior_overview_sha256':digest(prior_overview),
          'candidate_overview_sha256':digest(value),'candidate_subsection_sha256':digest(section)}
 
+COFFEE_SECTION_FILE = pathlib.Path(__file__).with_name('reviewed-coffee-overview.json')
+
+COFFEE_SCOPE_POINTER = '/editorial/scope_text'
+
+def reviewed_coffee_predecessor(previous, current, approvals, childcare_keys):
+ # Restore only the exact two independently reviewed coffee passages, while
+ # leaving both the active snapshot and the existing TVer/childcare gates intact.
+ value=current.get(OVERVIEW_POINTER)
+ if type(value) is not str or not COFFEE_SECTION_FILE.exists():
+  return None
+ row=json.loads(COFFEE_SECTION_FILE.read_text())
+ if digest(value)!=row['candidate_sha256']:
+  return None
+ parts=row['amendments']
+ if [x['kind'] for x in parts]!=['lead','section']:
+  return None
+ last=0; spans=[]
+ for part in parts:
+  start,length=part['offset'],part['length']
+  if type(start) is not int or type(length) is not int or start<last or length<=0 or start+length>len(value):
+   return None
+  end=start+length
+  if start and value[start-1]!='\n':
+   return None
+  old=part['before']; new=value[start:end]
+  marker='- **' if part['kind']=='lead' else '## コーヒー'
+  if not old.startswith(marker) or not new.startswith(marker) or any(k in old or k in new for k in childcare_keys):
+   return None
+  if digest(new)!=part['after_sha256'] or value.count(new)!=1:
+   return None
+  spans.append((start,end,old))
+  last=end
+ predecessor=value
+ for start,end,old in reversed(spans):
+  predecessor=predecessor[:start]+old+predecessor[end:]
+ if digest(predecessor)!=row['predecessor_sha256']:
+  return None
+ scope=current.get(COFFEE_SCOPE_POINTER)
+ proof=row['scope']
+ old_line,new_line=proof['before'],proof['after']
+ if (type(scope) is not str or digest(scope)!=proof['target_sha256']
+     or scope.count(new_line)!=1 or any(k in old_line or k in new_line for k in childcare_keys)):
+  return None
+ old_scope=scope.replace(new_line,old_line,1)
+ if digest(old_scope)!=proof['prior_sha256']:
+  return None
+ old_scope_approval=approved_prose(COFFEE_SCOPE_POINTER,previous,{COFFEE_SCOPE_POINTER:old_scope},approvals)
+ if not old_scope_approval:
+  return None
+ return predecessor,{'review_id':row['review_id'],'json_pointers':[OVERVIEW_POINTER,COFFEE_SCOPE_POINTER],
+                     'predecessor_sha256':digest(predecessor),'candidate_sha256':digest(value),
+                     'scope_review_id':old_scope_approval['review_id'],'scope_candidate_sha256':digest(scope)}
+
 def structure(value):
  if isinstance(value,dict):return ('dict',tuple((k,structure(v)) for k,v in sorted(value.items())))
  if isinstance(value,list):return ('list',tuple(structure(v) for v in value))
@@ -179,7 +232,10 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
   if any(sum(obj.get(key)==value for obj in data[section])!=1 for value in required):
    identities_valid=False;issues.append({'target':section,'reason':'Required related identity missing or duplicated','decision':'Restore required related identities.'})
  previous=select(old);current=select(data);dependencies=[];reviewed_changes=[]
- tv_review=reviewed_tver_overview(previous,current,approvals,keys)
+ coffee_candidate=reviewed_coffee_predecessor(previous,current,approvals,keys)
+ tv_input={OVERVIEW_POINTER:coffee_candidate[0]} if coffee_candidate else current
+ tv_review=reviewed_tver_overview(previous,tv_input,approvals,keys)
+ coffee_review=coffee_candidate[1] if coffee_candidate and tv_review else None
  for pointer in sorted(set(previous)|set(current)):
   equal=pointer in previous and pointer in current and type(previous[pointer]) is type(current[pointer]) and previous[pointer]==current[pointer]
   approval=None if equal else approved_prose(pointer,previous,current,approvals)
@@ -194,7 +250,14 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
   if tv_section:
    dependency['evidence_status']='exact TVer subsection; all other overview bytes match the approved childcare dependency'
    dependency['review_id']=tv_section['review_id']
-  if not equal and not approval and pointer not in supplements and not card and not tv_section:issues.append({'target':pointer,'reason':'Related display/source differs from historical fixture','decision':'Review text, comparison, denominator, dates and source linkage; no automatic rewrite.'})
+   if coffee_review:
+    dependency['evidence_status']='exact coffee passages and TVer subsection; all other overview bytes match the approved childcare dependency'
+    dependency['review_id']=coffee_review['review_id']
+  coffee_scope=coffee_review if pointer==COFFEE_SCOPE_POINTER else None
+  if coffee_scope:
+   dependency['evidence_status']='exact coffee line; all other scope bytes match the approved childcare dependency'
+   dependency['review_id']=coffee_scope['review_id']
+  if not equal and not approval and pointer not in supplements and not card and not tv_section and not coffee_scope:issues.append({'target':pointer,'reason':'Related display/source differs from historical fixture','decision':'Review text, comparison, denominator, dates and source linkage; no automatic rewrite.'})
  if identities_valid and all(s.get('status') in ['unchanged_source_and_claim','unchanged_source_values_match','unchanged_source_and_reviewed_claim'] for s in states.values()):
   for name in ADAPTERS:
    stem=f'jp-{name}-ict-halfway';claim=next(c for c in data['claims'] if c['claim_id']==stem+'-observation');market=next(m for m in data['markets'] if m['id']==stem+'.md')
@@ -202,7 +265,7 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
    if (not amendment_verified and (market['summary']!=claim['text'] or market['text'].count(claim['text'])!=1)) or ADAPTERS[name].URL not in market['text']:issues.append({'target':stem,'reason':'Article/summary/claim/source linkage mismatch','decision':'Align observation displays and source.'})
   chart=next(c for c in data['charts'] if c['id']=='jp-nursery-ict-halfway');metric_keys=['any_adopt','four_all','contact','entry','planning','cashless'];expected=[float(states['nursery']['metrics'][k]['percent']) for k in metric_keys]
   if [r['value'] for r in chart['rows']]!=expected:issues.append({'target':'nursery chart','reason':'Chart values differ from source','decision':'Review chart rows with original table columns.'})
- report={'status':('registered_childcare_supplements_and_legacy_sources_match' if supplements else 'unchanged_sources_and_exact_reviewed_prose_match' if reviewed_changes else ('unchanged_sources_data_and_html_match' if outside_equal else 'unchanged_sources_data_and_reviewed_html_match')) if not issues else 'editorial_review_required','html_outside_snapshot_unchanged':outside_equal,'html_outside_snapshot_sha256':outside_sha256,'reviewed_renderer':reviewed_shell,'browser_render_verified':False,'source_runs':{k:s.get('status') for k,s in states.items()},'viewer_sha256':hashlib.sha256(raw).hexdigest(),'dependencies':dependencies,'reviewed_prose_changes':reviewed_changes,'registered_childcare_amendments':supplements,'reviewed_tver_overview':tv_review,'issues':issues,'publish_allowed':False,'update_applied':False,'scope':'Static data and exact outside-snapshot HTML comparison to the historical fixture or a specifically reviewed renderer hash only; no actual browser/render result verified. Related-object and keyword dependency inventory is not exhaustive semantic analysis. Exact fixture comparison and registered prose pairs do not newly validate inherited interpretations. Prose approval requires the fixed historical hash, pointer, current hash, string type and preserved numeric/link tokens; it never waives adapters or display linkage. The separately registered TVer subsection is checked only for exact boundaries and bytes; this integration check does not fetch TVer sources.'}
+ report={'status':('registered_childcare_supplements_and_legacy_sources_match' if supplements else 'unchanged_sources_and_exact_reviewed_prose_match' if reviewed_changes else ('unchanged_sources_data_and_html_match' if outside_equal else 'unchanged_sources_data_and_reviewed_html_match')) if not issues else 'editorial_review_required','html_outside_snapshot_unchanged':outside_equal,'html_outside_snapshot_sha256':outside_sha256,'reviewed_renderer':reviewed_shell,'browser_render_verified':False,'source_runs':{k:s.get('status') for k,s in states.items()},'viewer_sha256':hashlib.sha256(raw).hexdigest(),'dependencies':dependencies,'reviewed_prose_changes':reviewed_changes,'registered_childcare_amendments':supplements,'reviewed_tver_overview':tv_review,'reviewed_coffee_overview':coffee_review,'issues':issues,'publish_allowed':False,'update_applied':False,'scope':'Static data and exact outside-snapshot HTML comparison to the historical fixture or a specifically reviewed renderer hash only; no actual browser/render result verified. Related-object and keyword dependency inventory is not exhaustive semantic analysis. Exact fixture comparison and registered prose pairs do not newly validate inherited interpretations. Prose approval requires the fixed historical hash, pointer, current hash, string type and preserved numeric/link tokens; it never waives adapters or display linkage. The separately registered TVer subsection is checked only for exact boundaries and bytes; this integration check does not fetch TVer sources. The coffee review is confined to two exact overview passages and one exact scope line, chained to the existing TVer and childcare prose receipts. It does not fetch coffee sources.'}
  (out/'integration.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');return 0 if not issues else 3
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--html',type=pathlib.Path,required=True);p.add_argument('--out',type=pathlib.Path,required=True);p.add_argument('--gakudo-pdf',type=pathlib.Path,required=True);p.add_argument('--nursery-pdf',type=pathlib.Path,required=True);p.add_argument('--closing-pdf',type=pathlib.Path);p.add_argument('--subsidy-pdf',type=pathlib.Path);a=p.parse_args();raise SystemExit(run(a.html,ROOT/'demand-recovered/care-integration/tests/fixtures/historical-index.html',{'gakudo':a.gakudo_pdf,'nursery':a.nursery_pdf},a.out,{k:v for k,v in {'closing':a.closing_pdf,'subsidy':a.subsidy_pdf}.items() if v}))
