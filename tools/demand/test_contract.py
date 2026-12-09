@@ -61,6 +61,62 @@ class ReviewedRenderer(unittest.TestCase):
   for raw,unchanged,label in [(self.baseline.read_bytes(),True,None),(self.current,False,'travel-cpi-departure-month-2026-12-06')]:
    with self.subTest(unchanged=unchanged):
     code,result=self.evaluate(raw);self.assertEqual(code,0);self.assertEqual(result['html_outside_snapshot_unchanged'],unchanged);self.assertEqual(result['reviewed_renderer'],label);self.assertFalse(result['browser_render_verified']);self.assertFalse(result['publish_allowed'])
+ def test_exact_tver_subsection_does_not_waive_original_sources(self):
+  row=json.loads(self.check.TV_SECTION_FILE.read_text())
+  for missing_source in ('gakudo','nursery',None):
+   with self.subTest(missing_source=missing_source):
+    code,report=self.evaluate(self.current,source_failure=missing_source)
+    self.assertEqual(code, 3 if missing_source else 0)
+    review=report['reviewed_tver_overview']
+    self.assertEqual(review['review_id'],row['review_id'])
+    self.assertEqual(review['prior_review_id'],'yomiyasu-demand-overview-insurance-2026-12-06')
+    self.assertEqual(review['candidate_overview_sha256'],row['candidate_overview_sha256'])
+    self.assertEqual(len(report['registered_childcare_amendments']),6)
+    self.assertFalse(report['browser_render_verified'])
+    self.assertFalse(report['publish_allowed'])
+  code,report=self.evaluate(self.current,supplemental='unavailable')
+  self.assertEqual(code,3)
+  self.assertFalse(report['registered_childcare_amendments'])
+  self.assertFalse(report['publish_allowed'])
+
+ def test_tver_review_requires_the_existing_precise_prose_approval(self):
+  approvals=self.check.load_reviewed_prose(self.check.PROSE_FILE)
+  self.assertIn('/overview/text',approvals)
+  del approvals['/overview/text']
+  with patch.object(self.check,'load_reviewed_prose',return_value=approvals):
+   code,report=self.evaluate(self.current)
+  self.assertEqual(code,3)
+  self.assertIsNone(report['reviewed_tver_overview'])
+  self.assertEqual(len(report['registered_childcare_amendments']),6)
+  self.assertTrue(any(x['target']=='/overview/text' for x in report['issues']))
+
+ def test_tver_review_cannot_rewrite_other_sections_or_change_facts(self):
+  import copy,re
+  baseline=self.check.snapshot(self.current)
+  actual=baseline['overview']['text']
+  row=json.loads(self.check.TV_SECTION_FILE.read_text())
+  heading=row['candidate_heading']
+  coffee=row['next_heading']
+  variants={
+   'new measurement':actual.replace('6.35億回','6.36億回',1),
+   'new source':actual.replace('000000542.000002492.html','000000543.000002492.html',1),
+   'childcare label':actual.replace('保育','別の記述',1),
+   'following section':actual.replace(coffee,coffee+'（変更）',1),
+   'duplicate section':actual.replace(heading,heading+'\n'+heading,1),
+   'missing boundary':actual.replace(heading,heading.lstrip('# '),1),
+  }
+  for name,text in variants.items():
+   with self.subTest(name=name):
+    self.assertNotEqual(text,actual)
+    updated=copy.deepcopy(baseline)
+    updated['overview']['text']=text
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(updated,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_tver_overview'])
+    self.assertTrue(any(x['target']=='/overview/text' for x in report['issues']))
+    self.assertFalse(report['publish_allowed'])
+
  def test_unknown_style_code_and_label_fail(self):
   for old,new in [(b'<style>',b'<style>/* changed */'),(b'function inline(text){',b'function inline(text){/* changed */'),('日本の8観測'.encode(),'日本の9観測'.encode()),(b'/historical/research-method.md',b'/historical/research-method-v2.md'),(b'5d9df3ce/20261113_resources_govdashboard_electronic_prescription_table.zip")',b'5d9df3ce/20261113_unknown.zip")')]:
    with self.subTest(old=old):
