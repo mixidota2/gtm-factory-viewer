@@ -1,0 +1,80 @@
+{
+  "checked": "2026-12-09",
+  "periods": [
+    "2026-10",
+    "2026-11"
+  ],
+  "measure": "各社のエアコン受注金額の前年同月比。決算売上、販売台数、既存店だけの集計、全国市場ではありません。",
+  "companies": {
+    "ケーズホールディングス": {
+      "scope": "グループ、フランチャイズを含む",
+      "index": [
+        "112.3",
+        "130.8"
+      ],
+      "yoy_pct": [
+        "12.3",
+        "30.8"
+      ],
+      "url": "https://ssl4.eir-parts.net/doc/8282/ir_material5/291563/00.pdf#page=1",
+      "locator": "1ページ、2節のグループ計「エアコン」と受注ベースの注記。",
+      "pdf_sha256": "7e93afe4a9a763bddfa2ca22f1b91debecaefe697121fedc6d51e97570a324c7",
+      "visual_page": 1
+    },
+    "エディオン": {
+      "scope": "主要商品別",
+      "index": [
+        "109.0",
+        "124.5"
+      ],
+      "yoy_pct": [
+        "9.0",
+        "24.5"
+      ],
+      "url": "https://www.edion.co.jp/system/files/ir-library/pdf/ja/2026-12/%E2%98%85202611_monthly_sales_report.pdf#page=1",
+      "locator": "1ページ、主要商品別の状況「エアコン」とPOS受注の注記。全店・直営店の合計表とは別。",
+      "pdf_sha256": "e3f62903639efb4c9693eac392ab93866735f330fd0982abc65254490b762dc1",
+      "visual_page": 1
+    },
+    "Joshin": {
+      "scope": "主要な品種別",
+      "index": [
+        "197.8",
+        "110.3"
+      ],
+      "yoy_pct": [
+        "97.8",
+        "10.3"
+      ],
+      "url": "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf#page=1",
+      "locator": "1ページ、2節の主要な品種別売上高前年比「エアコン」とPOS受注の注記。",
+      "pdf_sha256": "d92599d2b425cd6ee34a1df229ec188e695267f93e6dcc7ff76daae95e36db16",
+      "visual_page": 1
+    },
+    "コジマ": {
+      "scope": "全店",
+      "index": [
+        "94.7",
+        "109.5"
+      ],
+      "yoy_pct": [
+        "-5.3",
+        "9.5"
+      ],
+      "url": "https://www.kojima.net/corporation/ir/pdf/bulletin_20261207.pdf#page=1",
+      "locator": "1ページ、2節の全店エアコン行とPOS受注の注記。",
+      "pdf_sha256": "30320924eb31b3d61c06786ff1cd227b4c03df90956dfa20dd3b27b2f34362f5",
+      "visual_page": 1
+    }
+  },
+  "qualitative_only": {
+    "company": "ビックカメラ",
+    "period": "2026-11",
+    "text": "エアコンは「やや低調」。エアコン単独の前年比の記載なし。97.6%はビックカメラとコジマを合わせた全商品の売上高。",
+    "urls": [
+      "https://www.biccamera.co.jp/ir/library/sales/pdf/2027/ms-202611.pdf#page=1",
+      "https://www.biccamera.co.jp/ir/library/sales/"
+    ],
+    "check": "公表元PDFとIRページのウェブ表示を確認。PDFのファイルは取得できず、ハッシュ未記録。"
+  }
+}

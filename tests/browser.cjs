@@ -507,9 +507,18 @@ const server = http.createServer(require('./static_server.cjs')(html));
     const periods=page.locator('#main article.prose table').filter({hasText:'0.107台 → 0.125台'});
     assert.equal(await periods.count(),1,'aircon household periods must render as one table');
     assert.equal(await periods.locator('tbody tr').count(),4);
-    const comparison=page.locator('#main article.prose p').filter({hasText:'メーカーなどの出荷台数と、コジマが販売システム（POS）に記録した注文金額では、対象と単位が違います。'});
-    assert.equal(await comparison.count(),1,'aircon article must distinguish the shipment count and Kojima order amount in one comparison');
-    assert.ok((await comparison.innerText()).includes('全国の店頭販売や流通在庫が増えたかは判断できません。'),'aircon comparison must not infer national retail sales or distribution inventory from the one-company monthly figure');
+    const comparison=page.locator('#main article.prose p').filter({hasText:'メーカーなどの出荷台数と、量販店が販売システム（POS）に記録した注文金額では、対象と単位が違います。'});
+    assert.equal(await comparison.count(),1,'shipment counts and retailer order amounts must stay separate');
+    assert.ok((await comparison.innerText()).includes('全国の店頭販売や流通在庫が増えたかは判断できません。'));
+    const orderTable=page.locator('#main article.prose table').filter({hasText:'ケーズホールディングス'});
+    assert.equal(await orderTable.count(),1);
+    assert.deepEqual(await orderTable.locator('tbody tr').allTextContents(),[
+     'ケーズホールディングス（グループ、フランチャイズを含む）+12.3%+30.8%',
+     'エディオン（主要商品別）+9.0%+24.5%',
+     'Joshin（主要な品種別）+97.8%+10.3%',
+     'コジマ（全店）−5.3%+9.5%'
+    ]);
+    assert.ok(body.includes('エアコン単独の前年比がないため')&&body.includes('エアコンだけの数字ではありません'));
     assert.equal(await page.locator('#main details.claim-evidence').count(),3);
     for(const source of [...new Set(data.claims.filter(c=>c.claim_id.startsWith('jp-aircon-rebound-divergence-')).flatMap(c=>c.source_urls))])assert.ok(await page.locator('#main a').evaluateAll((links,url)=>links.some(a=>a.getAttribute('href')===url),source),source);
     assert.ok(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth),'aircon article must not overflow');
