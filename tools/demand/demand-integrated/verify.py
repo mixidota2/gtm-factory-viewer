@@ -63,6 +63,53 @@ def approved_prose(pointer,previous,current,approvals):
  if re.findall(r'https?://[^\s)<>]+',old)!=re.findall(r'https?://[^\s)<>]+',new):return None
  return item
 
+TV_SECTION_FILE = pathlib.Path(__file__).with_name('reviewed-tver-overview.json')
+OVERVIEW_POINTER = '/overview/text'
+
+def reviewed_tver_overview(previous, current, approvals, childcare_keys):
+ # The TVer receipt is a fixed source review, not a prose or source bypass.
+ # Existing childcare checks consume the actual snapshot, never reconstructed HTML.
+ pointer=OVERVIEW_POINTER
+ value=current.get(pointer)
+ if type(value) is not str or not TV_SECTION_FILE.exists():
+  return None
+ row=json.loads(TV_SECTION_FILE.read_text())
+ if digest(value)!=row['candidate_overview_sha256']:
+  return None
+ heading=row['candidate_heading']; following=row['next_heading']
+ lines=value.splitlines(keepends=True)
+ if not heading.startswith('### ') or not following.startswith('## '):
+  return None
+ starts=[i for i,line in enumerate(lines) if line.rstrip('\r\n')==heading]
+ stops=[i for i,line in enumerate(lines) if line.rstrip('\r\n')==following]
+ if len(starts)!=1 or len(stops)!=1 or stops[0]<=starts[0]:
+  return None
+ # The separator newline belongs to the suffix. The registered TVer text ends
+ # with one newline, followed by the blank line before the next overview heading.
+ start=starts[0]; stop=stops[0]
+ while stop>start and lines[stop-1] in ('\n','\r\n'):
+  stop-=1
+ before=''.join(lines[:start]); section=''.join(lines[start:stop]); after=''.join(lines[stop:])
+ restore=row['prior_subsection']
+ if any(k in section or k in restore for k in childcare_keys):
+  return None
+ if (digest(before),digest(section),digest(after),digest(restore))!=(
+  row['protected_prefix_sha256'],row['candidate_subsection_sha256'],
+  row['protected_suffix_sha256'],row['prior_subsection_sha256'],
+ ):
+  return None
+ prior_overview=before+restore+after
+ if digest(prior_overview)!=row['prior_overview_sha256']:
+  return None
+ # Force the old leaf through the existing historical hash/pointer/token policy.
+ # Never approve new numeric tokens as ordinary prose.
+ prior_approval=approved_prose(pointer,previous,{pointer:prior_overview},approvals)
+ if not prior_approval:
+  return None
+ return {'json_pointer':pointer,'review_id':row['review_id'],
+         'prior_review_id':prior_approval['review_id'],'prior_overview_sha256':digest(prior_overview),
+         'candidate_overview_sha256':digest(value),'candidate_subsection_sha256':digest(section)}
+
 def structure(value):
  if isinstance(value,dict):return ('dict',tuple((k,structure(v)) for k,v in sorted(value.items())))
  if isinstance(value,list):return ('list',tuple(structure(v) for v in value))
@@ -132,6 +179,7 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
   if any(sum(obj.get(key)==value for obj in data[section])!=1 for value in required):
    identities_valid=False;issues.append({'target':section,'reason':'Required related identity missing or duplicated','decision':'Restore required related identities.'})
  previous=select(old);current=select(data);dependencies=[];reviewed_changes=[]
+ tv_review=reviewed_tver_overview(previous,current,approvals,keys)
  for pointer in sorted(set(previous)|set(current)):
   equal=pointer in previous and pointer in current and type(previous[pointer]) is type(current[pointer]) and previous[pointer]==current[pointer]
   approval=None if equal else approved_prose(pointer,previous,current,approvals)
@@ -142,7 +190,11 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
    dependency['evidence_status']='exact registered article amendment; both original supplemental PDFs verified'
   card=next((review for prefix,review in exact_childcare.items() if pointer.startswith(prefix+'/')),None)
   if card:dependency['evidence_status']='exact registered childcare card; both original supplemental PDFs verified';dependency['review_id']=card
-  if not equal and not approval and pointer not in supplements and not card:issues.append({'target':pointer,'reason':'Related display/source differs from historical fixture','decision':'Review text, comparison, denominator, dates and source linkage; no automatic rewrite.'})
+  tv_section=tv_review if pointer==OVERVIEW_POINTER else None
+  if tv_section:
+   dependency['evidence_status']='exact TVer subsection; all other overview bytes match the approved childcare dependency'
+   dependency['review_id']=tv_section['review_id']
+  if not equal and not approval and pointer not in supplements and not card and not tv_section:issues.append({'target':pointer,'reason':'Related display/source differs from historical fixture','decision':'Review text, comparison, denominator, dates and source linkage; no automatic rewrite.'})
  if identities_valid and all(s.get('status') in ['unchanged_source_and_claim','unchanged_source_values_match','unchanged_source_and_reviewed_claim'] for s in states.values()):
   for name in ADAPTERS:
    stem=f'jp-{name}-ict-halfway';claim=next(c for c in data['claims'] if c['claim_id']==stem+'-observation');market=next(m for m in data['markets'] if m['id']==stem+'.md')
@@ -150,7 +202,7 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
    if (not amendment_verified and (market['summary']!=claim['text'] or market['text'].count(claim['text'])!=1)) or ADAPTERS[name].URL not in market['text']:issues.append({'target':stem,'reason':'Article/summary/claim/source linkage mismatch','decision':'Align observation displays and source.'})
   chart=next(c for c in data['charts'] if c['id']=='jp-nursery-ict-halfway');metric_keys=['any_adopt','four_all','contact','entry','planning','cashless'];expected=[float(states['nursery']['metrics'][k]['percent']) for k in metric_keys]
   if [r['value'] for r in chart['rows']]!=expected:issues.append({'target':'nursery chart','reason':'Chart values differ from source','decision':'Review chart rows with original table columns.'})
- report={'status':('registered_childcare_supplements_and_legacy_sources_match' if supplements else 'unchanged_sources_and_exact_reviewed_prose_match' if reviewed_changes else ('unchanged_sources_data_and_html_match' if outside_equal else 'unchanged_sources_data_and_reviewed_html_match')) if not issues else 'editorial_review_required','html_outside_snapshot_unchanged':outside_equal,'html_outside_snapshot_sha256':outside_sha256,'reviewed_renderer':reviewed_shell,'browser_render_verified':False,'source_runs':{k:s.get('status') for k,s in states.items()},'viewer_sha256':hashlib.sha256(raw).hexdigest(),'dependencies':dependencies,'reviewed_prose_changes':reviewed_changes,'registered_childcare_amendments':supplements,'issues':issues,'publish_allowed':False,'update_applied':False,'scope':'Static data and exact outside-snapshot HTML comparison to the historical fixture or a specifically reviewed renderer hash only; no actual browser/render result verified. Related-object and keyword dependency inventory is not exhaustive semantic analysis. Exact fixture comparison and registered prose pairs do not newly validate inherited interpretations. Prose approval requires the fixed historical hash, pointer, current hash, string type and preserved numeric/link tokens; it never waives adapters or display linkage.'}
+ report={'status':('registered_childcare_supplements_and_legacy_sources_match' if supplements else 'unchanged_sources_and_exact_reviewed_prose_match' if reviewed_changes else ('unchanged_sources_data_and_html_match' if outside_equal else 'unchanged_sources_data_and_reviewed_html_match')) if not issues else 'editorial_review_required','html_outside_snapshot_unchanged':outside_equal,'html_outside_snapshot_sha256':outside_sha256,'reviewed_renderer':reviewed_shell,'browser_render_verified':False,'source_runs':{k:s.get('status') for k,s in states.items()},'viewer_sha256':hashlib.sha256(raw).hexdigest(),'dependencies':dependencies,'reviewed_prose_changes':reviewed_changes,'registered_childcare_amendments':supplements,'reviewed_tver_overview':tv_review,'issues':issues,'publish_allowed':False,'update_applied':False,'scope':'Static data and exact outside-snapshot HTML comparison to the historical fixture or a specifically reviewed renderer hash only; no actual browser/render result verified. Related-object and keyword dependency inventory is not exhaustive semantic analysis. Exact fixture comparison and registered prose pairs do not newly validate inherited interpretations. Prose approval requires the fixed historical hash, pointer, current hash, string type and preserved numeric/link tokens; it never waives adapters or display linkage. The separately registered TVer subsection is checked only for exact boundaries and bytes; this integration check does not fetch TVer sources.'}
  (out/'integration.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');return 0 if not issues else 3
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--html',type=pathlib.Path,required=True);p.add_argument('--out',type=pathlib.Path,required=True);p.add_argument('--gakudo-pdf',type=pathlib.Path,required=True);p.add_argument('--nursery-pdf',type=pathlib.Path,required=True);p.add_argument('--closing-pdf',type=pathlib.Path);p.add_argument('--subsidy-pdf',type=pathlib.Path);a=p.parse_args();raise SystemExit(run(a.html,ROOT/'demand-recovered/care-integration/tests/fixtures/historical-index.html',{'gakudo':a.gakudo_pdf,'nursery':a.nursery_pdf},a.out,{k:v for k,v in {'closing':a.closing_pdf,'subsidy':a.subsidy_pdf}.items() if v}))

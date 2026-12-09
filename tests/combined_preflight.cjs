@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'0ec166abfbb72b4f00e617fda73b9f1192219e56e1c23617e495a2381eba4fe1','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'a3bc677bba6d8f2cc0c1b507894df34f64c9fde87ea2f01f54b5b2b9d4478e1d','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -221,11 +221,28 @@ module.exports=function(candidate){
  assert(!guideText.includes('data/demand-archive/'));
  for(const distinction of ['資料の公表日と、資料が数えた期間は別','別の調査で結果を確かめたことにはなりません','掲載アプリがゼロだったとは判断しません'])assert(guideText.includes(distinction),distinction);
  const themes=d.themes, only=id=>themes.find(t=>t.id===id);
- assert.deepEqual(themes.map(t=>t.text.split('\n\n').length),[2,1,1,1,2]);
+ assert.deepEqual(themes.map(t=>t.text.split('\n\n').length),[2,1,1,1,3]);
  for(const [id,figures] of [['1',['14.9%','36.7%','36.1%','54.8%','68.97分','76.12分','97.94分','104.58分']],['2',['5.3%','61.3%']],['3',['581円','1,262円','12,854円','13,457円']],['4',['1,611,522か所','1,847,062か所','1,950,261か所','21.0%','5.6%','7.64%','5.94%']],['5',['19.8%','43.1%','4,460万','443億円','805億円']]]){
   const t=only(id);
   for(const f of figures)assert(JSON.stringify(t).includes(f),id+' '+f);
  }
+ const tver=only('5');
+ for (const phrase of ['5.4億回','6.35億回','1.79億回','2.2億回','5,306万','653億円','同じ人が繰り返し再生','前年同月どうしの比較ではありません']){
+  assert((tver.text+tver.limits).includes(phrase),phrase);
+  assert(d.overview.text.includes(phrase),phrase);
+ }
+ for(const field of ['text','value_hypothesis','limits','judgment_change']){
+  const evidence=d.claims.find(c=>c.claim_id==='theme-5-'+field);
+  assert.equal(evidence.text,tver[field],field);
+ }
+ const tvSource=d.claims.find(c=>c.claim_id==='theme-5-text');
+ for(const key of ['TVer_2025_oct','TVer_2026_oct','TVer_2025_dec','TVer_app_downloads','Dentsu_2024','Dentsu_2025'])
+  assert.ok(tvSource.source_locators[key],key);
+ assert.match(tver.value_hypothesis,/645人.*79.2%.*63.1%/);
+ assert(tver.text.includes('70代の回答を含めて集計し直し'));
+ assert.match(tvSource.source_locators.MIC,/15ページ目/);
+ assert(d.overview.text.includes('645人')&&d.overview.text.includes('79.2%'));
+ assert.deepEqual([Math.round((635/540-1)*100),Math.round((220/179-1)*100)],[18,23]);
  assert(only('1').limits.includes('短い動画だけ')&&only('2').text.includes('送受信したかは分かりません'));
  assert(only('3').limits.includes('二つの調査')&&only('4').text.includes('世帯数や新規契約数ではありません'));
  const insurance=only('3');
@@ -247,7 +264,7 @@ module.exports=function(candidate){
    for(const id of ['000040270655','000040409801'])assert(claim.source_urls.some(x=>x.endsWith('statInfId='+id)));
   }
  }
- assert(only('5').limits.includes('重複を除いた利用者'));
+ assert(only('5').limits.includes('利用した人の人数ではなく')&&only('5').limits.includes('ダウンロード数は、その月に視聴した回数や人数を示しません'));
  assert.equal(security.text,only('4').text);
  const use=d.editorial.cross_industry_entries.find(e=>e.id==='use-and-adoption');
  assert.equal(use.entry,use.text.split('\n\n')[1]);
