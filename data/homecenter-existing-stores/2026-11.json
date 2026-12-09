@@ -1,0 +1,117 @@
+{
+  "checked_date": "2026-12-09",
+  "periods": [
+    "2026-10 vs 2025-10",
+    "2026-11 vs 2025-11"
+  ],
+  "metrics": [
+    "sales_pct",
+    "customer_count_pct",
+    "spend_per_customer_pct"
+  ],
+  "companies": {
+    "コメリ": {
+      "same_store": [
+        [
+          "3.1",
+          "0.0",
+          "3.1"
+        ],
+        [
+          "-0.6",
+          "-6.7",
+          "6.5"
+        ]
+      ],
+      "by_format": {
+        "全既存店舗": [
+          [
+            "3.1",
+            "0.0",
+            "3.1"
+          ],
+          [
+            "-0.6",
+            "-6.7",
+            "6.5"
+          ]
+        ],
+        "ＰＲＯ既存店": [
+          [
+            "10.1",
+            "3.5",
+            "6.3"
+          ],
+          [
+            "10.6",
+            "-0.4",
+            "11.0"
+          ]
+        ],
+        "Ｈ＆Ｇ既存店": [
+          [
+            "2.7",
+            "-0.4",
+            "3.1"
+          ],
+          [
+            "-2.0",
+            "-7.7",
+            "6.1"
+          ]
+        ],
+        "ＰＷ既存店": [
+          [
+            "3.3",
+            "0.6",
+            "2.7"
+          ],
+          [
+            "0.8",
+            "-4.6",
+            "5.7"
+          ]
+        ]
+      },
+      "source": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202612.pdf",
+      "sha256": "df7e1eda2e282a68cb0b71cd4ba0f9d77c816a2c0c08e8bc665522171e907247",
+      "locator": "12月1日付PDF1ページ目の業態別の既存店表。11月は月初速報。",
+      "nov_same_store_sales_excluding_kerosene_pct": "-1.4"
+    },
+    "DCM": {
+      "same_store": [
+        [
+          "2.2",
+          "-0.5",
+          "2.7"
+        ],
+        [
+          "-0.8",
+          "-6.2",
+          "5.7"
+        ]
+      ],
+      "source": "https://www.dcm-hldgs.co.jp/grp/pdf/grp/ir/performance/monthly-report/%E7%AC%AC21%E6%9C%9F%2B11%E6%9C%88%E5%A3%B2%E4%B8%8A%E9%80%9F%E5%A0%B1.pdf",
+      "sha256": "928951a9f764e4a4564cc051d473bfa1d4a2ef626b9068c2cb6362d201adeccf",
+      "locator": "11月度速報PDF1ページ目の既存店表。エンチョーは既存店に含めません。"
+    },
+    "コーナン商事": {
+      "same_store": [
+        [
+          "5.3",
+          "1.4",
+          "3.9"
+        ],
+        [
+          "1.9",
+          "-3.6",
+          "5.8"
+        ]
+      ],
+      "source": "https://www.hc-kohnan.com/corporate/ir/monthly-report/",
+      "sha256": "b6be5e8e5e9fc962dd51d352e3a501b467b74f919d0281f4030247cdc63b301a",
+      "locator": "11月の既存店の売上高・客数・客単価と概況。みつわとI’nTを含む全店の列は使っていません。"
+    }
+  },
+  "population": "各社が公表した既存店。各月の値は前年同月からの増減率（%）。3社の合計や全国の集計ではありません。"
+}
