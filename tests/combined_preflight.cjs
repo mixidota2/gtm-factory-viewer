@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'624f9aae99acedc3032d9db26cb2a9f207e5ccb0d344244fbe49e3ed5d4746f5','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'f5046352f9d50b99aab9e0713fdb52dc560bb30c30aee7a2736a5f04ca408eb2','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -225,6 +225,13 @@ module.exports=function(candidate){
  assert.deepEqual(cohort.pdf_pages,[1,2,3,8]);assert.deepEqual(cohort.visual_pages,[]);
  for(const phrase of ['21〜30分','238施設','全1,305施設の平均でも、職員1人当たりの実測値でもありません','件数は足しません'])assert(nursery.text.includes(phrase),phrase);
  const agent=d.markets.find(m=>m.id==='agent-ops-harness-demand.md');
+ const reuse=d.markets.find(m=>m.id==='jp-reuse-quality-trust.md');
+ const rw=d.claims.find(c=>c.claim_id==='jp-reuse-quality-trust-value_hypothesis');
+ assert.equal(reuse.text.split('\n\n')[1],reuse.summary);
+ assert.equal(676+169,845);
+ for(const token of ['発送後180日間','修理できず、交換品もない場合は商品代金を返します','バッテリーの劣化','動作保証に含まれ、この場合は期間の制限がありません','購入時に商品代金とは別に払った送料は返金しません','公式案内に沿って申請します','2026年12月11日','来訪者全体ではありません','購入者数は公表しておらず','売れた台数ではありません']) assert(reuse.text.includes(token),token);
+ assert(rw.source_urls.includes('https://help.mdepa.jp.mercari.com/guide/articles/md_0007/'));
+ assert(rw.source_urls.includes('https://static.jp.mercari.com/mdepa/terms'));
  const pricing=d.markets.find(m=>m.id==='ai-pricing-renewal.md');
  for(const article of [agent,pricing]){
   assert.equal(article.text.split('\n\n')[1],article.summary);
@@ -330,7 +337,9 @@ module.exports=function(candidate){
  assert(reuseObservation.text.includes('7月14日〜8月30日')&&reuseObservation.text.includes('84.5%'));
  assert.match(reuseObservation.population_denominator,/520人.*専用サイト.*購入者数は公表していません/);
  assert.match(reuseObservation.source_locators.early_buyers,/4節.*購入経験.*図の脚注/);
- for(const phrase of ['67.6%','16.9%','約3万台','売れた台数ではありません','中古品を初めて買った人の割合とは読めません','開始時は対象商品の割引'])assert(reuseArticle.text.includes(phrase),phrase);
+ assert(reuseObservation.source_urls.some(u=>u.endsWith('/08fffdcb-a813ec3f77b8.png')));
+ assert.match(reuseObservation.source_locators.early_buyers_image,/構成比.*67\.6.*16\.9.*7月14日〜8月30日.*実数は記載なし/);
+ for(const phrase of ['67.6%','16.9%','約3万台','売れた台数ではありません','中古品を初めて買った人の割合とは読めません','開始時には一部商品に割引'])assert(reuseArticle.text.includes(phrase),phrase);
  const coffee=d.editorial.observations.find(x=>x.id==='jp-coffee');
  assert.deepEqual(coffee.values,{expenditure_previous:9082,expenditure_current:11259,expenditure_change_pct:23.97,quantity_previous:2462,quantity_current:2556,quantity_change_pct:3.82,unit_value_previous:368.8871,unit_value_current:440.493,unit_value_change_pct:19.41});
  assert.match(coffee.unconfirmed,/食品の調査方法に従った推計値/);

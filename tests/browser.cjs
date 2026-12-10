@@ -680,9 +680,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await page.goto(base+'#markets/'+reuseId);
    await waitForArticle(page,data.markets.find(m=>m.id===reuseId).title);
    const reuse=page.locator('#main');
-   for(const phrase of ['3兆4,636億円','520人','51.7%','51.2%','12.5%','11.7%','発送後180日間','84.5%','7月14日〜8月30日','売れた台数ではありません'])
+   for(const phrase of ['3兆4,636億円','520人','51.7%','51.2%','12.5%','11.7%','発送後180日間','84.5%','7月14日〜8月30日','売れた台数ではありません','バッテリーの劣化','交換品もない場合は商品代金を返します','送料は返金しません','この場合は期間の制限がありません'])
     assert.ok((await reuse.innerText()).includes(phrase),phrase);
-   for(const name of ['detail_13290.php','/20260714_research/','000000555.000026386.html','/20260910_newsletter/'])
+   for(const name of ['detail_13290.php','/20260714_research/','000000555.000026386.html','/20260910_newsletter/','/md_0007/','/mdepa/terms','/08fffdcb-a813ec3f77b8.png'])
     assert.ok(await reuse.locator('a[href$="'+name+'"]').count()>0,name);
    const constructionId='jp-construction-apps-dont-stick.md';
    await page.goto(base+'#markets/'+constructionId);
