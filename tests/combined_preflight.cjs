@@ -1,7 +1,14 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'f5046352f9d50b99aab9e0713fdb52dc560bb30c30aee7a2736a5f04ca408eb2','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'8622497cb2193bcce1558b6d57102bebb11ab8407e63ff8a376e1a199612c7cc','Combined candidate moved; regenerate and independently review expected content');
+ const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+ const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
+ assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
+ const [rental,rentalAfter]=rentalRemainder.split('## 電子処方箋や産業廃棄物の記録も、増えた数字の意味が違う');
+ assert.ok(rentalAfter && !rentalAfter.includes('002046307.xlsx'));
+ for (const phrase of ['15.5%','5.67%から6.59%','約55%','369円','406円','9.80%増','32.6回','30.6回','002027476.xlsx','002046307.xlsx','1次速報','両方の区分','表記が一致していません']) assert.ok(rental.includes(phrase),phrase);
+ assert.equal(snapshot.markets.length,19);
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
