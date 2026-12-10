@@ -190,6 +190,35 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertIsNone(report['reviewed_three_sector_comparison'])
   self.assertTrue(any(x['target']=='/comparison' for x in report['issues']))
 
+ def test_rental_review_keeps_existing_sources_and_refuses_subsection_drift(self):
+  import re
+  data=self.check.snapshot(self.current)
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  self.assertEqual(report['reviewed_rental_overview']['review_id'],'rental-travel-household-2026-12-11')
+  self.assertTrue(report['reviewed_coffee_overview'])
+  self.assertTrue(report['reviewed_tver_overview'])
+  self.assertFalse(report['publish_allowed'])
+  for old,new in [('に増えました（15.5%増）','に増えました（15.6%増）'),('002046307.xlsx','002046308.xlsx'),('か、何時間使ったか','か、何時間借りたか')]:
+   with self.subTest(changed=old):
+    raw=data['overview']['text'];self.assertEqual(raw.count(old),1)
+    edited={**data,'overview':{**data['overview'],'text':raw.replace(old,new,1)}}
+    html=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(edited,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(html)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_rental_overview'])
+    self.assertTrue(any(x['target']=='/overview/text' for x in report['issues']))
+  for missing in ('gakudo','nursery'):
+   with self.subTest(missing=missing):
+    code,report=self.evaluate(self.current,source_failure=missing)
+    self.assertEqual(code,3)
+    self.assertTrue(any(x['target']==missing for x in report['issues']))
+  with patch.object(self.check,'reviewed_coffee_predecessor',return_value=None):
+   code,report=self.evaluate(self.current)
+   self.assertEqual(code,3)
+   self.assertIsNone(report['reviewed_rental_overview'])
+   self.assertFalse(report['publish_allowed'])
+
  def test_unknown_style_code_and_label_fail(self):
   for old,new in [(b'<style>',b'<style>/* changed */'),(b'function inline(text){',b'function inline(text){/* changed */'),('日本の8観測'.encode(),'日本の9観測'.encode()),(b'/historical/research-method.md',b'/historical/research-method-v2.md'),(b'5d9df3ce/20261113_resources_govdashboard_electronic_prescription_table.zip")',b'5d9df3ce/20261113_unknown.zip")')]:
    with self.subTest(old=old):

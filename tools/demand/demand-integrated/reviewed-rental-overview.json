@@ -1,0 +1,16 @@
+{
+  "review_id": "rental-travel-household-2026-12-11",
+  "predecessor_sha256": "75b831531ea2f94be366d9eb1c847c2a8f471ae48912046508f347e018004d06",
+  "candidate_sha256": "11012f9aa6e1690ba23959029dbef84271580569e92e847bcdb5023a61eed604",
+  "offset": 6721,
+  "length": 3092,
+  "after_sha256": "a7b830d06dc5411b3ce17f53b8aa556000b1598e1cde1d2908f6ebd6b38bf9f9",
+  "before": "## レンタカー・カーシェアへの支払いは増えたが、利用量は分からない\n\n二人以上世帯がレンタカー・カーシェアに払った額は、1世帯あたりの月平均で、2024年9月〜2025年8月の372.33円から2025年9月〜2026年8月の393.75円へ5.75%増えました。レンタカーの消費者物価指数を使って2025年の価格にそろえた参考値は372.61円から392.98円へ5.47%増です。物価を調整した支払額からも、カーシェアだけの利用回数や時間は分かりません。\n\n8月だけでは、1世帯あたりの支払額は2024年が544円、2025年が427円、2026年が572円でした。2026年の伸びには、前年が低かった分からの反発も含まれます。単身世帯の1世帯あたりの年額は、物価調整前で2019年の2,401円から2025年の2,186円に減りました。\n\nタイムズカーの専用車両1台の1か月あたりの利用回数は、前年同期の32.6回から2025年11月〜2026年7月の30.6回に減りました。この集計には法人も含まれ、家計調査とは対象も期間も異なります。一台あたりの回数が減っただけでは総利用回数が減ったとは判断できません。会員数の増加も実際の利用とは分けます。\n\n出典：https://www.stat.go.jp/data/kakei/sokuhou/tsuki/index.html 、https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409843&fileKind=0 、https://ssl4.eir-parts.net/doc/4666/ir_material_for_fiscal_ym9/211834/00.pdf （10–11頁）、https://www.stat.go.jp/data/kouri/doukou/2025np/pdf/hinmoku2025.pdf （17頁）。\n\n",
+  "source_scope": "T04 B55/B64 for 2025 and 2026 July–September domestic trips; monthly FIES 75B and nationwide CPI 7344 through 2026 October; previous 8-month-end and one-company measures retained. The verification recognizes exact reviewed wording; it does not refetch these sources.",
+  "sources": [
+    "https://www.mlit.go.jp/kankocho/content/002027476.xlsx",
+    "https://www.mlit.go.jp/kankocho/content/002046307.xlsx",
+    "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040270651",
+    "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040482945"
+  ]
+}

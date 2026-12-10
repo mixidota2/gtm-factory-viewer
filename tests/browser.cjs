@@ -465,7 +465,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.equal(await overviewOnly.count(),1);
    await overviewOnly.click();
    await page.waitForFunction(()=>document.querySelector('#overview')?.open);
-   assert.ok((await page.locator('#overview').innerText()).includes('レンタカー'));
+   const rentalOverview=await page.locator('#overview').innerText();
+   for(const t of ['レンタカー','15.5%','5.67%から6.59%','約55%','32.6回','30.6回'])assert.ok(rentalOverview.includes(t),t);
+   for(const workbook of ['002027476.xlsx','002046307.xlsx'])assert.equal(await page.locator('#overview a[href$="'+workbook+'"]').count(),1);
    await page.locator('#reset').click();
    assert.equal(await page.locator('#card-results a.card').count(),19);
 
