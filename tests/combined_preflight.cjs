@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'d952a588108402d1a12a092eb976a20a4d3fc635f0312c6753f486f9f1947c5d','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'624f9aae99acedc3032d9db26cb2a9f207e5ccb0d344244fbe49e3ed5d4746f5','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -237,7 +237,12 @@ module.exports=function(candidate){
  assert(pricingObservation.source_urls.includes('https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes'));
  assert.match(pricingObservation.verification.read_scope,/2026年12月2日.*2026年12月8日/);
  assert.match(pricingObservation.source_locators['2026-12-08'],/9061614.*8205718.*Outcome pricing/);
- for(const phrase of ['課金は1会話につき最大1件','解決とは別の種類の課金対象','音声の料金とは別','更新時期を迎えた契約全体'])assert(pricing.text.includes(phrase),phrase);
+ for(const phrase of ['1会話につき最大1件','同じ会話に戻って助けを求めると','音声には別料金','更新時期を迎えた契約全体'])assert(pricing.text.includes(phrase),phrase);
+ const priceCents=5*3900+(70+20)*99+10*999;
+ const flatCents=5*3900+100*99;
+ assert.deepEqual([priceCents,flatCents,priceCents-flatCents],[38400,29400,9000]);
+ for(const token of ['384.00米ドル','294.00米ドル','90.00米ドル','請求期間をまたいでいても','別の会話で同じ問題','実際の請求や顧客の利用実績ではありません'])assert(pricing.text.includes(token),token);
+ assert.match(pricingObservation.text,/9\.99米ドル.*最大1件/);
  assert(html.includes('公開料金を確認。契約実績は未確認'));
  require('child_process').execFileSync(process.execPath,[path.join(__dirname,'test_card.cjs'),candidate],{stdio:'inherit'});
  require('./test_water_quantity.cjs')(candidate);

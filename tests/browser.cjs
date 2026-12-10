@@ -729,7 +729,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    }
    for(const [slug,terms,source] of [
     ['agent-ops-harness-demand.md',['約5,400件','約7,300件','売上や継続利用の証拠には含めません'],'/saving-repositories-with-stars'],
-    ['ai-pricing-renewal.md',['月39米ドル','1件0.99米ドル','どの方式が更新につながるかは判断しません'],'/8205718-fin-ai-agent-outcomes'],
+    ['ai-pricing-renewal.md',['月39米ドル','1件0.99米ドル','1件9.99米ドル','384.00米ドル','同じ会話に戻って','どの方式が更新につながるかは判断しません'],'/8205718-fin-ai-agent-outcomes'],
    ]){
     await page.goto(base+'#markets/'+slug);
     await waitForArticle(page,data.markets.find(m=>m.id===slug).title);
