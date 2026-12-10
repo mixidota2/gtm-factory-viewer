@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'769723fa2aaa67dc11e481a900e5d22705cf171fe8260a26ff81af3ada1f0a14','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'d76b807881c33d45f0a3f83785e699366a51f464254b21a1dba797e6d49da39c','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -115,27 +115,28 @@ module.exports=function(candidate){
  const waste=d.markets.find(m=>m.id==='jp-waste-emanifest-catchup.md');
  assert.equal(waste.text.split('\n\n')[0],'# '+waste.title);
  assert.equal(waste.text.split('\n\n')[1],waste.summary);
- const wasteRows=[...waste.text.matchAll(/^\| (\d{2})月の登録件数 \| ([\d,]+)件 \| ([\d,]+)件 \| ([\d.]+)%増 \|$/gm)];
+ const wasteRows=[...waste.text.matchAll(/^\| (\d{2})月に登録した記録 \| ([\d,]+)件 \| ([\d,]+)件 \| ([\d.]+)%増 \|$/gm)];
  assert.deepEqual(wasteRows.map(m=>m[1]),['10','11']);
  const wasteCounts=wasteRows.map(m=>m.slice(2,4).map(n=>Number(n.replaceAll(',',''))));
  assert.deepEqual(wasteCounts,[[4289209,4709308],[3830156,4474883]]);
  assert.equal(wasteRows[1][4],((wasteCounts[1][1]/wasteCounts[1][0]-1)*100).toFixed(1));
- assert(wasteCounts[1][1]<wasteCounts[0][1]&&waste.summary.includes('11月の件数は10月を下回りました'));
+ assert(wasteCounts[1][1]<wasteCounts[0][1]&&waste.summary.includes('2026年10月の4,709,308件は下回りました'));
  const wasteClaims=d.claims.filter(c=>c.claim_id.startsWith('jp-waste-emanifest-catchup-'));
  assert.equal(wasteClaims.length,4);
  const [wasteObserved,wasteInterpretation]=wasteClaims;
  assert.equal(wasteObserved.kind,'observed_with_stated_scope');
- assert(wasteObserved.text.startsWith('JWNETでは、2026年11月の登録が4,474,883件となり、2025年11月の3,830,156件より16.8%増えました。'),'the observation card must lead with the same November comparison as the article');
+ assert(wasteObserved.text.startsWith('事業者が2026年11月にJWNETに登録した産業廃棄物の管理票は4,474,883件でした。2025年11月の3,830,156件より16.8%多く'),'the observation card must lead with the same November comparison as the article');
  for(const c of wasteClaims){
   for(const month of ['2026_11','2025_11','2026_10','2025_10'])assert(c.source_urls.some(u=>u.endsWith(month+'jwnet_toukei.pdf')),month+' '+c.claim_id);
-  assert.match(c.verification.read_scope,/2026年12月2日.*12月8日/);
+  assert.match(c.verification.read_scope,/2026年12月10日.*12月2日/);
  }
+ assert(wasteObserved.source_urls.includes('https://www.jwnet.or.jp/info/mailmag/backnumber/no230.html')&&waste.text.includes('https://www.jwnet.or.jp/info/mailmag/backnumber/no230.html'));
  assert.match(wasteObserved.source_locators.monthly,/2026年・2025年の11月と10月.*PDF1ページ目/);
  assert.match(wasteObserved.population_denominator,/3,830,156件.*347,140者.*1億6,000万トン.*7,000万件/);
  assert.match(wasteObserved.periods.join(' '),/2025年12月〜2026年11月/);
- assert.match(wasteInterpretation.text,/月末の加入者数は、その月に使った事業者の数ではありません/);
+ assert.match(wasteInterpretation.text,/月末に加入していた事業者を数えても、その月に使った事業者が何者いたかは分かりません/);
  assert.match(wasteInterpretation.text,/法令を守った事業者の割合/);
- for(const token of ['404,017者','捕捉率66.5%は重量、電子化率67.9%は件数','1億6,000万トン','7,000万件','実測した総件数や総重量を分母に使っていません','2026_11jwnet_toukei.pdf','2025_11jwnet_toukei.pdf'])assert(waste.text.includes(token),token);
+ for(const token of ['404,017者','重量で見る捕捉率と件数で見る電子化率','1億6,000万トン','7,000万件','その年度の実測値を分母に使っていません','2026_11jwnet_toukei.pdf','2025_11jwnet_toukei.pdf'])assert(waste.text.includes(token),token);
  const careplan=d.markets.find(m=>m.id==='jp-careplan-link-surge.md');
  assert.equal(careplan.text.split('\n\n')[0],'# '+careplan.title);
  assert.notEqual(careplan.text.split('\n\n')[1],careplan.summary);
