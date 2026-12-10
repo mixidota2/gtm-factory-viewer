@@ -1,0 +1,8 @@
+{
+  "review_id": "law-survey-overview-2026-12-11",
+  "predecessor_sha256": "11012f9aa6e1690ba23959029dbef84271580569e92e847bcdb5023a61eed604",
+  "candidate_sha256": "5fead3522a806d2a7891389e6f413a0da3ef9be7ca4676e5d111290bed7175fa",
+  "before": "法律事務所では、調査に答えた日弁連会員のAI利用と体制整備を既存の要約から紹介しており、原典はまだ再確認していません。",
+  "after": "法律事務所については、日弁連の小委員会が公表した調査をもとに、生成AIの利用と研修やガイドラインの整備を分けて紹介しています。",
+  "source": "https://www.nichibenren.or.jp/library/pdf/document/symposium/gyoukaku_sympo/24th_report_2.pdf#page=74"
+}
