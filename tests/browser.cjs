@@ -665,13 +665,13 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await page.goto(base+'#markets/'+wasteId);
    await waitForArticle(page,data.markets.find(m=>m.id===wasteId).title);
    const waste=page.locator('#main');
-   const wasteObserved=waste.locator('details.claim-evidence').filter({hasText:'2025年11月の3,830,156件より16.8%増えました'});
+   const wasteObserved=waste.locator('details.claim-evidence').filter({hasText:'2025年11月の3,830,156件より16.8%多く'});
    assert.equal(await wasteObserved.count(),1);
    for(const month of ['2026_11','2025_11','2026_10','2025_10'])
     assert.ok(await wasteObserved.locator('a[href$="'+month+'jwnet_toukei.pdf"]').count()>0,month);
    await wasteObserved.locator('summary').click();
    assert.match(await wasteObserved.innerText(),/PDF1ページ目/);
-   for(const phrase of ['470万9,308件','4,474,883件','404,017者','約16.4%','11月の件数は10月を下回りました','1億6,000万トン','7,000万件','66.5%は重量、電子化率67.9%は件数'])
+   for(const phrase of ['4,709,308件','4,474,883件','404,017者','約16.4%','2026年10月の4,709,308件は下回りました','1億6,000万トン','7,000万件','重量で見る捕捉率と件数で見る電子化率'])
     assert.ok((await waste.innerText()).includes(phrase),phrase);
    for(const name of ['2026_10jwnet_toukei.pdf','2025_10jwnet_toukei.pdf','2026_11jwnet_toukei.pdf','2025_11jwnet_toukei.pdf','2025jwnet_toukei.pdf#page=5'])
     assert.ok(await waste.locator('a[href$="'+name+'"]').count()>0,name);
