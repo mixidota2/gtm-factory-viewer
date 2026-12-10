@@ -110,6 +110,24 @@ def reviewed_tver_overview(previous, current, approvals, childcare_keys):
          'prior_review_id':prior_approval['review_id'],'prior_overview_sha256':digest(prior_overview),
          'candidate_overview_sha256':digest(value),'candidate_subsection_sha256':digest(section)}
 
+COMPARISON_FILE = pathlib.Path(__file__).with_name('reviewed-three-sector-comparison.json')
+COMPARISON_POINTER = '/comparison'
+
+def reviewed_comparison(previous, current, approvals):
+ # This registers only the exact comparison text reviewed against the three
+ # primary sources. The predecessor must still pass the original prose policy.
+ value=current.get(COMPARISON_POINTER)
+ if type(value) is not str or not COMPARISON_FILE.exists():
+  return None
+ row=json.loads(COMPARISON_FILE.read_text())
+ if set(row)!={'review_id','prior_text','candidate_sha256','source_scope'} or digest(value)!=row['candidate_sha256']:
+  return None
+ prior=approved_prose(COMPARISON_POINTER,previous,{COMPARISON_POINTER:row['prior_text']},approvals)
+ if not prior:
+  return None
+ return {'review_id':row['review_id'],'prior_review_id':prior['review_id'],
+         'candidate_sha256':row['candidate_sha256'],'source_scope':row['source_scope']}
+
 COFFEE_SECTION_FILE = pathlib.Path(__file__).with_name('reviewed-coffee-overview.json')
 
 COFFEE_SCOPE_POINTER = '/editorial/scope_text'
@@ -236,6 +254,7 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
  tv_input={OVERVIEW_POINTER:coffee_candidate[0]} if coffee_candidate else current
  tv_review=reviewed_tver_overview(previous,tv_input,approvals,keys)
  coffee_review=coffee_candidate[1] if coffee_candidate and tv_review else None
+ comparison_review=reviewed_comparison(previous,current,approvals)
  for pointer in sorted(set(previous)|set(current)):
   equal=pointer in previous and pointer in current and type(previous[pointer]) is type(current[pointer]) and previous[pointer]==current[pointer]
   approval=None if equal else approved_prose(pointer,previous,current,approvals)
@@ -257,7 +276,11 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
   if coffee_scope:
    dependency['evidence_status']='exact coffee line; all other scope bytes match the approved childcare dependency'
    dependency['review_id']=coffee_scope['review_id']
-  if not equal and not approval and pointer not in supplements and not card and not tv_section and not coffee_scope:issues.append({'target':pointer,'reason':'Related display/source differs from historical fixture','decision':'Review text, comparison, denominator, dates and source linkage; no automatic rewrite.'})
+  comparison=comparison_review if pointer==COMPARISON_POINTER else None
+  if comparison:
+   dependency['evidence_status']='exact comparison text and recorded manual source review; this check does not refetch comparison sources'
+   dependency['review_id']=comparison['review_id']
+  if not equal and not approval and pointer not in supplements and not card and not tv_section and not coffee_scope and not comparison:issues.append({'target':pointer,'reason':'Related display/source differs from historical fixture','decision':'Review text, comparison, denominator, dates and source linkage; no automatic rewrite.'})
  if identities_valid and all(s.get('status') in ['unchanged_source_and_claim','unchanged_source_values_match','unchanged_source_and_reviewed_claim'] for s in states.values()):
   for name in ADAPTERS:
    stem=f'jp-{name}-ict-halfway';claim=next(c for c in data['claims'] if c['claim_id']==stem+'-observation');market=next(m for m in data['markets'] if m['id']==stem+'.md')
@@ -265,7 +288,7 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
    if (not amendment_verified and (market['summary']!=claim['text'] or market['text'].count(claim['text'])!=1)) or ADAPTERS[name].URL not in market['text']:issues.append({'target':stem,'reason':'Article/summary/claim/source linkage mismatch','decision':'Align observation displays and source.'})
   chart=next(c for c in data['charts'] if c['id']=='jp-nursery-ict-halfway');metric_keys=['any_adopt','four_all','contact','entry','planning','cashless'];expected=[float(states['nursery']['metrics'][k]['percent']) for k in metric_keys]
   if [r['value'] for r in chart['rows']]!=expected:issues.append({'target':'nursery chart','reason':'Chart values differ from source','decision':'Review chart rows with original table columns.'})
- report={'status':('registered_childcare_supplements_and_legacy_sources_match' if supplements else 'unchanged_sources_and_exact_reviewed_prose_match' if reviewed_changes else ('unchanged_sources_data_and_html_match' if outside_equal else 'unchanged_sources_data_and_reviewed_html_match')) if not issues else 'editorial_review_required','html_outside_snapshot_unchanged':outside_equal,'html_outside_snapshot_sha256':outside_sha256,'reviewed_renderer':reviewed_shell,'browser_render_verified':False,'source_runs':{k:s.get('status') for k,s in states.items()},'viewer_sha256':hashlib.sha256(raw).hexdigest(),'dependencies':dependencies,'reviewed_prose_changes':reviewed_changes,'registered_childcare_amendments':supplements,'reviewed_tver_overview':tv_review,'reviewed_coffee_overview':coffee_review,'issues':issues,'publish_allowed':False,'update_applied':False,'scope':'Static data and exact outside-snapshot HTML comparison to the historical fixture or a specifically reviewed renderer hash only; no actual browser/render result verified. Related-object and keyword dependency inventory is not exhaustive semantic analysis. Exact fixture comparison and registered prose pairs do not newly validate inherited interpretations. Prose approval requires the fixed historical hash, pointer, current hash, string type and preserved numeric/link tokens; it never waives adapters or display linkage. The separately registered TVer subsection is checked only for exact boundaries and bytes; this integration check does not fetch TVer sources. The coffee review is confined to two exact overview passages and one exact scope line, chained to the existing TVer and childcare prose receipts. It does not fetch coffee sources.'}
+ report={'status':('registered_childcare_supplements_and_legacy_sources_match' if supplements else 'unchanged_sources_and_exact_reviewed_prose_match' if reviewed_changes else ('unchanged_sources_data_and_html_match' if outside_equal else 'unchanged_sources_data_and_reviewed_html_match')) if not issues else 'editorial_review_required','html_outside_snapshot_unchanged':outside_equal,'html_outside_snapshot_sha256':outside_sha256,'reviewed_renderer':reviewed_shell,'browser_render_verified':False,'source_runs':{k:s.get('status') for k,s in states.items()},'viewer_sha256':hashlib.sha256(raw).hexdigest(),'dependencies':dependencies,'reviewed_prose_changes':reviewed_changes,'registered_childcare_amendments':supplements,'reviewed_tver_overview':tv_review,'reviewed_coffee_overview':coffee_review,'reviewed_three_sector_comparison':comparison_review,'issues':issues,'publish_allowed':False,'update_applied':False,'scope':'Static data and exact outside-snapshot HTML comparison to the historical fixture or a specifically reviewed renderer hash only; no actual browser/render result verified. Related-object and keyword dependency inventory is not exhaustive semantic analysis. Exact fixture comparison and registered prose pairs do not newly validate inherited interpretations. Prose approval requires the fixed historical hash, pointer, current hash, string type and preserved numeric/link tokens; it never waives adapters or display linkage. The separately registered TVer subsection is checked only for exact boundaries and bytes; this integration check does not fetch TVer sources. The coffee review is confined to two exact overview passages and one exact scope line, chained to the existing TVer and childcare prose receipts. It does not fetch coffee sources. The three-sector comparison receipt recognizes one exact text and requires its predecessor to pass the historic prose policy. It does not refetch comparison sources or waive the original PDFs.'}
  (out/'integration.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');return 0 if not issues else 3
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--html',type=pathlib.Path,required=True);p.add_argument('--out',type=pathlib.Path,required=True);p.add_argument('--gakudo-pdf',type=pathlib.Path,required=True);p.add_argument('--nursery-pdf',type=pathlib.Path,required=True);p.add_argument('--closing-pdf',type=pathlib.Path);p.add_argument('--subsidy-pdf',type=pathlib.Path);a=p.parse_args();raise SystemExit(run(a.html,ROOT/'demand-recovered/care-integration/tests/fixtures/historical-index.html',{'gakudo':a.gakudo_pdf,'nursery':a.nursery_pdf},a.out,{k:v for k,v in {'closing':a.closing_pdf,'subsidy':a.subsidy_pdf}.items() if v}))
