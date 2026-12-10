@@ -608,7 +608,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    const phoneTitle=data.markets.find(m=>m.id===phoneId).title;
    await waitForArticle(page,phoneTitle);
    const phone=page.locator('#main');
-   for(const phrase of ['動画を見た日の割合','49.33% → 50.42%','139.80分 → 150.98分','196.75分 → 204.40分','人数ではなく日ごとの記録','32.31% → 31.86%','31.67% → 30.11%','111.30分 → 120.26分','3,600日分と1,800日分'])
+   for(const phrase of ['動画を見た日の割合','49.33% → 50.42%','139.80分 → 150.98分','196.75分 → 204.40分','回答者1人の1日分を1件と数えます','1,163日分（32.31%）','1,147日分（31.86%）','120.26分 × 1,147 ÷ 3,600 ≈ 38.32分','32.31% → 31.86%','31.67% → 30.11%','111.30分 → 120.26分','平日は3,600日分、休日は1,800日分'])
     assert.ok((await phone.innerText()).includes(phrase),phrase);
    for(const book of ['001017277.xlsx','001079079.xlsx'])
     assert.ok(await phone.locator('a[href$="'+book+'"]').count()>0,book);
