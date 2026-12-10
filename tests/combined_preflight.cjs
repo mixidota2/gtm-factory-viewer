@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'2e35feb06940296a98b694d6452262fde04fb555464f3e3c3765385d814c7501','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'769723fa2aaa67dc11e481a900e5d22705cf171fe8260a26ff81af3ada1f0a14','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -9,6 +9,26 @@ module.exports=function(candidate){
  assert.match(travel.summary,/同じ暦月の物価指数で調整した参考値/);
  for(const v of ['支出を記録した月','旅行の出発月','45.6%増は参考値','85,294人','23.7%','fu3.pdf#page=4']) assert.ok(travel.text.includes(v),v);
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+ const compare=d.comparison;
+ const headings=compare.split(/^## /m).slice(1).filter(s=>['建設','保育','ケアプラン'].includes(s.split('\n')[0]));
+ const labels=headings.map(s=>[...s.matchAll(/^- ([^：]+)：/gm)].map(x=>x[1]));
+ assert.equal(headings.length,3);assert.equal(labels[0].length,11);
+ assert.deepEqual(labels[1],labels[0]);assert.deepEqual(labels[2],labels[0]);
+ assert.match(headings[0],/426件.*92\.5%.*32\.2%/);
+ assert.match(headings[1],/16,709施設.*84\.4%.*11\.7%/);
+ assert.ok(headings[1].includes('koukai_250515_01.pdf#page=104'));
+ assert.match(headings[2],/全国の対象事業所数.*53\.1%.*10月末には61\.3%.*毎月使ったかどうかは分かりません/);
+ assert.match(headings[2],/同じ時期に導入しなかった事業所とは比べていません/);
+ assert.match(headings[2],/どちらの列も職員の全業務を数えたものではありません/);
+ for(const [line,values] of [
+  ['居宅介護支援9事業所',[1562,911,651,2990,2092,898]],
+  ['訪問系・通所系22事業所',[611,572,39,1033,1106,73]]
+ ]){
+  const row=compare.split('\n').find(s=>s.startsWith('| '+line+' |'));
+  assert.ok(row,line);
+  assert.deepEqual([...row.matchAll(/(\d+)\.(\d\d)時間/g)].map(m=>Number(m[1])*100+Number(m[2])),values);
+ }
+ assert.match(headings[2],/001769518\.pdf#page=32.*001769518\.pdf#page=33/);
  const esCard=d.editorial.cards.find(c=>c.id==='es-hotel');
  assert.deepEqual(esCard.observations,['es-nights','es-adr','es-annual']);
  assert.equal(esCard.text,`# ${esCard.title}\n\n${esCard.entry}\n\n${esCard.body}\n\n## 根拠と確認範囲\n${esCard.text.split('\n## 根拠と確認範囲\n')[1]}`);

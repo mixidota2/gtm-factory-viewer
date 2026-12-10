@@ -157,6 +157,39 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertEqual(code,3)
   self.assertIsNone(report['reviewed_coffee_overview'])
 
+ def test_comparison_registration_is_exact_and_keeps_original_source_checks(self):
+  import re
+  base=self.check.snapshot(self.current)
+  original=base['comparison']
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  review=report['reviewed_three_sector_comparison']
+  self.assertEqual(review['prior_review_id'],'yomiyasu-three-sector-comparison-full-prose-2026-12-03')
+  self.assertEqual(review['candidate_sha256'],self.check.digest(original))
+  self.assertFalse(report['publish_allowed'])
+  self.assertFalse(report['browser_render_verified'])
+  for missing in ('gakudo','nursery'):
+   with self.subTest(missing=missing):
+    code,report=self.evaluate(self.current,source_failure=missing)
+    self.assertEqual(code,3)
+    self.assertTrue(any(x['target']==missing for x in report['issues']))
+  for before,after in [('11.06時間','11.60時間'),('001769518.pdf#page=33','001769518.pdf#page=32'),('全業務を数えたものではありません','全業務を数えました')]:
+   with self.subTest(changed=before):
+    self.assertIn(before,original)
+    modified={**base,'comparison':original.replace(before,after,1)}
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(modified,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_three_sector_comparison'])
+    self.assertTrue(any(x['target']=='/comparison' for x in report['issues']))
+  approvals=self.check.load_reviewed_prose(self.check.PROSE_FILE)
+  del approvals['/comparison']
+  with patch.object(self.check,'load_reviewed_prose',return_value=approvals):
+   code,report=self.evaluate(self.current)
+  self.assertEqual(code,3)
+  self.assertIsNone(report['reviewed_three_sector_comparison'])
+  self.assertTrue(any(x['target']=='/comparison' for x in report['issues']))
+
  def test_unknown_style_code_and_label_fail(self):
   for old,new in [(b'<style>',b'<style>/* changed */'),(b'function inline(text){',b'function inline(text){/* changed */'),('日本の8観測'.encode(),'日本の9観測'.encode()),(b'/historical/research-method.md',b'/historical/research-method-v2.md'),(b'5d9df3ce/20261113_resources_govdashboard_electronic_prescription_table.zip")',b'5d9df3ce/20261113_unknown.zip")')]:
    with self.subTest(old=old):
