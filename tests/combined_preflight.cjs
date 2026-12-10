@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'d76b807881c33d45f0a3f83785e699366a51f464254b21a1dba797e6d49da39c','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'fa007ff3cef4bbf777e6b03e40358a3bc246eda8cd97902593f29cfee8d3c71c','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -151,7 +151,7 @@ module.exports=function(candidate){
  assert.deepEqual(changes,[[88,60,28],[94,48,46],[16,14,2],[198,122,76]]);
  assert(changes.every(([before,after,diff])=>before-after===diff));
  assert.equal(changes.slice(0,3).reduce((sum,row)=>sum+row[2],0),changes[3][2]);
- for(const term of ['2時間以内にする目標','2時間を超えた運行がどのくらいあったか','平均時間を施設ごとに報告','専用ソフトの購入が増えたかは分かりません','002011131.pdf#page=2'])assert(logistics.text.includes(term),term);
+ for(const term of ['2時間以内にすること','2時間を超えた運行の割合は分かりません','平均時間を施設ごとに報告','専用ソフトの購入が増えたかはこの調査から分かりません','002011131.pdf#page=2','001854525.pdf#page=3','2,544運行','3時間2分','2024年9月19日〜11月30日','時間の報告を省略できます'])assert(logistics.text.includes(term),term);
  const dental=d.markets.find(m=>m.id==='jp-dental-ehr-rececon-gap.md');
  const dentalClaim=d.claims.find(c=>c.claim_id==='jp-dental-ehr-rececon-gap-observation');
  assert.equal(dental.summary,dentalClaim.text);assert(dental.text.includes(dental.summary));

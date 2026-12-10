@@ -621,7 +621,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    const logisticsTable=await logistics.locator('table').innerText();
    for(const phrase of ['1,259','1,032','1時間28分','1時間34分','48分','3時間18分','2時間2分','10時間13分'])
     assert.ok(logisticsTable.includes(phrase),phrase);
-   for(const phrase of ['2時間を超えた運行がどのくらいあったか','平均時間を施設ごとに報告','専用ソフトの購入が増えたかは分かりません'])
+   for(const phrase of ['2時間を超えた運行の割合は分かりません','平均時間を施設ごとに報告','専用ソフトの購入が増えたかはこの調査から分かりません'])
     assert.ok((await logistics.innerText()).includes(phrase),phrase);
    assert.ok(await logistics.locator('a[href$="/002011131.pdf"]').count()>0);
    const fastId='jp-fastfood-customer-count.md';
