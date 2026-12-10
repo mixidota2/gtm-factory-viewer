@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'2d82ff9d017e3c516f140b9f80f5a9c2e2f85deb9838f5700bfcd843df5f5964','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'d76b807881c33d45f0a3f83785e699366a51f464254b21a1dba797e6d49da39c','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -130,6 +130,7 @@ module.exports=function(candidate){
   for(const month of ['2026_11','2025_11','2026_10','2025_10'])assert(c.source_urls.some(u=>u.endsWith(month+'jwnet_toukei.pdf')),month+' '+c.claim_id);
   assert.match(c.verification.read_scope,/2026年12月10日.*12月2日/);
  }
+ assert(wasteObserved.source_urls.includes('https://www.jwnet.or.jp/info/mailmag/backnumber/no230.html')&&waste.text.includes('https://www.jwnet.or.jp/info/mailmag/backnumber/no230.html'));
  assert.match(wasteObserved.source_locators.monthly,/2026年・2025年の11月と10月.*PDF1ページ目/);
  assert.match(wasteObserved.population_denominator,/3,830,156件.*347,140者.*1億6,000万トン.*7,000万件/);
  assert.match(wasteObserved.periods.join(' '),/2025年12月〜2026年11月/);
