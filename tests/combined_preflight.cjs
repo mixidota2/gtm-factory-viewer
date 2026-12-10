@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'2a8168bf552ab5e8ecb0b0102ef143f91c6d2d2ec64645a8b008c51fc86b0380','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'d952a588108402d1a12a092eb976a20a4d3fc635f0312c6753f486f9f1947c5d','Combined candidate moved; regenerate and independently review expected content');
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
@@ -163,7 +163,13 @@ module.exports=function(candidate){
  assert.equal(dentalClaim.source_locators[1].url,'https://www.mhlw.go.jp/content/10808000/001748290.pdf#page=6');
  assert.deepEqual(dentalClaim.source_locators[1].visual_pages,[]);
  assert.deepEqual(d.claims.find(c=>c.claim_id==='jp-dental-ehr-rececon-gap-value_hypothesis').source_locators[1].visual_pages,[]);
- for(const phrase of ['2027年度中から対応製品の普及を始めることを目指します','2029年度から共有を始めることを目指します','既存レセコンに電子カルテの一部の機能を追加する改修も含まれます','001748290.pdf#page=15','001748290.pdf#page=16'])assert(dental.text.includes(phrase),phrase);
+ for(const phrase of ['2027年度の後半に始まり、2028年度以降にも続く配置です','2029年度以降、検証が終わり次第始める','既存のレセコンに電子カルテの機能の一部を足す改修も対象に含めた案','001748290.pdf#page=15','001748290.pdf#page=16','001777864.pdf#page=5'])assert(dental.text.includes(phrase),phrase);
+ const dentalHypothesis=d.claims.find(c=>c.claim_id==='jp-dental-ehr-rececon-gap-value_hypothesis');
+ assert(dentalHypothesis.source_urls.includes('https://www.mhlw.go.jp/content/10808000/001777864.pdf#page=5'));
+ assert.match(dentalHypothesis.text,/2026年度中.*2027年度.*2028年度以降.*確定日程とは扱えません.*2029年度以降.*検証の終了が条件/);
+ assert.match(dental.summary,/説明文は2026年度、図は2027年度/);
+ assert.match(dental.text,/説明文と図で公表の年度が異なる/);
+ assert(!dental.text.includes('2028年度以降に認証製品の普及・支援を進める計画です'));
  const latestDate='主要記事の内容を更新した日：2026年12月2日（日本時間）';
  assert(html.includes('<p class="meta">'+latestDate+'。電子処方箋の10月分'));
  assert(html.includes("textContent='"+latestDate+' · 文章を見直した日：2026年11月18日'));

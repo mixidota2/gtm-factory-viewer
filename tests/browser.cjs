@@ -711,9 +711,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await waitForArticle(page,data.markets.find(m=>m.id===dentalId).title);
    const dentalPage=page.locator('#main');
    const dentalText=await dentalPage.innerText();
-   for(const phrase of ['44,609施設','50,401施設','36.8%','48.3%','4,209件','修正履歴','54億円','2027年度中から対応製品の普及を始めることを目指します','2029年度から共有を始めることを目指します','既存レセコンに電子カルテの一部の機能を追加する改修も含まれます'])
+   for(const phrase of ['44,609施設','50,401施設','36.8%','48.3%','4,209件','修正履歴','54億円','2027年度の後半に始まり、2028年度以降にも続く配置です','2029年度以降、検証が終わり次第始める','既存のレセコンに電子カルテの機能の一部を足す改修も対象に含めた案'])
     assert.ok(dentalText.includes(phrase),phrase);
-   for(const name of ['001748251.pdf#page=14','001748251.pdf#page=36','001748251.pdf#page=42','0000194708_00971.html','001748290.pdf#page=6','001748290.pdf#page=15','001748290.pdf#page=16'])
+   for(const name of ['001748251.pdf#page=14','001748251.pdf#page=36','001748251.pdf#page=42','0000194708_00971.html','001748290.pdf#page=6','001748290.pdf#page=15','001748290.pdf#page=16','001777864.pdf#page=5'])
     assert.ok(await dentalPage.locator('a[href$="'+name+'"]').count()>0,name);
    for(const [slug,phrases,link] of [
     ['jp-gakudo-ict-halfway.md',['13,339か所（51.4%）','25,928か所','1年間の伸びとはみなしません','1,004','30.5%','オンラインで申し込んだ割合には使えません'],'80.pdf#page=28'],
