@@ -219,6 +219,28 @@ class ReviewedRenderer(unittest.TestCase):
    self.assertIsNone(report['reviewed_rental_overview'])
    self.assertFalse(report['publish_allowed'])
 
+ def test_law_overview_review_requires_original_overview_chain(self):
+  import re
+  data=self.check.snapshot(self.current)
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  self.assertEqual(report['reviewed_law_overview']['review_id'],'law-survey-overview-2026-12-11')
+  for name in ('rental','coffee','tver'):
+   self.assertTrue(report[f'reviewed_{name}_overview'])
+  self.assertFalse(report['publish_allowed'])
+  for old,new in [('法律事務所については','全国の法律事務所については'),('に増えました（15.5%増）','に増えました（15.6%増）')]:
+   with self.subTest(changed=old):
+    raw=data['overview']['text'];self.assertEqual(raw.count(old),1)
+    updated={**data,'overview':{**data['overview'],'text':raw.replace(old,new,1)}}
+    html=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(updated,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(html)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_law_overview'])
+  with patch.object(self.check,'reviewed_rental_predecessor',return_value=None):
+   code,report=self.evaluate(self.current)
+   self.assertEqual(code,3)
+   self.assertIsNone(report['reviewed_law_overview'])
+
  def test_unknown_style_code_and_label_fail(self):
   for old,new in [(b'<style>',b'<style>/* changed */'),(b'function inline(text){',b'function inline(text){/* changed */'),('日本の8観測'.encode(),'日本の9観測'.encode()),(b'/historical/research-method.md',b'/historical/research-method-v2.md'),(b'5d9df3ce/20261113_resources_govdashboard_electronic_prescription_table.zip")',b'5d9df3ce/20261113_unknown.zip")')]:
    with self.subTest(old=old):

@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'8622497cb2193bcce1558b6d57102bebb11ab8407e63ff8a376e1a199612c7cc','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'e1bf7177db8078b2e55d95089797714631762dbecfc1fa83655e8861793a2640','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -198,7 +198,18 @@ module.exports=function(candidate){
  assert(care.text.includes('音声入力だけの効果や、実際に短くなった時間は分かりません'));
  const law=d.markets.find(m=>m.id==='jp-law-firm-ai-rules-lag.md');
  const lawClaim=d.claims.find(c=>c.claim_id==='jp-law-firm-ai-rules-lag-observation');
- assert(law.text.includes(law.summary));
+ assert.equal(law.text.split('\n\n')[0], '# '+law.title);
+ assert.equal(law.text.split('\n\n')[1],law.summary);
+ assert(law.summary.includes('全国の法律事務所を代表する調査でもありません'));
+ const cols = law.text.split('\n').filter(l=>l.startsWith('| ')).slice(2).map(l=>l.split('|').slice(1,-1).map(s=>s.trim()));
+ assert.deepEqual(cols.map(r=>r.slice(1,3)),[['14件','1件'],['25件','24件'],['18件','43件'],['0件','23件'],['57件','91件']]);
+ const cells=cols.map(r=>r.slice(1).map(s=>Number(s.split('件')[0])));
+ assert.deepEqual(cells.slice(0,4).reduce((a,r)=>a.map((n,i)=>n+r[i]),[0,0,0]),cells[4]);
+ for(const [n,b,p] of [[14,57,'24.6'],[1,91,'1.1'],[1,91-23,'1.5']])assert.equal((100*n/b).toFixed(1),p);
+ assert.equal(cells[4][2],148);
+ assert(law.text.includes('24th_report_2.pdf#page=74'));
+ assert(d.overview.text.includes('日弁連の小委員会が公表した調査'));
+ assert(!d.overview.text.includes('原典はまだ再確認していません'));
  assert(law.text.includes('14件（24.6%）')&&law.text.includes('1件（1.1%）')&&law.text.includes('有料版')&&law.text.includes('121件（78.1%）'));
  assert.deepEqual(lawClaim.source_locators[0].visual_pages,[62,69,74,92]);
  assert(lawClaim.verification.checked_this_pass);
