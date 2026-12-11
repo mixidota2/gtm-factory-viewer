@@ -83,6 +83,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    const overviewPanel=page.locator('#overview');
    await overviewPanel.locator('summary').click();
    const overviewText=await overviewPanel.innerText();
+   assert.match(overviewText,/32[.]31%から2025年度の31[.]86%に下がりました.*35[.]96分から38[.]32分に延びました/);
    assert.match(overviewText,/2025年11月の23[.]9%から2026年11月の33[.]2%.*実際に電子処方箋を発行した割合ではありません/);
    assert.match(overviewText,/2025年5月末の5[.]3%から2026年10月末の61[.]3%.*実際にデータを送受信した事業所の割合ではありません/);
    await overviewPanel.locator('summary').click();
@@ -90,6 +91,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    for(const theme of data.themes){
     await page.locator(`[data-theme="${theme.id}"]`).click();
     const detail=page.locator('#theme-detail');
+    if(theme.id==='1')assert.match(await detail.innerText(),/32[.]31%から2025年度の31[.]86%に下がりました.*35[.]96分から38[.]32分に延びました/);
     assert.ok((await detail.innerText()).includes(theme.title));
     assert.deepEqual(await detail.locator('h4').allTextContents().then(xs=>xs.slice(0,3)),['利用者にどう役立つか','この数字だけでは分からないこと','次に確かめること']);
     if(theme.id==='5'){
@@ -795,7 +797,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert(await lawPage.locator('a[href$="'+name+'"]').count()>0,name);
    assert(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth));
    assert.deepEqual(errors,[]);
-   for(const [claimId,expected] of [['theme-4-text','PDF6頁'],['jp-construction-apps-dont-stick-observation','n=136']]){
+   for(const [claimId,expected] of [['theme-1-text','31.86%'],['theme-4-text','PDF6頁'],['jp-construction-apps-dont-stick-observation','n=136']]){
     await page.goto(base+'#claim/'+claimId);
     await waitForClaim(page,claimId);
     const card=page.locator('#claim-'+claimId);await card.waitFor({state:'visible'});
