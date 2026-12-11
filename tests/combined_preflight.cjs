@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'71f4c42607b58e909c40089bf3fb0699a763eb792dca618950b9a66f1bb8a340','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'917bf535ea2eb178d4f10933a3c453de9ebe59be84460e14e6f90e2ec9bc7b63','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -319,6 +319,18 @@ module.exports=function(candidate){
   const t=only(id);
   for(const f of figures)assert(JSON.stringify(t).includes(f),id+' '+f);
  }
+ const activeSecurity=only('4');
+ const securityOverview=d.overview.text.split('### 機械警備の対象住宅は増えたが、住宅以外はほぼ横ばい')[1]?.split('\n### ')[0];
+ assert(securityOverview,'updated security overview');
+ for(const [label,before,after,change] of [
+  ['すべての施設','3,423,470','3,525,422','101,952か所増'],
+  ['うち住宅','1,847,062','1,950,261','103,199か所増'],
+  ['住宅以外（全体から住宅を引いた数）','1,576,408','1,575,161','1,247か所減']
+ ]) assert(securityOverview.includes('| '+label+' | '+before+'か所 | '+after+'か所 | '+change+' |'),label);
+ assert(securityOverview.includes('店舗だけで警備の対象が増えたかは分かりません'));
+ assert(activeSecurity.text.includes('店舗だけの増減は分かりません'));
+ for(const key of ['text','value_hypothesis','limits','judgment_change'])
+  assert.equal(d.claims.find(c=>c.claim_id==='theme-4-'+key)?.text,activeSecurity[key],key);
  const tver=only('5');
  for (const phrase of ['5.4億回','6.35億回','1.79億回','2.2億回','5,306万','653億円','同じ人が繰り返し再生','前年同月どうしの比較ではありません']){
   assert((tver.text+tver.limits).includes(phrase),phrase);
