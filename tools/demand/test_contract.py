@@ -60,12 +60,38 @@ class ReviewedRenderer(unittest.TestCase):
  def previous_security_overview_bytes(self):
   import re
   snap=self.check.snapshot(self.current)
-  insurance=self.check.reviewed_insurance_overview_predecessor({'/overview/text':snap['overview']['text']})
+  updated=self.check.reviewed_prescription_care_predecessor({'/overview/text':snap['overview']['text']})
+  self.assertIsNotNone(updated,'exact current overview reversal required')
+  insurance=self.check.reviewed_insurance_overview_predecessor({'/overview/text':updated[0]})
   self.assertIsNotNone(insurance,'exact insurance reversal required before testing earlier overview reviews')
   prior=self.check.reviewed_security_overview_predecessor({'/overview/text':insurance[0]})
   self.assertIsNotNone(prior,'exact security reversal required before testing earlier overview reviews')
   snap['overview']['text']=prior[0]
   return re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(snap,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+ def test_prescription_care_overview_requires_exact_copy_and_prior_sources(self):
+  import re
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  review=report['reviewed_prescription_care_overview']
+  self.assertEqual(review['review_id'],'prescription-care-overview-periods-2026-12-11')
+  self.assertIsNotNone(report['reviewed_insurance_overview'])
+  self.assertFalse(report['publish_allowed'])
+  candidate=self.check.snapshot(self.current)
+  actual=candidate['overview']['text']
+  for old,new in [('の33.2%に','の33.3%に'),('電子処方箋を発行した割合ではありません','電子処方箋を発行した割合です'),('の61.3%に','の61.4%に')]:
+   with self.subTest(changed=old):
+    self.assertIn(old,actual)
+    changed={**candidate,'overview':{**candidate['overview'],'text':actual.replace(old,new,1)}}
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_prescription_care_overview'])
+  code,report=self.evaluate(self.current,source_failure='gakudo')
+  self.assertEqual(code,3)
+  with patch.object(self.check,'reviewed_insurance_overview_predecessor',return_value=None):
+   code,report=self.evaluate(self.current)
+   self.assertEqual(code,3)
+   self.assertIsNone(report['reviewed_prescription_care_overview'])
  def test_security_review_is_exact_and_preserves_previous_chain(self):
   import re
   candidate=self.check.snapshot(self.current)

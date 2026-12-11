@@ -80,6 +80,12 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.equal(await page.locator('.hero-note a[href="#candidates"]').innerText(),'調査を続ける候補5件を読む');
    await recordFonts(page,viewport.width);
    if(beforeFonts){await page.close();continue;}
+   const overviewPanel=page.locator('#overview');
+   await overviewPanel.locator('summary').click();
+   const overviewText=await overviewPanel.innerText();
+   assert.match(overviewText,/2025年11月の23[.]9%から2026年11月の33[.]2%.*実際に電子処方箋を発行した割合ではありません/);
+   assert.match(overviewText,/2025年5月末の5[.]3%から2026年10月末の61[.]3%.*実際にデータを送受信した事業所の割合ではありません/);
+   await overviewPanel.locator('summary').click();
    assert.equal(await page.locator('#card-results a.card').count(),19);
    for(const theme of data.themes){
     await page.locator(`[data-theme="${theme.id}"]`).click();
