@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'958158a491bfb2fe373c77a719b683e8a0bbcb5e6876a737db42da80b4593981','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c256423eaede279b3cab7779edba881b5f9793bc57b0f91ec3efb544f985f206','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -286,7 +286,7 @@ module.exports=function(candidate){
  assert.equal(gakudo.text.split('\n\n')[1],gakudo.summary);
  assert.equal(nursery.text.split('\n\n')[1],nursery.summary);
  for(const phrase of ['13,339か所（51.4%）','25,928か所','8,404事業所','1年間の伸びとはみなしません','80.pdf#page=28'])assert(gakudo.text.includes(phrase),phrase);
- for(const phrase of ['16,709施設','1,305施設','82.7%','決済は15.0%','会計・勤怠記録','250.pdf#page=1'])assert(nursery.text.includes(phrase),phrase);
+ for(const phrase of ['16,709施設','1,305施設','82.7%','キャッシュレス決済 | 15.0%','会計・勤怠記録','250.pdf#page=1'])assert(nursery.text.includes(phrase),phrase);
  const gakudoEvidence=d.claims.find(c=>c.claim_id==='jp-gakudo-ict-halfway-observation');
  assert(gakudoEvidence.text.includes('39.1%'));
  assert(gakudoEvidence.text.includes('25,928か所のうち13,339か所（51.4%）'),'observation card must lead with the article’s national result');
@@ -303,9 +303,13 @@ module.exports=function(candidate){
  assert(nurseryEvidence.source_urls.some(u=>u.endsWith('20261117_policies_hoiku_250.pdf#page=1')),'2026 subsidized cohort needs the official report in the evidence card');
  assert.match(nurseryEvidence.population_denominator,/16,709施設.*1,305施設/);
  assert.match(nurseryEvidence.text,/活用している割合は82.7%.*[\s\S]*業務時間が減ったと答えた施設は82.7%/);
+ assert(nursery.text.includes('| 残業時間 | 41.0% | 41.8% | 17.2% |'));
+ assert(nurseryEvidence.text.includes('残業時間の設問に答えなかった施設は17.2%'));
+ assert.match(nurseryEvidence.population_denominator,/個々の設問に答えなかった施設も分母/);
+ assert(d.claims.find(c=>c.claim_id==='jp-nursery-ict-halfway-interpretation').text.includes('残る88.3%には導入の設問への回答が不明な施設も入る'));
  const cohort=nurseryEvidence.source_locators.find(r=>r.key==='subsidy');
  assert.deepEqual(cohort.pdf_pages,[1,2,3,8]);assert.deepEqual(cohort.visual_pages,[]);
- for(const phrase of ['21〜30分','238施設','全1,305施設の平均でも、職員1人当たりの実測値でもありません','件数は足しません'])assert(nursery.text.includes(phrase),phrase);
+ for(const phrase of ['21〜30分','238施設','全施設の平均でも、職員1人当たりの実測値でもありません','件数は足しません'])assert(nursery.text.includes(phrase),phrase);
  const agent=d.markets.find(m=>m.id==='agent-ops-harness-demand.md');
  const reuse=d.markets.find(m=>m.id==='jp-reuse-quality-trust.md');
  const rw=d.claims.find(c=>c.claim_id==='jp-reuse-quality-trust-value_hypothesis');

@@ -438,11 +438,14 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertEqual(status,0)
   leaf=next(x for x in r['dependencies'] if x['json_pointer']==f'/claims/{index}/text')
   self.assertIn('nursery-usage-vs-subsidized-effects',leaf.get('review_id',''))
-  for mutation in ['denominator','pdf_page','prior_card']:
+  for mutation in ['denominator','pdf_page','prior_card','nonresponse']:
    changed=copy.deepcopy(clean);c=changed['claims'][index]
    if mutation=='denominator':c['population_denominator']=c['population_denominator'].replace('1,305施設','16,709施設')
    if mutation=='pdf_page':c['source_locators'][-1]['pdf_pages'][1]=4
    if mutation=='prior_card':changed['claims'][index]=self.check.snapshot(self.baseline.read_bytes())['claims'][index]
+   if mutation=='nonresponse':
+    self.assertIn('17.2%',c['text'])
+    c['text']=c['text'].replace('17.2%','0.0%')
    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
    with self.subTest(mutation=mutation):
     code,r=self.evaluate(raw);self.assertEqual(code,3)
