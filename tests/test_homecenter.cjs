@@ -1,4 +1,4 @@
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 module.exports=function(candidate){
  const d=JSON.parse(fs.readFileSync(candidate,'utf8').match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const id='jp-homecenter-existing-stores';
@@ -10,7 +10,8 @@ module.exports=function(candidate){
  assert.equal(m.text,fs.readFileSync(path.join(dir,'README.md'),'utf8'));
  assert.equal(m.text.split('\n')[0],'# '+m.title);
  assert.equal(m.text.split('\n\n')[1],m.summary);
- assert.equal(c.text,m.summary);
+ assert.equal(crypto.createHash('sha256').update(c.text).digest('hex'),'045e365eed0de649c858b154e79347379f040b0eebfedfa43306b3b946ae0bbd');
+ assert.match(m.summary,/5社とも既存店の客数が前年の同じ月度を下回りました.*ジョイフル本田の客数は2\.0%増え、ほかの4社では減りました/);
  assert.equal(c.kind,'observed_with_stated_scope');
  assert.equal(m.proxy_map,false);
  const receipt=JSON.parse(fs.readFileSync(path.join(dir,'2026-11.json'),'utf8'));
@@ -37,7 +38,20 @@ module.exports=function(candidate){
  assert.equal(receipt.companies['コメリ'].nov_same_store_sales_excluding_kerosene_pct,'-1.4');
  assert.deepEqual(receipt.companies['コメリ'].by_format['ＰＲＯ既存店'][1],['10.6','-0.4','11.0']);
  assert.deepEqual(receipt.companies['コメリ'].by_format['Ｈ＆Ｇ既存店'][1],['-2.0','-7.7','6.1']);
- for(const s of ['前年の同じ月度','10月21日から11月20日まで','暦月の11月とは異なります','売上は2社で増え、3社で減った','コタツや石油暖房は低調','11月の客数が10月より少なかったことを示す表ではありません','灯油そのものの売上が何%増減したかは分かりません','天候によって売上がいくら増減したかは分かりません','エンチョーを含めていません','全国の売上や客数は分かりません','各社の利益や販売数量も、この資料では確認できません'])assert(m.text.includes(s),s);
+ for(const s of ['前年の同じ月度','暦月ではなく、10月21日から11月20日まで','既存店の売上が増えたのはコーナン商事とジョイフル本田','コタツや石油暖房は低調','どちらに客が多かったかは分かりません','灯油そのものの売上が何%増減したかは計算できません','天候によって売上がいくら増減したかは分かりません','DCMも全店にはエンチョーを含めますが、既存店には含めません','全国のホームセンターの客数や、新店だけで増えた客数は分かりません','利益や販売数量も確認できません','出店だけの効果は求められません'])assert(m.text.includes(s),s);
+ const full=[
+  ['コメリ','-5.9','0.5'],
+  ['DCM','-7.4','-1.5'],
+  ['コーナン商事','-2.3','5.1'],
+  ['ナフコ','-7.5','-4.6'],
+  ['ジョイフル本田（連結）','2.0','6.7']
+ ];
+ const allTable=m.text.split('## 全店に広げると')[1].split('## コメリでは')[0];
+ for(const [company,counts,sales] of full)assert.ok(allTable.includes('| '+company+' | '+pct(counts)+' | '+pct(sales)+' |'),company);
+ assert.deepEqual(full.filter(([,n])=>Number(n)>0).map(([company])=>company),['ジョイフル本田（連結）']);
+ assert.ok(allTable.includes('ジョイフル本田単体の全店でも、客数は1.1%減っています。'));
+ assert.match(allTable,/コメリの売上は既存店で0\.6%減り、全店で0\.5%増えました/);
+ assert.match(allTable,/ジョイフル本田の客数は既存店では2\.0%減りましたが、連結の全店では2\.0%増えました/);
  assert.deepEqual(receipt.companies['ジョイフル本田'].reported_periods,{
   '2026-10':['2026-09-21','2026-10-20'],'2026-11':['2026-10-21','2026-11-20']
  });

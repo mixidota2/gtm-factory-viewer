@@ -657,6 +657,16 @@ const server = http.createServer(require('./static_server.cjs')(html));
     ['ナフコ（速報）','−2.4%','−7.8%','+3.3%','−4.7%'],
     ['ジョイフル本田（速報・20日締め）','−0.8%','−2.0%','+4.6%','+2.5%']
    ])assert.deepEqual(await hTable.locator('tr').filter({hasText:row[0]}).locator('td').allTextContents(),row);
+   const allH=homecenter.locator('table').filter({hasText:'全店客数（前年同月度比）'});
+   assert.equal(await allH.count(),1);
+   for(const row of [
+    ['コメリ','−5.9%','+0.5%'],
+    ['DCM','−7.4%','−1.5%'],
+    ['コーナン商事','−2.3%','+5.1%'],
+    ['ナフコ','−7.5%','−4.6%'],
+    ['ジョイフル本田（連結）','+2.0%','+6.7%']
+   ])assert.deepEqual(await allH.locator('tr').filter({hasText:row[0]}).locator('td').allTextContents(),row);
+   assert.ok((await homecenter.innerText()).includes('ジョイフル本田単体の全店でも、客数は1.1%減っています。'));
    const hEvidence=homecenter.locator('details.claim-evidence').filter({hasText:'売上が増えたのはコーナン商事とジョイフル本田です'});
    assert.equal(await hEvidence.count(),1);
    await hEvidence.locator('summary').click();
