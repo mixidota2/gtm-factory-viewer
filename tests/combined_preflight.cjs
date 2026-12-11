@@ -353,10 +353,11 @@ module.exports=function(candidate){
  const insurance=only('3');
  assert.equal(insurance.title,insurance.label);
  assert(insurance.text.includes('コンビニなどで支払った場合も含みます'));
- assert(insurance.text.includes('1世帯当たり月平均')&&insurance.limits.includes('個々の契約の支払方法'));
+ assert(insurance.text.includes('1世帯当たり月平均')&&insurance.limits.includes('個々の契約の支払方法')&&insurance.text.includes('1,255.7円')&&insurance.text.includes('1,386.4円'));
  assert(insurance.value_hypothesis.includes('同じ世帯の行動を追っていない'));
- assert(d.overview.text.includes('ネットで購入・手続きした保険への支出は増えたが、窓口から移ったかは分からない'));
- assert(d.overview.text.includes('コンビニなどで支払った場合も含みます'));
+ assert(d.overview.text.includes('ネットで手続きした掛け捨て保険への支出は、2026年1〜10月に10.4%増えた'));
+ assert(d.overview.text.includes('2026年の11月と12月はこの集計に入っていない'));
+ assert(d.overview.text.includes('コンビニで支払った掛け捨て保険も含みます'));
  for(const field of ['text','value_hypothesis','limits','judgment_change']){
   const claim=d.claims.find(c=>c.claim_id==='theme-3-'+field);
   assert.equal(claim.text,insurance[field],field);

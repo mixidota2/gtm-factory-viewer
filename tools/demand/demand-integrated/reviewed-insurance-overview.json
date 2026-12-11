@@ -1,0 +1,8 @@
+{
+  "review_id": "insurance-monthly-2026-10",
+  "predecessor_sha256": "5875071b42cdee122c47a208ac9ecda4699f2770c78fcf814b2b95d284a3e7bc",
+  "candidate_sha256": "12e283a997aaa426b0441572f1c0a94179a75e343c0ccb6b76e51ef33008db33",
+  "before": "### ネットで購入・手続きした保険への支出は増えたが、窓口から移ったかは分からない\n\n総務省の家計消費状況調査では、二人以上世帯がネットで購入または手続きした掛け捨て保険への支出は、世帯当たりの月平均で2019年の581円から2025年の1,262円に増えました。コンビニなどで支払った場合も含みます。別の家計調査で、火災・地震、自動車などの保険料六項目を足すと、同じ年の月平均は12,854円から13,457円に増えました。\n\n二つの調査は対象とする保険の範囲が同じとは確認できません。金額を割っても、ネットで手続きした保険の割合は求められません。個々の契約の支払方法、契約数、価格改定の影響も確認していません。窓口などで手続きしていた人がネットに切り替えた可能性はあります。調査は同じ世帯の行動を追っていないため、実際に切り替えたか、手続きの手間が減ったかは分かりません。\n\n同じ対象の世帯について、支払額と契約数を全体と手続きの経路別に比べます。ネットで購入・手続きした保険への支出増が保険料の上昇で説明できるなら、契約がネットに移ったという推測は弱まります。\n\n出典：\n- https://www.stat.go.jp/data/joukyou/zuhyou/netz29-m.xlsx\n- https://www.stat.go.jp/data/joukyou/yougo-s.html\n- https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00200561&tstat=000000330001&cycle=0&tclass1=000001228280&tclass2val=0",
+  "after_sha256": "1b4d33bfa8a325b580983392865fecb0dc7bda560a59a3b9136288a2649770ca",
+  "source": "https://www.stat.go.jp/data/joukyou/zuhyou/netz29-m.xlsx"
+}
