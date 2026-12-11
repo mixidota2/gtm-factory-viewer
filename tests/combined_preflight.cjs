@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'a120eac0bd58276e2a64b9e51058d06e718e3f4311a016b0a76749db300507dd','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'b937f98ede9bcf53b3a6d1e50f68944764d28ed9de26dff7a93ed92f1908c907','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -450,6 +450,11 @@ module.exports=function(candidate){
  assert(reuseObservation.text.includes('7月14日〜8月30日')&&reuseObservation.text.includes('84.5%'));
  assert.match(reuseObservation.population_denominator,/520人.*専用サイト.*購入者数は公表していません/);
  assert.match(reuseObservation.source_locators.early_buyers,/4節.*購入経験.*図の脚注/);
+ const channelTrend=reuseObservation.text.split('\n\n').at(-1);
+ assert(reuseArticle.text.includes(channelTrend));
+ assert.match(channelTrend,/個人間のネット取引は2024年の1\.4%増から2025年の7\.2%増へ.*店舗販売は8\.2%増から6\.8%増へ、ネット販売は4\.4%増から3\.1%増/);
+ assert.match(channelTrend,/前年の同じ販路の取引金額.*使う人が増えたのか、1件あたりの金額が上がったのかは分かりません/);
+ for(const u of ['https://rej.media/news/detail_11719.php','https://rej.media/news/detail_13290.php'])assert(reuseObservation.source_urls.includes(u)&&reuseArticle.text.includes(u));
  assert(reuseObservation.source_urls.some(u=>u.endsWith('/08fffdcb-a813ec3f77b8.png')));
  assert.match(reuseObservation.source_locators.early_buyers_image,/構成比.*67\.6.*16\.9.*7月14日〜8月30日.*実数は記載なし/);
  for(const phrase of ['67.6%','16.9%','約3万台','売れた台数ではありません','中古品を初めて買った人の割合とは読めません','開始時には一部商品に割引'])assert(reuseArticle.text.includes(phrase),phrase);
