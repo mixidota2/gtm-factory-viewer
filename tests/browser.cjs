@@ -797,7 +797,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert(await lawPage.locator('a[href$="'+name+'"]').count()>0,name);
    assert(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth));
    assert.deepEqual(errors,[]);
-   for(const [claimId,expected] of [['theme-1-text','31.86%'],['theme-4-text','PDF6頁'],['jp-construction-apps-dont-stick-observation','n=136']]){
+   for(const [claimId,expected] of [['theme-1-text','31.86%'],['theme-4-text','6,316か所から6,886か所'],['jp-construction-apps-dont-stick-observation','n=136']]){
     await page.goto(base+'#claim/'+claimId);
     await waitForClaim(page,claimId);
     const card=page.locator('#claim-'+claimId);await card.waitFor({state:'visible'});
