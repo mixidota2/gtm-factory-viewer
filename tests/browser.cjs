@@ -654,6 +654,8 @@ const server = http.createServer(require('./static_server.cjs')(html));
    for(const phrase of ['10月','5.6%','+8.9%','+3.2%','+1.7%'])
     assert.ok((await fast.locator('table').allTextContents()).some(t=>t.includes(phrase)),phrase);
    assert.ok(await fast.locator('a[href$="/getujidata-2026-10.pdf"]').count()>0);
+   for(const category of ['5,478店で7.0%増','4,160店で1.6%増','同じ店舗だけを比べた結果ではありません'])
+    assert.ok((await fast.innerText()).includes(category),category);
    const chainTable=fast.locator('table').filter({hasText:'松屋フーズの牛めし事業店（速報）'});
    assert.equal(await chainTable.count(),1);
    const matsuya=chainTable.locator('tr').filter({hasText:'松屋フーズの牛めし事業店（速報）'});
