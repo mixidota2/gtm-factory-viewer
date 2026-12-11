@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'15ee482162ab97b32c81b707436fa5fd4a65e3899d5658649f2c7d8e235f0b55','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'057d83ad6b4affa02d52c3574ac3e835a0171829459e7d8f492a83d938e88e38','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -163,6 +163,12 @@ module.exports=function(candidate){
  for(const token of ['有効ライセンスを数えて算出した導入率','61.3%','毎月使った事業所の割合は分かっていません','2027年1月13日','旧システム'])assert(careplan.summary.includes(token),token);
  for(const token of ['月6.51時間減','0.39時間減','0.73時間増','全業務の時間ではありません','未導入の事業所を同じ時期に測って比べたものではない','介護WEBサービス同士、または旧システム同士','全ての取引先と試すことまでは求めていません','相手がダウンロードできたか','履歴を開けなくなる'])assert(careplan.text.includes(token),token);
  for(const page of [5,10,11,12])assert(careplan.text.includes('https://www.mhlw.go.jp/content/12306000/001777064.pdf#page='+page));
+ const serviceRates=[...careplan.text.matchAll(/^\| (居宅介護支援|訪問介護|訪問看護|通所介護) \| ([0-9.]+)% \|$/gm)].map(x=>[x[1],Number(x[2])]);
+ assert.deepEqual(serviceRates,[['居宅介護支援',69.8],['訪問介護',54.1],['訪問看護',53.5],['通所介護',70.8]]);
+ assert.equal((serviceRates[0][1]-serviceRates[1][1]).toFixed(1),'15.7');
+ for(const token of ['15.7ポイント','訪問介護事業所の54.1%に送れるという意味ではありません','各種類の対象事業所','29.90時間から20.92時間','001777064.pdf#page=19'])assert(careplan.text.includes(token),token);
+ assert.equal((5.06+10.56+14.28).toFixed(2),'29.90');
+ assert.equal((3.41+2.67+3.03+11.81).toFixed(2),'20.92');
  const logistics=d.markets.find(m=>m.id==='jp-logistics-wait-report.md');
  assert.equal(logistics.text.split('\n\n')[1],logistics.summary);
  const durations=[...logistics.text.matchAll(/^\| (荷待ち|荷役|付随する作業|荷待ち・荷役・付随する作業の合計) \| ([^|]+) \| ([^|]+) \| ([^|]+)減 \|$/gm)];

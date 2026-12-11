@@ -264,7 +264,14 @@ const server = http.createServer(require('./static_server.cjs')(html));
    for(const item of ['居宅介護支援9事業所','訪問系・通所系の22事業所','0.39時間減','0.73時間増','全業務の時間ではありません','2027年1月13日午前8時','2027年3月中を目安','相手が古いシステムに残っていれば','介護WEBサービス同士、または旧システム同士','全ての取引先と試すことまでは求めていません','相手がダウンロードできたか'])
     assert.ok((await careplanArticle.innerText()).includes(item),item);
    assert.ok(await careplanArticle.locator('a[href="https://www.mhlw.go.jp/content/001772420.pdf#page=3"]').count()>0);
-   for(const p of [5,10,11,12])assert.ok(await careplanArticle.locator('a[href="https://www.mhlw.go.jp/content/12306000/001777064.pdf#page='+p+'"]').count()>0,p);
+   for(const p of [5,10,11,12,19])assert.ok(await careplanArticle.locator('a[href="https://www.mhlw.go.jp/content/12306000/001777064.pdf#page='+p+'"]').count()>0,p);
+   const careplanRates=careplanArticle.getByRole('table').filter({hasText:'2026年10月31日の導入率'});
+   for(const [label,rate] of [['居宅介護支援','69.8%'],['訪問介護','54.1%'],['訪問看護','53.5%'],['通所介護','70.8%']]){
+    const serviceRow=careplanRates.getByRole('row').filter({has:page.getByRole('cell',{name:label,exact:true})});
+    assert.equal(await serviceRow.count(),1);
+    assert.equal(await serviceRow.getByRole('cell',{name:rate,exact:true}).count(),1);
+   }
+   assert.ok((await careplanArticle.innerText()).includes('訪問介護事業所の54.1%に送れるという意味ではありません'));
 
    await page.goto(base);
    await page.screenshot({path:`browser-evidence/home-${viewport.width}.png`,fullPage:true});
