@@ -60,7 +60,9 @@ class ReviewedRenderer(unittest.TestCase):
  def previous_security_overview_bytes(self):
   import re
   snap=self.check.snapshot(self.current)
-  updated=self.check.reviewed_prescription_care_predecessor({'/overview/text':snap['overview']['text']})
+  video=self.check.reviewed_video_overview_predecessor({'/overview/text':snap['overview']['text']})
+  self.assertIsNotNone(video,'exact video overview reversal required')
+  updated=self.check.reviewed_prescription_care_predecessor({'/overview/text':video[0]})
   self.assertIsNotNone(updated,'exact current overview reversal required')
   insurance=self.check.reviewed_insurance_overview_predecessor({'/overview/text':updated[0]})
   self.assertIsNotNone(insurance,'exact insurance reversal required before testing earlier overview reviews')
@@ -68,6 +70,25 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertIsNotNone(prior,'exact security reversal required before testing earlier overview reviews')
   snap['overview']['text']=prior[0]
   return re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(snap,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+ def test_video_overview_requires_all_three_exact_display_paths(self):
+  import re
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  self.assertEqual(report['reviewed_video_overview']['review_id'],'separate-video-diary-measures-2026-12-11')
+  self.assertIsNotNone(report['reviewed_prescription_care_overview'])
+  self.assertFalse(report['publish_allowed'])
+  for key in ('overview','theme','claim'):
+   with self.subTest(key=key):
+    data=self.check.snapshot(self.current)
+    leaf=data['overview'] if key=='overview' else data['themes'][0] if key=='theme' else data['claims'][64]
+    self.assertIn('31.86%',leaf['text'])
+    leaf['text']=leaf['text'].replace('31.86%','31.87%',1)
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(data,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_video_overview'])
+  code,report=self.evaluate(self.current,source_failure='nursery')
+  self.assertEqual(code,3)
  def test_prescription_care_overview_requires_exact_copy_and_prior_sources(self):
   import re
   code,report=self.evaluate(self.current)

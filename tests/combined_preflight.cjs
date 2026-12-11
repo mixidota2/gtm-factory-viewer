@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'1a12d6b0e1fe841cc30dcc3984bd8ef0e3b9d121d5996a4e9ffc547fedca332d','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'2b20a4f93eacd733469a57b404e30404cd9bd2b4810f522463658d223b7e7416','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -330,7 +330,14 @@ module.exports=function(candidate){
  assert(!guideText.includes('data/demand-archive/'));
  for(const distinction of ['資料の公表日と、資料が数えた期間は別','別の調査で結果を確かめたことにはなりません','掲載アプリがゼロだったとは判断しません'])assert(guideText.includes(distinction),distinction);
  const themes=d.themes, only=id=>themes.find(t=>t.id===id);
- assert.deepEqual(themes.map(t=>t.text.split('\n\n').length),[2,1,1,1,3]);
+ assert.deepEqual(themes.map(t=>t.text.split('\n\n').length),[3,1,1,1,3]);
+ const videoParagraph=only('1').text.split('\n\n').at(-1);
+ const themeVideoClaim=d.claims.find(c=>c.claim_id==='theme-1-text');
+ assert.equal(themeVideoClaim.text.split('\n\n').at(-1),videoParagraph);
+ assert.equal(d.overview.text.split(videoParagraph).length,2);
+ assert.match(videoParagraph,/2024年度の32[.]31%から2025年度の31[.]86%に下がりました/);
+ assert.match(videoParagraph,/見なかった日も含む1日平均の視聴時間は35[.]96分から38[.]32分に延びました/);
+ assert.match(videoParagraph,/各年度の平日3,600日分の記録.*全端末のネット動画.*TikTokやInstagramだけの変化も分かりません/);
  for(const [id,figures] of [['1',['14.9%','36.7%','36.1%','54.8%','68.97分','76.12分','97.94分','104.58分']],['2',['5.3%','61.3%']],['3',['581円','1,262円','12,854円','13,457円']],['4',['1,611,522か所','1,847,062か所','1,950,261か所','21.0%','5.6%','7.64%','5.94%']],['5',['19.8%','43.1%','4,460万','443億円','805億円']]]){
   const t=only(id);
   for(const f of figures)assert(JSON.stringify(t).includes(f),id+' '+f);

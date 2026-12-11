@@ -1,0 +1,21 @@
+{
+  "review_id": "separate-video-diary-measures-2026-12-11",
+  "overview_prior_sha256": "92e5dc694396eb47a61009b94a6d873d86d5731d22ea900069e08e79b39fbd4c",
+  "overview_after_sha256": "02a914a83fa4ddeecb020be4769cf6573cf328831af5e77e6f22629e951b7a5b",
+  "anchor": "この平均には動画を見なかった人も含みます。短い動画だけの時間でも、TikTokやInstagramだけの時間でもありません。",
+  "paragraph": "スマートフォン・携帯電話で動画投稿・共有サイトを見た日の割合は、平日の日記を集計すると、2024年度の32.31%から2025年度の31.86%に下がりました。一方、見なかった日も含む1日平均の視聴時間は35.96分から38.32分に延びました。どちらも各年度の平日3,600日分の記録をもとにしています。全端末のネット動画を数えた集計とは対象が異なり、TikTokやInstagramだけの変化も分かりません。",
+  "sources": [
+    "https://www.soumu.go.jp/main_content/001017277.xlsx",
+    "https://www.soumu.go.jp/main_content/001079079.xlsx"
+  ],
+  "rows": {
+    "theme": {
+      "prior_sha256": "d3e96df343ca553d90315b526ef8c1ec51bcfda2cb9f4bb4abc8479324888897",
+      "after_sha256": "2dbbc5dfe3d24069e31c3cbe85993f890964217c337645608196850fd6c08c67"
+    },
+    "claim": {
+      "prior_sha256": "6915c0809f72561e6e74d810d9ccca2850d118ad0e0244cd7c02425e85ac8ef3",
+      "after_sha256": "a38630686e915e42192ddb4dd9ddb3d5420d6b677b4d3339aac6a92d93149453"
+    }
+  }
+}
