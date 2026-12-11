@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'b937f98ede9bcf53b3a6d1e50f68944764d28ed9de26dff7a93ed92f1908c907','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'958158a491bfb2fe373c77a719b683e8a0bbcb5e6876a737db42da80b4593981','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -518,9 +518,13 @@ module.exports=function(candidate){
  assert(householdSpend.source_urls.some(u=>u.includes('000040539063')),'October household data require the fixed monthly e-Stat PDF');
  assert(householdSpend.source_urls.some(u=>u.includes('000040523986')),'September household data require the fixed monthly e-Stat PDF');
  assert.equal(merihari.text.split('\n\n')[1],merihari.summary);
+ assert(merihari.text.includes('| 8月 | 310,975円／−3.1% | 6,204円／+11.6% | 21,235円／+0.4% |'));
+ assert.match(merihari.text,/一般外食が21,063円、学校給食が172円.*一般外食は0\.9%減、学校給食は56\.6%増/);
+ assert.deepEqual(householdSpend.source_locators.find(r=>r.url.includes('000040512978')).pdf_pages,[1,7,8]);
+ assert(householdSpend.text.includes('8月に給食を除いた一般外食は0.9%減でした'));
  assert(merihari.text.includes('| 9月 | 289,536円／−6.8% | 3,452円／+17.1% | 16,722円／+2.3% |'));
  assert(merihari.text.includes('| 10月 | 310,784円／−1.4% | 3,566円／+16.6% | 17,053円／+4.7% |'));
- for(const phrase of ['勤労者世帯だけでは3.9%減りました','8月はこの表に入れておらず','9月のように調査月が重なっても','共通の利用量を求めることはできません'])assert(merihari.text.includes(phrase),phrase);
+ for(const phrase of ['勤労者世帯だけでは3.9%減りました','8月は給食を除く一般外食が0.9%減りました','9月のように調査月が重なっても','共通の利用量を求めることはできません'])assert(merihari.text.includes(phrase),phrase);
  assert.deepEqual(householdSpend.source_locators.find(r=>r.url.includes('000040523986')).pdf_pages,[1,7,8]);
  for(const [kind,val] of [['lodging','640,093'],['restaurants','1,626,706']]){
   const c=d.claims.find(x=>x.claim_id==='jp-merihari-consumption-seller-2026-08-'+kind);
