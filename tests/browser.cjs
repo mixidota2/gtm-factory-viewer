@@ -744,9 +744,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    const careTitle=data.markets.find(m=>m.id==='jp-care-layers-not-one.md').title;
    await waitForArticle(page,careTitle);
    const careArticle=await page.locator('#main').innerText();
-   for(const phrase of ['262／269（97.40%）','29／68（42.65%）','8,899','72.2%','13.2%','53.8%','無回答は2.8%','同じ施設を追った結果か分かりません','319から282に減ったため','21.32%から24.11%','263施設を282施設で割った','購入する施設の割合ではありません'])
-    assert(careArticle.includes(phrase),phrase);
-   assert(!careArticle.includes('ただし、同じ施設を追跡した結果ではありません。'));
+   require('./care_article_expectations.cjs').checkCareArticle(careArticle);
    for(const name of ['R7_jittai_chousa_press.pdf#page=38','R7digital.pdf#page=12','R7digital.pdf#page=13','R6digital.pdf#page=12','001696334.pdf#page=9'])
     assert(await page.locator('#main a[href$="'+name+'"]').count()>0,name);
    assert(await page.locator('#main a[href*="R6_jittai_chousa_jigyousyo_shiryo2.pdf"]').count()>0);

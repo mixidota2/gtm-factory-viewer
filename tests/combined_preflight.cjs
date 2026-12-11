@@ -205,6 +205,7 @@ module.exports=function(candidate){
  const epEffects=d.claims.find(c=>c.claim_id==='jp-e-prescription-clinic-lag-value_hypothesis');
  assert.deepEqual(epEffects.source_urls.slice(-2),['https://www.mhlw.go.jp/content/12401000/001742903.pdf#page=7','https://www.mhlw.go.jp/content/12401000/001742903.pdf#page=8']);
  const care=d.markets.find(m=>m.id==='jp-care-layers-not-one.md');
+ require('./care_article_expectations.cjs').checkCareArticle(care.text);
  const [careTitle,careLead]=care.text.split('\n\n');
  assert.equal(careTitle,'# '+care.title);
  assert.equal(careLead,care.summary);
