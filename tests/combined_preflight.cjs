@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'90383fd480d131d90a6f825a00100778749a1d57d43933e1852792a1825eef65','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'a42958ace93e0a5c071097a43659f8e8ac01f86980eb2ada07e708fdb4a258ea','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -109,6 +109,16 @@ module.exports=function(candidate){
   '| 2025年10月 → 2026年10月 | 542円 → 974円 | 0.003台 → 0.006台 |'
  ])assert(air.text.includes(row),row);
  for(const detail of ['エアコンを買わなかった世帯も含め','対象と単位が違います','75.1万台','94.7%','109.5%（9.5%増）','86.4%（13.6%減）','購入が持続的に増えていると確認できた市場には含めません'])assert(air.text.includes(detail),detail);
+ const shipments=d.claims.find(c=>c.claim_id==='jp-aircon-rebound-divergence-shipments');
+ const halfYear='https://www.jema-net.or.jp/about/news/drbc7000000002hv-att/261119-data.pdf#page=3';
+ assert(shipments.source_urls.includes(halfYear)&&air.text.includes(halfYear));
+ assert.deepEqual(shipments.source_locators.find(s=>s.url===halfYear).pdf_pages,[3]);
+ assert.match(shipments.calculation,/128\.5%.*158\.6%.*125\.5%.*158\.7%/);
+ assert.deepEqual([[1285,1255],[1586,1587]].map(([amount,units])=>Number(((amount/units-1)*100).toFixed(2))),[2.39,-0.06]);
+ const average=shipments.text.split('\n\n').at(-1);
+ assert(air.text.includes(average));
+ assert.match(average,/4〜9月に前年同期より約2\.4%上がりました。10月は前年同月とほぼ同じでした/);
+ assert.match(average,/同じ機種の出荷価格や店頭価格がどう変わったかは分かりません/);
  const rawQuantities=[...air.text.matchAll(/\| (0\.\d{3})台 → (0\.\d{3})台 \|/g)];
  assert.equal(rawQuantities.length,4);
  const roundedDifferenceRanges=rawQuantities.map((m,i)=>{
