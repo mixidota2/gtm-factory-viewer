@@ -144,7 +144,7 @@
       ],
       "source": "https://www.joyfulhonda.co.jp/ja/ir/news/news20261204/main/00/link/getuji_202706_11gatudo.pdf",
       "sha256": "517c7ad3b38faa5108b95e2a8643e8c10cd19696b1264aa2ab713ff51bdac42e",
-      "locator": "12月4日付の速報PDF1ページ目、連結既存店表。毎月20日締め、開店から13か月が経過した店舗。株式会社本田を既存店に含めない。",
+      "locator": "12月4日付の速報PDF1ページ目、連結既存店表。毎月20日締め、開店から13か月が経過した店舗。株式会社本田を既存店に含めない。 累計客数は1ページ目の連結と2ページ目の単体。",
       "reported_periods": {
         "2026-10": [
           "2026-09-21",
@@ -158,5 +158,23 @@
     }
   },
   "population": "各社が公表した既存店。値は各社の前年の同じ月度からの増減率（%）。ジョイフル本田は毎月20日締め。5社の合計や全国の集計ではありません。",
-  "period_label_note": "periods は各社の公表月度のラベルであり、共通の集計開始日・終了日ではありません。"
+  "period_label_note": "periods は各社の公表月度のラベルであり、共通の集計開始日・終了日ではありません。",
+  "joyful_honda_cumulative_customer_count": {
+    "checked_date": "2026-12-12",
+    "current_period": [
+      "2026-06-21",
+      "2026-11-20"
+    ],
+    "comparison": "集計範囲ごとに前年の同じ期間の客数を100とした指数。店舗の範囲が異なるため、指数の差から新店や子会社だけの寄与は求められません。",
+    "source_pages": {
+      "consolidated": 1,
+      "non_consolidated": 2
+    },
+    "indices": {
+      "consolidated_all": "101.7",
+      "non_consolidated_all": "98.6",
+      "consolidated_existing": "97.7",
+      "non_consolidated_existing": "97.7"
+    }
+  }
 }
