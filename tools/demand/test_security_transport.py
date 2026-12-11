@@ -3,6 +3,7 @@ import importlib.util
 import io
 import json
 import pathlib
+import re
 import tempfile
 import unittest
 import urllib.error
@@ -65,6 +66,23 @@ class SecurityTransport(unittest.TestCase):
                 CHECK.check_viewer_observation(claim,dict(claim,text=prose+'。'),values)
             with self.assertRaisesRegex(ValueError,'Claim/theme/source linkage differs'):
                 CHECK.check_viewer_observation(claim,dict(claim,source_urls=[]),values)
+
+    def test_operator_rows_preserve_probable_denominator_and_compare_prose(self):
+        years = 'Ｒ３ Ｒ４ Ｒ５ Ｒ６ Ｒ７'
+        page8 = years + '\n機械警備業者数は令和７年12月末現在、512業者で、前年より30業者\n減少\n対 象 施 設 数 3,262,011 3,296,399 3,231,699 3,423,470 3,525,422'
+        page9 = years + '\n１業者当たりの対象施設数 5,713 5,939 5,897 6,316 6,886'
+        computed = CHECK.operator_totals(page8,page9)
+        self.assertEqual(computed['operators'],[542,512])
+        self.assertEqual(computed['facilities_per_operator'],[6316,6886])
+        with self.assertRaisesRegex(ValueError,'do not agree'):
+            CHECK.operator_totals(page8,page9.replace('6,886','6,885'))
+        overview = json.loads(re.search(rb'<script id="snapshot-data" type="application/json">(.*?)</script>', (ROOT.parent.parent/'index.html').read_bytes(), re.S)[1])
+        claim = next(row for row in overview['claims'] if row['claim_id']=='theme-4-text')
+        CHECK.check_operator_observation(claim,computed)
+        with self.assertRaisesRegex(ValueError,'Published operator observation differs'):
+            CHECK.check_operator_observation(dict(claim, text=claim['text'].replace('6,886','6,885')),computed)
+        with self.assertRaisesRegex(ValueError,'locator differs'):
+            CHECK.check_operator_observation(dict(claim, source_locators={}),computed)
 
     def fetch_with(self, transport, url=CHECK.LIST):
         with patch.object(urllib.request, 'build_opener', transport.build_opener):

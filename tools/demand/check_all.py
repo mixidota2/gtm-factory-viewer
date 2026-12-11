@@ -24,6 +24,9 @@ def validate(name,child):
   v=child.get('verified')
   if not isinstance(v,dict) or v.get('claim_theme_equal') is not True or v.get('years')!=[2021,2022,2023,2024,2025] or v.get('residential_locations')!=[1711608,1742401,1747413,1847062,1950261] or v.get('growth_2024_to_2025_percent')!='5.6':raise ValueError('Missing or inconsistent verified security observation')
 
+  operators=v.get('operator_year_end')
+  if operators!={'years':[2024,2025],'facilities':[3423470,3525422],'operators':[542,512],'facilities_per_operator':[6316,6886]}:raise ValueError('Missing or inconsistent operator denominator check')
+
 def run(html,out,runner=subprocess.run):
  out.mkdir(parents=True,exist_ok=False)
  report={'status':'running','groups':{},'issues':[],'update_applied':False,'publish_allowed':False}

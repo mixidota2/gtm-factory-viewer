@@ -38,6 +38,36 @@ def fetch(url):
   if len(raw)>16*1024*1024:raise ValueError('Response exceeds size limit')
   return raw,{'http_status':r.status,'final_url':r.url}
 
+def operator_totals(page8, page9):
+ """Match the named year-end rows, retaining the count denominator."""
+ year_row='Ｒ３Ｒ４Ｒ５Ｒ６Ｒ７'
+ if any(year_row not in ''.join(page.split()) for page in (page8,page9)):
+  raise ValueError('Operator table year columns differ')
+ def numbers(pattern, text):
+  match=re.search(pattern,text)
+  if not match:
+   raise ValueError('Operator row missing or changed')
+  return [int(v.replace(',','')) for v in match[1].split()]
+ total=numbers(r'対\s*象\s*施\s*設\s*数[^\S\n]+([0-9, ]+)',page8)
+ averages=numbers(r'１業者当たりの対象施設数[^\S\n]+([0-9, ]+)',page9)
+ match=re.search(r'機械警備業者数は令和７年12月末現在、(\d+)業者で、前年より(\d+)業者\s*(?:（[0-9.]+％）)?減少',page8)
+ if len(total)!=5 or len(averages)!=5 or not match:
+  raise ValueError('Operator table denominators differ')
+ latest, decrease=map(int,match.groups())
+ operators=[latest+decrease,latest]
+ if [round(x/y) for x,y in zip(total[-2:],operators)]!=averages[-2:]:
+  raise ValueError('Operator averages do not agree with totals and denominators')
+ return {'years':[2024,2025],'facilities':total[-2:],'operators':operators,'facilities_per_operator':averages[-2:]}
+
+def check_operator_observation(claim, numbers):
+ text=claim['text'].split('\n\n')[-1]
+ a,b=numbers['facilities']; c,d=numbers['operators']; e,f=numbers['facilities_per_operator']
+ tokens=('2024年末から2025年末',f'{a:,}か所から{b:,}か所',f'業者の数は{c}から{d}',f'{e:,}か所から{f:,}か所','対象施設数を業者数で割る','全国の平均','個々の業者','時間が変わったかは、この数字では分かりません')
+ if not all(token in text for token in tokens):
+  raise ValueError('Published operator observation differs')
+ if 'PDF9頁' not in claim.get('source_locators',{}).get('average_per_provider_2024_2025',''):
+  raise ValueError('Published operator locator differs')
+
 def check_viewer_observation(claim, theme, values):
  text=claim['text'];source=REPORT+'#page=8'
  if text!=theme['text'] or source not in claim['source_urls'] or source not in theme['source_urls']:
@@ -73,7 +103,11 @@ def run(html,out,fetcher=fetch):
    data=json.loads(re.search(rb'<script id="snapshot-data" type="application/json">(.*?)</script>',html.read_bytes(),re.S)[1]);claims=[c for c in data['claims'] if c['claim_id']=='theme-4-text'];themes=[t for t in data['themes'] if t['id']=='4']
    if len(claims)!=1 or len(themes)!=1:raise ValueError('Target not unique')
    rounded=check_viewer_observation(claims[0],themes[0],values)
-   r['verified']={'years':list(range(2021,2026)),'residential_locations':values,'growth_2024_to_2025_percent':rounded,'pdf_page':8,'printed_page':6,'unit':'各年末の機械警備対象施設のうち住宅数（か所）','claim_theme_equal':True,'2019_comparison':'Not reverified here; prior separate republished-report review remains necessary.'}
+   next_text=subprocess.check_output(['pdftotext','-f','9','-l','9','-layout',str(out/'report.pdf'),'-'],text=True,timeout=30)
+   (out/'page9.txt').write_text(next_text)
+   operators=operator_totals(text,next_text)
+   check_operator_observation(claims[0],operators)
+   r['verified']={'years':list(range(2021,2026)),'residential_locations':values,'growth_2024_to_2025_percent':rounded,'pdf_page':8,'printed_page':6,'unit':'各年末の機械警備対象施設のうち住宅数（か所）','claim_theme_equal':True,'operator_year_end':operators,'2019_comparison':'Not reverified here; prior separate republished-report review remains necessary.'}
  except Exception as e:r['issues'].append(str(e))
  r['status']='unchanged_within_checked_list_report_and_saved_viewer' if not r['issues'] else 'review_required_or_failed';save();return 0 if not r['issues'] else 3
 if __name__=='__main__':

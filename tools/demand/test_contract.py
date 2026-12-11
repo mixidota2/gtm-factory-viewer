@@ -1,14 +1,14 @@
 import pathlib,json,tempfile,unittest,subprocess,sys,time
 from unittest.mock import patch
 from check_all import run
-from test_all import details
+from test_all import details,source_name
 class Contract(unittest.TestCase):
  def test_missing_issues_and_inner_failure_rejected(self):
   for mode in ['missing','inner']:
    with tempfile.TemporaryDirectory() as td:
     p=pathlib.Path(td);calls=[]
     def runner(cmd,**kw):
-     name='security' if 'security' in cmd[1] else 'childcare';calls.append(name);o=pathlib.Path(cmd[-1]);o.mkdir();r={'status':'unchanged_within_checked_list_report_and_saved_viewer' if name=='security' else 'unchanged_within_checked_lists_sources_and_saved_viewer','issues':[],'update_applied':False,'publish_allowed':False}
+     name=source_name(cmd);calls.append(name);o=pathlib.Path(cmd[-1]);o.mkdir();r={'status':'unchanged_within_checked_list_report_and_saved_viewer' if name=='security' else 'unchanged_within_checked_lists_sources_and_saved_viewer','issues':[],'update_applied':False,'publish_allowed':False}
      r.update(details(name))
      if name=='childcare':
       r['source_exit_code']=3 if mode=='inner' else 0

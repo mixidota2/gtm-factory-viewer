@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'679834c000858c9f0d0e632fa1ffef1e0741d8c6d071a4d953a2e646d449b93b','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'fe2828d6d482c2d3fbdbe96dd8c1523f6ace58fdafad18a3413ca08440786b29','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -330,7 +330,7 @@ module.exports=function(candidate){
  assert(!guideText.includes('data/demand-archive/'));
  for(const distinction of ['資料の公表日と、資料が数えた期間は別','別の調査で結果を確かめたことにはなりません','掲載アプリがゼロだったとは判断しません'])assert(guideText.includes(distinction),distinction);
  const themes=d.themes, only=id=>themes.find(t=>t.id===id);
- assert.deepEqual(themes.map(t=>t.text.split('\n\n').length),[3,1,1,1,3]);
+ assert.deepEqual(themes.map(t=>t.text.split('\n\n').length),[3,1,1,2,3]);
  const videoParagraph=only('1').text.split('\n\n').at(-1);
  const themeVideoClaim=d.claims.find(c=>c.claim_id==='theme-1-text');
  assert.equal(themeVideoClaim.text.split('\n\n').at(-1),videoParagraph);
@@ -343,6 +343,11 @@ module.exports=function(candidate){
   for(const f of figures)assert(JSON.stringify(t).includes(f),id+' '+f);
  }
  const activeSecurity=only('4');
+ const avgSecurity=activeSecurity.text.split('\n\n').at(-1);
+ assert.equal(security.text,activeSecurity.text);
+ assert.deepEqual([Math.round(3423470/542),Math.round(3525422/512)],[6316,6886]);
+ assert.match(avgSecurity,/全体で3,423,470か所から3,525,422か所.*業者の数は542から512.*6,316か所から6,886か所.*全国の平均.*現場に着くまでの時間が変わったかは、この数字では分かりません/);
+ assert.match(security.source_locators.average_per_provider_2024_2025,/PDF9頁.*1業者当たり/);
  const securityOverview=d.overview.text.split('### 機械警備の対象住宅は増えたが、住宅以外はほぼ横ばい')[1]?.split('\n### ')[0];
  assert(securityOverview,'updated security overview');
  for(const [label,before,after,change] of [
