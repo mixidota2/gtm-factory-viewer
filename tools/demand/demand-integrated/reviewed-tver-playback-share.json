@@ -1,0 +1,40 @@
+{
+  "review_id": "tver-october-television-replay-share-2026-12-11",
+  "prior_paragraph": "TVerによると、全端末での動画再生数は2025年10月の5.4億回から2026年10月の6.35億回へ増えました。インターネットにつないだテレビでの再生は1.79億回から2.2億回へ増えました。同じ人が繰り返し再生した分も含み、見逃し配信だけでなく、生配信や放送中の番組を途中から最初に戻って見る使い方なども数えています。",
+  "paragraph": "TVerの動画再生は、全端末で2025年10月の5.4億回から2026年10月の6.35億回へ増えました。インターネットにつないだテレビでの再生も1.79億回から2.2億回へ増え、全再生に占める割合は公表値から計算すると約33%から約35%に上がりました。どちらの年も、見逃し配信などのオンデマンド配信、放送と同時の配信、放送中の番組を最初に戻って見る追っかけ再生、特別ライブ配信を数えています。同じ人の繰り返し再生も含むため、視聴者がスマートフォンなどからテレビに乗り換えたかは分かりません。",
+  "source_url": "https://digitalpr.jp/r/147819",
+  "rows": {
+    "overview": {
+      "before": "02a914a83fa4ddeecb020be4769cf6573cf328831af5e77e6f22629e951b7a5b",
+      "after": "f22a1fc3fff1d5e4c6473b5a7e4793401a340c43fd00a51171fc73c19e5f4a46"
+    },
+    "theme": {
+      "before": "0a6a8da3883ca09138d8a8116466f024d8675374318574f6e21779c2c40d8da7",
+      "after": "dae2370d3baa3c0ceb7275ce8ab98efda33851cf15040a2b3f8770d40e52161a",
+      "source_urls": [
+        "https://www.soumu.go.jp/main_content/001079136.pdf",
+        "https://prtimes.jp/main/html/rd/p/000000474.000002492.html",
+        "https://prtimes.jp/main/html/rd/p/000000542.000002492.html",
+        "https://digitalpr.jp/r/122240",
+        "https://prtimes.jp/main/html/rd/p/000000546.000002492.html",
+        "https://www.dentsu.co.jp/knowledge/ad_cost/2024/media.html",
+        "https://www.dentsu.co.jp/news/release/2026/0305-011003.html",
+        "https://digitalpr.jp/r/147819"
+      ]
+    },
+    "claim": {
+      "before": "0a6a8da3883ca09138d8a8116466f024d8675374318574f6e21779c2c40d8da7",
+      "after": "dae2370d3baa3c0ceb7275ce8ab98efda33851cf15040a2b3f8770d40e52161a",
+      "source_urls": [
+        "https://www.soumu.go.jp/main_content/001079136.pdf",
+        "https://prtimes.jp/main/html/rd/p/000000474.000002492.html",
+        "https://prtimes.jp/main/html/rd/p/000000542.000002492.html",
+        "https://digitalpr.jp/r/122240",
+        "https://prtimes.jp/main/html/rd/p/000000546.000002492.html",
+        "https://www.dentsu.co.jp/knowledge/ad_cost/2024/media.html",
+        "https://www.dentsu.co.jp/news/release/2026/0305-011003.html",
+        "https://digitalpr.jp/r/147819"
+      ]
+    }
+  }
+}

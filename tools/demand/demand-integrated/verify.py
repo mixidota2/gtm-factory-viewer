@@ -128,6 +128,29 @@ def reviewed_comparison(previous, current, approvals):
  return {'review_id':row['review_id'],'prior_review_id':prior['review_id'],
          'candidate_sha256':row['candidate_sha256'],'source_scope':row['source_scope']}
 
+TVER_PLAYBACK_FILE = pathlib.Path(__file__).with_name('reviewed-tver-playback-share.json')
+
+def reviewed_tver_playback_predecessor(data):
+ value=data['overview'].get('text')
+ if type(value) is not str or not TVER_PLAYBACK_FILE.exists():
+  return None
+ row=json.loads(TVER_PLAYBACK_FILE.read_text())
+ themes=[t for t in data['themes'] if t['id']=='5']
+ claims=[c for c in data['claims'] if c['claim_id']=='theme-5-text']
+ if len(themes)!=1 or len(claims)!=1:
+  return None
+ old={}
+ for name,card in [('overview',data['overview']),('theme',themes[0]),('claim',claims[0])]:
+  expected=row['rows'][name]; text=card.get('text'); paragraph=row['paragraph']
+  if type(text) is not str or digest(text)!=expected['after'] or text.count(paragraph)!=1:
+   return None
+  old[name]=text.replace(paragraph,row['prior_paragraph'],1)
+  if digest(old[name])!=expected['before']:
+   return None
+  if name!='overview' and card.get('source_urls')!=expected['source_urls']:
+   return None
+ return old['overview'],row
+
 VIDEO_OVERVIEW_FILE = pathlib.Path(__file__).with_name('reviewed-video-overview.json')
 
 def reviewed_video_overview_predecessor(current):
@@ -395,7 +418,18 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
   if any(sum(obj.get(key)==value for obj in data[section])!=1 for value in required):
    identities_valid=False;issues.append({'target':section,'reason':'Required related identity missing or duplicated','decision':'Restore required related identities.'})
  previous=select(old);current=select(data);dependencies=[];reviewed_changes=[]
- video_candidate=reviewed_video_overview_predecessor(current)
+ tver_playback=reviewed_tver_playback_predecessor(data)
+ if not tver_playback and TVER_PLAYBACK_FILE.exists():
+  tver_config=json.loads(TVER_PLAYBACK_FILE.read_text())
+  tver_rows=[data['overview']]+[t for t in data['themes'] if t['id']=='5']+[c for c in data['claims'] if c['claim_id']=='theme-5-text']
+  # Historical verification fixtures can still supply the unmodified version.
+  # Any display mixing old and new material must report a failed review.
+  if any(tver_config['source_url'] in card.get('source_urls',[]) or
+         tver_config['paragraph'] in card.get('text','') or
+         '約33%から約35%' in card.get('text','') for card in tver_rows):
+   issues.append({'target':OVERVIEW_POINTER,'reason':'TVer playback paragraph or source differs across reviewed displays','decision':'Restore exact reviewed TVer figures, source links and scope.'})
+ video_input_exact={**current,OVERVIEW_POINTER:tver_playback[0]} if tver_playback else current
+ video_candidate=reviewed_video_overview_predecessor(video_input_exact)
  if video_candidate and not video_overview_matches_related_text(data,video_candidate[1]):
   issues.append({'target':OVERVIEW_POINTER,'reason':'Reviewed video paragraph differs in theme or observation','decision':'Restore both exact reviewed displays.'})
  video_input={**current,OVERVIEW_POINTER:video_candidate[0]} if video_candidate else current
@@ -419,6 +453,7 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
  insurance_review=insurance_candidate[1] if insurance_candidate and security_review else None
  prescription_care_review=prescription_care_candidate[1] if prescription_care_candidate and insurance_review else None
  video_review=video_candidate[1] if video_candidate and prescription_care_review and video_overview_matches_related_text(data,video_candidate[1]) else None
+ tver_playback_review=tver_playback[1] if tver_playback and video_review else None
  comparison_review=reviewed_comparison(previous,current,approvals)
  for pointer in sorted(set(previous)|set(current)):
   equal=pointer in previous and pointer in current and type(previous[pointer]) is type(current[pointer]) and previous[pointer]==current[pointer]
@@ -455,6 +490,9 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
    if video_review:
     dependency['evidence_status']='exact video diary paragraph also checked in theme and observation; no prior checks bypassed'
     dependency['review_id']=video_review['review_id']
+   if tver_playback_review:
+    dependency['evidence_status']='exact TVer playback paragraph in overview, theme and claim; original URLs registered, not refetched by this check'
+    dependency['review_id']=tver_playback_review['review_id']
   coffee_scope=coffee_review if pointer==COFFEE_SCOPE_POINTER else None
   if coffee_scope:
    dependency['evidence_status']='exact coffee line; all other scope bytes match the approved childcare dependency'
@@ -471,7 +509,7 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
    if (not amendment_verified and (market['summary']!=claim['text'] or market['text'].count(claim['text'])!=1)) or ADAPTERS[name].URL not in market['text']:issues.append({'target':stem,'reason':'Article/summary/claim/source linkage mismatch','decision':'Align observation displays and source.'})
   chart=next(c for c in data['charts'] if c['id']=='jp-nursery-ict-halfway');metric_keys=['any_adopt','four_all','contact','entry','planning','cashless'];expected=[float(states['nursery']['metrics'][k]['percent']) for k in metric_keys]
   if [r['value'] for r in chart['rows']]!=expected:issues.append({'target':'nursery chart','reason':'Chart values differ from source','decision':'Review chart rows with original table columns.'})
- report={'status':('registered_childcare_supplements_and_legacy_sources_match' if supplements else 'unchanged_sources_and_exact_reviewed_prose_match' if reviewed_changes else ('unchanged_sources_data_and_html_match' if outside_equal else 'unchanged_sources_data_and_reviewed_html_match')) if not issues else 'editorial_review_required','html_outside_snapshot_unchanged':outside_equal,'html_outside_snapshot_sha256':outside_sha256,'reviewed_renderer':reviewed_shell,'browser_render_verified':False,'source_runs':{k:s.get('status') for k,s in states.items()},'viewer_sha256':hashlib.sha256(raw).hexdigest(),'dependencies':dependencies,'reviewed_prose_changes':reviewed_changes,'registered_childcare_amendments':supplements,'reviewed_tver_overview':tv_review,'reviewed_coffee_overview':coffee_review,'reviewed_rental_overview':rental_review,'reviewed_law_overview':law_review,'reviewed_security_overview':security_review,'reviewed_insurance_overview':insurance_review,'reviewed_prescription_care_overview':prescription_care_review,'reviewed_video_overview':video_review,'reviewed_three_sector_comparison':comparison_review,'issues':issues,'publish_allowed':False,'update_applied':False,'scope':'Static data and exact outside-snapshot HTML comparison to the historical fixture or a specifically reviewed renderer hash only; no actual browser/render result verified. Related-object and keyword dependency inventory is not exhaustive semantic analysis. Exact fixture comparison and registered prose pairs do not newly validate inherited interpretations. Prose approval requires the fixed historical hash, pointer, current hash, string type and preserved numeric/link tokens; it never waives adapters or display linkage. The separately registered TVer subsection is checked only for exact boundaries and bytes; this integration check does not fetch TVer sources. The coffee review is confined to two exact overview passages and one exact scope line, chained to the existing TVer and childcare prose receipts. It does not fetch coffee sources. The rental review restores one verified subsection to its exact predecessor before the coffee and TVer checks; no transport source is fetched here. The law survey receipt restores only one sentence before these earlier checks; it does not refetch the law survey. The three-sector comparison receipt recognizes one exact text and requires its predecessor to pass the historic prose policy. It does not refetch comparison sources or waive the original PDFs.'}
+ report={'status':('registered_childcare_supplements_and_legacy_sources_match' if supplements else 'unchanged_sources_and_exact_reviewed_prose_match' if reviewed_changes else ('unchanged_sources_data_and_html_match' if outside_equal else 'unchanged_sources_data_and_reviewed_html_match')) if not issues else 'editorial_review_required','html_outside_snapshot_unchanged':outside_equal,'html_outside_snapshot_sha256':outside_sha256,'reviewed_renderer':reviewed_shell,'browser_render_verified':False,'source_runs':{k:s.get('status') for k,s in states.items()},'viewer_sha256':hashlib.sha256(raw).hexdigest(),'dependencies':dependencies,'reviewed_prose_changes':reviewed_changes,'registered_childcare_amendments':supplements,'reviewed_tver_overview':tv_review,'reviewed_coffee_overview':coffee_review,'reviewed_rental_overview':rental_review,'reviewed_law_overview':law_review,'reviewed_security_overview':security_review,'reviewed_insurance_overview':insurance_review,'reviewed_prescription_care_overview':prescription_care_review,'reviewed_video_overview':video_review,'reviewed_tver_playback_share':tver_playback_review,'reviewed_three_sector_comparison':comparison_review,'issues':issues,'publish_allowed':False,'update_applied':False,'scope':'Static data and exact outside-snapshot HTML comparison to the historical fixture or a specifically reviewed renderer hash only; no actual browser/render result verified. Related-object and keyword dependency inventory is not exhaustive semantic analysis. Exact fixture comparison and registered prose pairs do not newly validate inherited interpretations. Prose approval requires the fixed historical hash, pointer, current hash, string type and preserved numeric/link tokens; it never waives adapters or display linkage. The separately registered TVer subsection is checked only for exact boundaries and bytes; this integration check does not fetch TVer sources. The coffee review is confined to two exact overview passages and one exact scope line, chained to the existing TVer and childcare prose receipts. It does not fetch coffee sources. The rental review restores one verified subsection to its exact predecessor before the coffee and TVer checks; no transport source is fetched here. The law survey receipt restores only one sentence before these earlier checks; it does not refetch the law survey. The three-sector comparison receipt recognizes one exact text and requires its predecessor to pass the historic prose policy. It does not refetch comparison sources or waive the original PDFs.'}
  (out/'integration.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');return 0 if not issues else 3
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--html',type=pathlib.Path,required=True);p.add_argument('--out',type=pathlib.Path,required=True);p.add_argument('--gakudo-pdf',type=pathlib.Path,required=True);p.add_argument('--nursery-pdf',type=pathlib.Path,required=True);p.add_argument('--closing-pdf',type=pathlib.Path);p.add_argument('--subsidy-pdf',type=pathlib.Path);a=p.parse_args();raise SystemExit(run(a.html,ROOT/'demand-recovered/care-integration/tests/fixtures/historical-index.html',{'gakudo':a.gakudo_pdf,'nursery':a.nursery_pdf},a.out,{k:v for k,v in {'closing':a.closing_pdf,'subsidy':a.subsidy_pdf}.items() if v}))
