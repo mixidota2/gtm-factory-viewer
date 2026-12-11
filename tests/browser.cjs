@@ -734,7 +734,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await waitForArticle(page,data.markets.find(m=>m.id===foodId).title);
    const foodPage=page.locator('#main');
    const foodText=await foodPage.innerText();
-   for(const phrase of ['1,929件','経営者・役員899人','120人（13.3%）','22.0%','120人のうち99.2%','103人のうち89.3%','全国の飲食店のうち何割が導入したかを表すものではありません'])
+   for(const phrase of ['1,929件','経営者・役員899人','120人（13.3%）','22.0%','何らかの効果を感じた人が99.2%','103人のうち89.3%','全国の店舗を数えた値ではない','営業時間外の労働時間が短くなったと答えた人が25.0%','営業時間中の労働時間が短くなったと答えた人が16.7%'])
     assert.ok(foodText.includes(phrase),phrase);
    assert.ok(!foodText.includes('導入済みは9.6%'));
    for(const name of ['syoryokuka-1.pdf#page=7','/20260714','/20240603'])
