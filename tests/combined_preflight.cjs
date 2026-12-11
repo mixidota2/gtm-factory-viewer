@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'917bf535ea2eb178d4f10933a3c453de9ebe59be84460e14e6f90e2ec9bc7b63','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'15ee482162ab97b32c81b707436fa5fd4a65e3899d5658649f2c7d8e235f0b55','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -353,10 +353,11 @@ module.exports=function(candidate){
  const insurance=only('3');
  assert.equal(insurance.title,insurance.label);
  assert(insurance.text.includes('コンビニなどで支払った場合も含みます'));
- assert(insurance.text.includes('1世帯当たり月平均')&&insurance.limits.includes('個々の契約の支払方法'));
+ assert(insurance.text.includes('1世帯当たり月平均')&&insurance.limits.includes('個々の契約の支払方法')&&insurance.text.includes('1,255.7円')&&insurance.text.includes('1,386.4円'));
  assert(insurance.value_hypothesis.includes('同じ世帯の行動を追っていない'));
- assert(d.overview.text.includes('ネットで購入・手続きした保険への支出は増えたが、窓口から移ったかは分からない'));
- assert(d.overview.text.includes('コンビニなどで支払った場合も含みます'));
+ assert(d.overview.text.includes('ネットで手続きした掛け捨て保険への支出は、2026年1〜10月に10.4%増えた'));
+ assert(d.overview.text.includes('2026年の11月と12月はこの集計に入っていない'));
+ assert(d.overview.text.includes('コンビニで支払った掛け捨て保険も含みます'));
  for(const field of ['text','value_hypothesis','limits','judgment_change']){
   const claim=d.claims.find(c=>c.claim_id==='theme-3-'+field);
   assert.equal(claim.text,insurance[field],field);

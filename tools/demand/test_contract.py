@@ -60,7 +60,9 @@ class ReviewedRenderer(unittest.TestCase):
  def previous_security_overview_bytes(self):
   import re
   snap=self.check.snapshot(self.current)
-  prior=self.check.reviewed_security_overview_predecessor({'/overview/text':snap['overview']['text']})
+  insurance=self.check.reviewed_insurance_overview_predecessor({'/overview/text':snap['overview']['text']})
+  self.assertIsNotNone(insurance,'exact insurance reversal required before testing earlier overview reviews')
+  prior=self.check.reviewed_security_overview_predecessor({'/overview/text':insurance[0]})
   self.assertIsNotNone(prior,'exact security reversal required before testing earlier overview reviews')
   snap['overview']['text']=prior[0]
   return re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(snap,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
@@ -90,6 +92,32 @@ class ReviewedRenderer(unittest.TestCase):
    code,report=self.evaluate(self.current)
    self.assertEqual(code,3)
    self.assertIsNone(report['reviewed_security_overview'])
+ def test_insurance_review_is_exact_and_preserves_previous_chain(self):
+  import re
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  self.assertEqual(report['reviewed_insurance_overview']['review_id'],'insurance-monthly-2026-10')
+  self.assertTrue(report['reviewed_security_overview'])
+  self.assertFalse(report['publish_allowed'])
+  candidate=self.check.snapshot(self.current)
+  actual=candidate['overview']['text']
+  for old,new in [('1,386.4円','1,386.5円'),('保険への支出は、2026年','保険への支出は2026年'),('1,247か所減','1,248か所減')]:
+   with self.subTest(changed=old):
+    self.assertIn(old,actual)
+    changed={**candidate,'overview':{**candidate['overview'],'text':actual.replace(old,new,1)}}
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_insurance_overview'])
+  for name in ('gakudo','nursery'):
+   with self.subTest(source=name):
+    code,report=self.evaluate(self.current,source_failure=name)
+    self.assertEqual(code,3)
+    self.assertTrue(any(x['target']==name for x in report['issues']))
+  with patch.object(self.check,'reviewed_security_overview_predecessor',return_value=None):
+   code,report=self.evaluate(self.current)
+   self.assertEqual(code,3)
+   self.assertIsNone(report['reviewed_insurance_overview'])
  def test_historical_and_reviewed_renderer_remain_distinct(self):
   for raw,unchanged,label in [(self.baseline.read_bytes(),True,None),(self.current,False,'travel-cpi-departure-month-2026-12-06')]:
    with self.subTest(unchanged=unchanged):
