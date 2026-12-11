@@ -119,7 +119,7 @@ class ReviewedRenderer(unittest.TestCase):
    self.assertEqual(code,3)
    self.assertIsNone(report['reviewed_insurance_overview'])
  def test_historical_and_reviewed_renderer_remain_distinct(self):
-  for raw,unchanged,label in [(self.baseline.read_bytes(),True,None),(self.current,False,'travel-cpi-departure-month-2026-12-06')]:
+  for raw,unchanged,label in [(self.baseline.read_bytes(),True,None),(self.current,False,'november-electronic-prescription-2026-12-11')]:
    with self.subTest(unchanged=unchanged):
     code,result=self.evaluate(raw);self.assertEqual(code,0);self.assertEqual(result['html_outside_snapshot_unchanged'],unchanged);self.assertEqual(result['reviewed_renderer'],label);self.assertFalse(result['browser_render_verified']);self.assertFalse(result['publish_allowed'])
  def test_exact_tver_subsection_does_not_waive_original_sources(self):
@@ -307,7 +307,7 @@ class ReviewedRenderer(unittest.TestCase):
    self.assertIsNone(report['reviewed_law_overview'])
 
  def test_unknown_style_code_and_label_fail(self):
-  for old,new in [(b'<style>',b'<style>/* changed */'),(b'function inline(text){',b'function inline(text){/* changed */'),('日本の8観測'.encode(),'日本の9観測'.encode()),(b'/historical/research-method.md',b'/historical/research-method-v2.md'),(b'5d9df3ce/20261113_resources_govdashboard_electronic_prescription_table.zip")',b'5d9df3ce/20261113_unknown.zip")')]:
+  for old,new in [(b'<style>',b'<style>/* changed */'),(b'function inline(text){',b'function inline(text){/* changed */'),('日本の8観測'.encode(),'日本の9観測'.encode()),(b'/historical/research-method.md',b'/historical/research-method-v2.md'),(b'ec32bdbc/20261211_resources_govdashboard_electronic_prescription_table.zip")',b'ec32bdbc/20261211_unknown.zip")')]:
    with self.subTest(old=old):
     self.assertIn(old,self.current);code,r=self.evaluate(self.current.replace(old,new,1));self.assertEqual(code,3);self.assertTrue(any(x['target']=='HTML outside snapshot' for x in r['issues']))
  def test_unreviewed_reading_guide_prose_fails(self):
@@ -330,7 +330,7 @@ class ReviewedRenderer(unittest.TestCase):
     else:claim['source_urls'][0]='https://example.invalid/changed.pdf'
    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
    with self.subTest(kind=kind):
-    code,r=self.evaluate(raw);self.assertEqual(code,3);self.assertEqual(r['reviewed_renderer'],'travel-cpi-departure-month-2026-12-06');self.assertTrue(any(x['target'].startswith('/') for x in r['issues']))
+    code,r=self.evaluate(raw);self.assertEqual(code,3);self.assertEqual(r['reviewed_renderer'],'november-electronic-prescription-2026-12-11');self.assertTrue(any(x['target'].startswith('/') for x in r['issues']))
  def test_amended_article_number_and_official_link_are_bound(self):
   import re
   for field,old,new in [('gakudo-number','13,339','14,339'),('nursery-link','20261117_policies_hoiku_250.pdf','replacement.pdf')]:
