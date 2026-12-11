@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'1651581aacfe8d86d16e8fdf407e04136d3a2c2e4723293854627866e00ad5a2','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'e2d4e4cec5a2e51ce300b8bea280ad07f8d3df62f9a139a758093c175359729e','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -205,7 +205,23 @@ module.exports=function(candidate){
  const epEffects=d.claims.find(c=>c.claim_id==='jp-e-prescription-clinic-lag-value_hypothesis');
  assert.deepEqual(epEffects.source_urls.slice(-2),['https://www.mhlw.go.jp/content/12401000/001742903.pdf#page=7','https://www.mhlw.go.jp/content/12401000/001742903.pdf#page=8']);
  const care=d.markets.find(m=>m.id==='jp-care-layers-not-one.md');
- assert(care.text.includes(care.summary));
+ const [careTitle,careLead]=care.text.split('\n\n');
+ assert.equal(careTitle,'# '+care.title);
+ assert.equal(careLead,care.summary);
+ assert.match(careLead,/2024年度も2025年度も68施設.*319から282.*21\.32%から24\.11%.*21施設から29施設.*同じ施設を追った結果か分かりません/);
+ for(const row of [
+   '| 導入して日常的に使っている | 21施設（6.58%） | 29施設（10.28%） |',
+   '| 導入したが日常的には使わない | 47施設（14.73%） | 39施設（13.83%） |',
+   '| 検討したが導入していない | 102施設（31.97%） | 67施設（23.76%） |',
+   '| 関心はあるが検討していない | 124施設（38.87%） | 128施設（45.39%） |',
+   '| 関心がない | 25施設（7.84%） | 19施設（6.74%） |'
+ ])assert.ok(care.text.includes(row),row);
+ assert.equal(21+47,29+39);
+ assert.equal(21+47+102+124+25,319);
+ assert.equal(29+39+67+128+19,282);
+ for (const [n,d,want] of [[68,319,'21.32'],[68,282,'24.11'],[21,319,'6.58'],[29,282,'10.28'],[263,282,'93.26'],[29,68,'42.65']])assert.equal((100*n/d).toFixed(2),want);
+ assert.match(care.text,/93\.26%.*263施設を282施設で割った.*導入済みの68施設.*導入しなかった67施設.*128施設（45\.39%）.*これから購入する施設の割合ではありません/);
+ assert(care.text.includes('R6digital.pdf#page=12'));
  for(const n of ['262／269（97.40%）','29／68（42.65%）','8,899','72.2%','13.2%','53.8%'])assert(care.text.includes(n),n);
  assert(care.text.includes('音声入力だけの効果や、実際に短くなった時間は分かりません'));
  const law=d.markets.find(m=>m.id==='jp-law-firm-ai-rules-lag.md');
