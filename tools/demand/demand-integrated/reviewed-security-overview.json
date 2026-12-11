@@ -1,0 +1,8 @@
+{
+  "review_id": "security-overview-yearend-2026-12-11",
+  "predecessor_sha256": "5fead3522a806d2a7891389e6f413a0da3ef9be7ca4676e5d111290bed7175fa",
+  "candidate_sha256": "5875071b42cdee122c47a208ac9ecda4699f2770c78fcf814b2b95d284a3e7bc",
+  "before": "### 機械警備の対象になっている住宅が増えた\n\n機械警備は、センサーなどで異常を監視するサービスです。警備の対象となった住宅は、2019年末の1,611,522か所から2025年末の1,950,261か所へ約21.0%増えました。2024年末の1,847,062か所と比べると約5.6%増です。警察庁が数えたのは年末に警備の対象だった場所です。世帯数や新規契約数ではなく、損害をどれだけ防げたかや、住む人がどれほど安心できたかも分かりません。\n\n警備業の売上は2021年から2024年にかけて、名目で7.64%、物価調整後の参考値で5.94%増えました。ただし、この間に調査対象の選び方が変わっています。2025年調査では、比較に使う2023年の売上も改定されました。売上をそのまま比べても同じ条件で利用量が増えたとは言えません。保安職の求人には公務の職種も含まれるため、機械警備だけの動きでもありません。\n\n今後は同じ調査条件の売上を比べ、料金、契約・解約、損害や安心に関する結果も確認します。対象住宅の数が増えただけでは、世帯が警備に払う金額も増えたとは判断しません。\n\n出典：\n- https://www.npa.go.jp/publications/statistics/safetylife/reiwa7keibigaikyo.pdf#page=8\n- https://www.stat.go.jp/data/kkj/kekka/pdf/2025gaiyo2.pdf#page=3\n- https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040074060&fileKind=0\n- https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040472220&fileKind=0",
+  "after_sha256": "29793c45ff93f50fbb74b1b1deaf9865864e04f91f17ace069a2a88b89cb09a2",
+  "source": "https://www.npa.go.jp/publications/statistics/safetylife/reiwa7keibigaikyo.pdf#page=8"
+}

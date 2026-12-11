@@ -57,6 +57,39 @@ class ReviewedRenderer(unittest.TestCase):
    supplements={k:p/'unused-supplement.pdf' for k in self.check.SUPPLEMENT.REGISTERED} if supplemental=="verified" else {}
    code=self.check.run(html,self.baseline,{k:p/'unused.pdf' for k in self.check.ADAPTERS},p/'out',supplements)
    return code,json.loads((p/'out/integration.json').read_text())
+ def previous_security_overview_bytes(self):
+  import re
+  snap=self.check.snapshot(self.current)
+  prior=self.check.reviewed_security_overview_predecessor({'/overview/text':snap['overview']['text']})
+  self.assertIsNotNone(prior,'exact security reversal required before testing earlier overview reviews')
+  snap['overview']['text']=prior[0]
+  return re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(snap,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+ def test_security_review_is_exact_and_preserves_previous_chain(self):
+  import re
+  candidate=self.check.snapshot(self.current)
+  actual=candidate['overview']['text']
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  self.assertEqual(report['reviewed_security_overview']['review_id'],'security-overview-yearend-2026-12-11')
+  self.assertTrue(report['reviewed_law_overview'])
+  self.assertFalse(report['publish_allowed'])
+  for name in ('gakudo','nursery'):
+   with self.subTest(source=name):
+    code,report=self.evaluate(self.current,source_failure=name)
+    self.assertEqual(code,3)
+    self.assertTrue(any(x['target']==name for x in report['issues']))
+  for old,new in [('1,247か所減','1,248か所減'),('住宅以外はほぼ横ばい','すべての施設が横ばい'),('に増えました（15.5%増）','に増えました（15.6%増）')]:
+   with self.subTest(changed=old):
+    self.assertEqual(actual.count(old),1)
+    changed={**candidate,'overview':{**candidate['overview'],'text':actual.replace(old,new,1)}}
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_security_overview'])
+  with patch.object(self.check,'reviewed_law_overview_predecessor',return_value=None):
+   code,report=self.evaluate(self.current)
+   self.assertEqual(code,3)
+   self.assertIsNone(report['reviewed_security_overview'])
  def test_historical_and_reviewed_renderer_remain_distinct(self):
   for raw,unchanged,label in [(self.baseline.read_bytes(),True,None),(self.current,False,'travel-cpi-departure-month-2026-12-06')]:
    with self.subTest(unchanged=unchanged):
@@ -91,8 +124,9 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertTrue(any(x['target']=='/overview/text' for x in report['issues']))
 
  def test_tver_review_cannot_rewrite_other_sections_or_change_facts(self):
+  predecessor=self.previous_security_overview_bytes()
   import copy,re
-  baseline=self.check.snapshot(self.current)
+  baseline=self.check.snapshot(predecessor)
   actual=baseline['overview']['text']
   row=json.loads(self.check.TV_SECTION_FILE.read_text())
   heading=row['candidate_heading']
@@ -110,7 +144,7 @@ class ReviewedRenderer(unittest.TestCase):
     self.assertNotEqual(text,actual)
     updated=copy.deepcopy(baseline)
     updated['overview']['text']=text
-    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(updated,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(updated,ensure_ascii=False).encode()+m[2],predecessor,flags=re.S)
     code,report=self.evaluate(raw)
     self.assertEqual(code,3)
     self.assertIsNone(report['reviewed_tver_overview'])
@@ -118,11 +152,12 @@ class ReviewedRenderer(unittest.TestCase):
     self.assertFalse(report['publish_allowed'])
 
  def test_coffee_review_preserves_both_existing_receipts_and_original_sources(self):
+  predecessor=self.previous_security_overview_bytes()
   import copy,re
-  base=self.check.snapshot(self.current)
+  base=self.check.snapshot(predecessor)
   actual=base['overview']['text']
   scope=base['editorial']['scope_text']
-  code,report=self.evaluate(self.current)
+  code,report=self.evaluate(predecessor)
   self.assertEqual(code,0)
   review=report['reviewed_coffee_overview']
   self.assertEqual(review['json_pointers'],['/overview/text','/editorial/scope_text'])
@@ -141,7 +176,7 @@ class ReviewedRenderer(unittest.TestCase):
     self.assertNotEqual(base[group][key],changed)
     next=copy.deepcopy(base)
     next[group][key]=changed
-    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(next,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(next,ensure_ascii=False).encode()+m[2],predecessor,flags=re.S)
     code,report=self.evaluate(raw)
     self.assertEqual(code,3)
     self.assertIsNone(report['reviewed_coffee_overview'])
@@ -149,11 +184,11 @@ class ReviewedRenderer(unittest.TestCase):
   approvals=self.check.load_reviewed_prose(self.check.PROSE_FILE)
   del approvals['/editorial/scope_text']
   with patch.object(self.check,'load_reviewed_prose',return_value=approvals):
-   code,report=self.evaluate(self.current)
+   code,report=self.evaluate(predecessor)
   self.assertEqual(code,3)
   self.assertIsNone(report['reviewed_coffee_overview'])
   with patch.object(self.check,'reviewed_tver_overview',return_value=None):
-   code,report=self.evaluate(self.current)
+   code,report=self.evaluate(predecessor)
   self.assertEqual(code,3)
   self.assertIsNone(report['reviewed_coffee_overview'])
 
@@ -191,9 +226,10 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertTrue(any(x['target']=='/comparison' for x in report['issues']))
 
  def test_rental_review_keeps_existing_sources_and_refuses_subsection_drift(self):
+  predecessor=self.previous_security_overview_bytes()
   import re
-  data=self.check.snapshot(self.current)
-  code,report=self.evaluate(self.current)
+  data=self.check.snapshot(predecessor)
+  code,report=self.evaluate(predecessor)
   self.assertEqual(code,0)
   self.assertEqual(report['reviewed_rental_overview']['review_id'],'rental-travel-household-2026-12-11')
   self.assertTrue(report['reviewed_coffee_overview'])
@@ -203,26 +239,27 @@ class ReviewedRenderer(unittest.TestCase):
    with self.subTest(changed=old):
     raw=data['overview']['text'];self.assertEqual(raw.count(old),1)
     edited={**data,'overview':{**data['overview'],'text':raw.replace(old,new,1)}}
-    html=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(edited,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    html=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(edited,ensure_ascii=False).encode()+m[2],predecessor,flags=re.S)
     code,report=self.evaluate(html)
     self.assertEqual(code,3)
     self.assertIsNone(report['reviewed_rental_overview'])
     self.assertTrue(any(x['target']=='/overview/text' for x in report['issues']))
   for missing in ('gakudo','nursery'):
    with self.subTest(missing=missing):
-    code,report=self.evaluate(self.current,source_failure=missing)
+    code,report=self.evaluate(predecessor,source_failure=missing)
     self.assertEqual(code,3)
     self.assertTrue(any(x['target']==missing for x in report['issues']))
   with patch.object(self.check,'reviewed_coffee_predecessor',return_value=None):
-   code,report=self.evaluate(self.current)
+   code,report=self.evaluate(predecessor)
    self.assertEqual(code,3)
    self.assertIsNone(report['reviewed_rental_overview'])
    self.assertFalse(report['publish_allowed'])
 
  def test_law_overview_review_requires_original_overview_chain(self):
+  predecessor=self.previous_security_overview_bytes()
   import re
-  data=self.check.snapshot(self.current)
-  code,report=self.evaluate(self.current)
+  data=self.check.snapshot(predecessor)
+  code,report=self.evaluate(predecessor)
   self.assertEqual(code,0)
   self.assertEqual(report['reviewed_law_overview']['review_id'],'law-survey-overview-2026-12-11')
   for name in ('rental','coffee','tver'):
@@ -232,12 +269,12 @@ class ReviewedRenderer(unittest.TestCase):
    with self.subTest(changed=old):
     raw=data['overview']['text'];self.assertEqual(raw.count(old),1)
     updated={**data,'overview':{**data['overview'],'text':raw.replace(old,new,1)}}
-    html=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(updated,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    html=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(updated,ensure_ascii=False).encode()+m[2],predecessor,flags=re.S)
     code,report=self.evaluate(html)
     self.assertEqual(code,3)
     self.assertIsNone(report['reviewed_law_overview'])
   with patch.object(self.check,'reviewed_rental_predecessor',return_value=None):
-   code,report=self.evaluate(self.current)
+   code,report=self.evaluate(predecessor)
    self.assertEqual(code,3)
    self.assertIsNone(report['reviewed_law_overview'])
 
