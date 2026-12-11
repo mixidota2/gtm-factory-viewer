@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'fe2828d6d482c2d3fbdbe96dd8c1523f6ace58fdafad18a3413ca08440786b29','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'6cf27b111c3ecb965beb25c4439d9cd4d93cd50b42eaf83166cc1f9c84f97943','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -182,6 +182,15 @@ module.exports=function(candidate){
  assert(changes.every(([before,after,diff])=>before-after===diff));
  assert.equal(changes.slice(0,3).reduce((sum,row)=>sum+row[2],0),changes[3][2]);
  for(const term of ['2時間以内にすること','2時間を超えた運行の割合は分かりません','平均時間を施設ごとに報告','専用ソフトの購入が増えたかはこの調査から分かりません','002011131.pdf#page=2','001854525.pdf#page=3','2,544運行','3時間2分','2024年9月19日〜11月30日','時間の報告を省略できます'])assert(logistics.text.includes(term),term);
+ const logisticsClaim=d.claims.find(c=>c.claim_id==='jp-logistics-wait-report-observation');
+ const designationScope=logisticsClaim.text.split('\n\n').slice(-2).join('\n\n');
+ assert.equal(logistics.text.split(designationScope).length,2);
+ assert.match(designationScope,/8月27日時点.*延べ3,257件.*1,792件.*1,446件.*19件.*重複を除くと2,142事業者.*877件.*56件.*提出数や専用ソフトを買った事業者数ではありません/);
+ assert.match(designationScope,/2026年度に指定を受けた特定荷主.*2027年7月31日までに初回/);
+ assert.deepEqual(logisticsClaim.source_urls.slice(-2),["https://www.mlit.go.jp/seisakutokatsu/freight/content/002048474.pdf#page=6","https://www.mlit.go.jp/seisakutokatsu/freight/content/002047503.pdf#page=4"]);
+ assert.match(logisticsClaim.source_locators.designation_and_first_report,/PDF6頁.*重複除外.*PDF4頁/);
+ assert.equal(1792+1446+19,3257);
+ assert.notEqual(2142,3257);
  const dental=d.markets.find(m=>m.id==='jp-dental-ehr-rececon-gap.md');
  const dentalClaim=d.claims.find(c=>c.claim_id==='jp-dental-ehr-rececon-gap-observation');
  assert.equal(dental.summary,dentalClaim.text);assert(dental.text.includes(dental.summary));
