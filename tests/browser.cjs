@@ -493,10 +493,13 @@ const server = http.createServer(require('./static_server.cjs')(html));
     await page.locator('#card-results a[href="#markets/jp-merihari-consumption.md"]').click();
     await page.waitForFunction(()=>document.querySelector('#main h1')?.textContent.includes('2026年7月'));
     const article=await page.locator('#main').innerText();
-    for(const phrase of ['宿泊業と飲食店が売り上げた金額は別の統計','10月23日公表','718,854','1,833,150','+2.3%','+3.7%','640,093','1,626,706','+11.4%','物価調整前','前月比ではありません','丸めている','全34業種','物価の変化を除いた実質値','全14頁の通読','17.1%増えましたが','勤労者世帯だけでは3.9%減りました','8月はこの表に入れておらず'])assert.ok(article.includes(phrase),phrase);
+    for(const phrase of ['宿泊業と飲食店が売り上げた金額は別の統計','10月23日公表','718,854','1,833,150','+2.3%','+3.7%','640,093','1,626,706','+11.4%','物価調整前','前月比ではありません','丸めている','全34業種','物価の変化を除いた実質値','全ページの通読','17.1%増えましたが','勤労者世帯だけでは3.9%減りました','8月は給食を除く一般外食が0.9%減りました'])assert.ok(article.includes(phrase),phrase);
     assert.equal(await page.locator('#main details.claim-evidence').count(),6);
     assert.equal(await page.locator('#main a[href="https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040497870#page=7"]').count(),1);
     assert.equal(await page.locator('#main a[href="https://www.stat.go.jp/data/mbss/kekka/pdf/m202608.pdf#page=4"]').count(),1);
+    assert.equal(await page.locator('#main a[href="https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040512978#page=7"]').count(),1);
+    assert.ok(article.includes('6,204円／+11.6%')&&article.includes('21,235円／+0.4%'));
+
     assert.ok(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth));
     await page.screenshot({path:'browser-evidence/august-'+viewport.width+'.png',fullPage:true});
     await page.locator('#main').getByText('調査記事の一覧に戻る',{exact:true}).first().click();
