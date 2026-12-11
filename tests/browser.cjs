@@ -96,7 +96,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.deepEqual(await detail.locator('h4').allTextContents().then(xs=>xs.slice(0,3)),['利用者にどう役立つか','この数字だけでは分からないこと','次に確かめること']);
     if(theme.id==='5'){
      const tv=await detail.innerText();
-     for(const phrase of ['5.4億回','6.35億回','1.79億回','2.2億回','5,306万','653億円','645人','79.2%','63.1%','前年同月どうしの比較ではありません'])
+     for(const phrase of ['5.4億回','6.35億回','1.79億回','2.2億回','約33%から約35%','5,306万','653億円','645人','79.2%','63.1%','前年同月どうしの比較ではありません'])
       assert.ok(tv.includes(phrase),phrase);
     }
     const copy=theme.text.split('\n\n');

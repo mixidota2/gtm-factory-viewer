@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'2b20a4f93eacd733469a57b404e30404cd9bd2b4810f522463658d223b7e7416','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'679834c000858c9f0d0e632fa1ffef1e0741d8c6d071a4d953a2e646d449b93b','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -355,7 +355,7 @@ module.exports=function(candidate){
  for(const key of ['text','value_hypothesis','limits','judgment_change'])
   assert.equal(d.claims.find(c=>c.claim_id==='theme-4-'+key)?.text,activeSecurity[key],key);
  const tver=only('5');
- for (const phrase of ['5.4億回','6.35億回','1.79億回','2.2億回','5,306万','653億円','同じ人が繰り返し再生','前年同月どうしの比較ではありません']){
+ for (const phrase of ['5.4億回','6.35億回','1.79億回','2.2億回','5,306万','653億円','同じ人の繰り返し再生','前年同月どうしの比較ではありません']){
   assert((tver.text+tver.limits).includes(phrase),phrase);
   assert(d.overview.text.includes(phrase),phrase);
  }
@@ -364,6 +364,12 @@ module.exports=function(candidate){
   assert.equal(evidence.text,tver[field],field);
  }
  const tvSource=d.claims.find(c=>c.claim_id==='theme-5-text');
+ const tvParagraph=tver.text.split('\n\n')[1];
+ assert.equal(d.overview.text.split(tvParagraph).length,2);
+ assert.match(tvParagraph,/約33%から約35%.*乗り換えたかは分かりません/);
+ assert.equal(tver.source_urls.at(-1),'https://digitalpr.jp/r/147819');
+ assert.deepEqual(tvSource.source_urls,tver.source_urls);
+ assert.deepEqual([Math.round(179/540*100),Math.round(220/635*100)],[33,35]);
  for(const key of ['TVer_2025_oct','TVer_2026_oct','TVer_2025_dec','TVer_app_downloads','Dentsu_2024','Dentsu_2025'])
   assert.ok(tvSource.source_locators[key],key);
  assert.match(tver.value_hypothesis,/645人.*79.2%.*63.1%/);

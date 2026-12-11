@@ -60,7 +60,9 @@ class ReviewedRenderer(unittest.TestCase):
  def previous_security_overview_bytes(self):
   import re
   snap=self.check.snapshot(self.current)
-  video=self.check.reviewed_video_overview_predecessor({'/overview/text':snap['overview']['text']})
+  tver=self.check.reviewed_tver_playback_predecessor(snap)
+  self.assertIsNotNone(tver,'exact TVer playback reversal required')
+  video=self.check.reviewed_video_overview_predecessor({'/overview/text':tver[0]})
   self.assertIsNotNone(video,'exact video overview reversal required')
   updated=self.check.reviewed_prescription_care_predecessor({'/overview/text':video[0]})
   self.assertIsNotNone(updated,'exact current overview reversal required')
@@ -69,6 +71,9 @@ class ReviewedRenderer(unittest.TestCase):
   prior=self.check.reviewed_security_overview_predecessor({'/overview/text':insurance[0]})
   self.assertIsNotNone(prior,'exact security reversal required before testing earlier overview reviews')
   snap['overview']['text']=prior[0]
+  for card in (snap['themes'][4],snap['claims'][80]):
+   card['text']=card['text'].replace(tver[1]['paragraph'],tver[1]['prior_paragraph'],1)
+   card['source_urls'].remove(tver[1]['source_url'])
   return re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(snap,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
  def test_video_overview_requires_all_three_exact_display_paths(self):
   import re
@@ -89,6 +94,25 @@ class ReviewedRenderer(unittest.TestCase):
     self.assertIsNone(report['reviewed_video_overview'])
   code,report=self.evaluate(self.current,source_failure='nursery')
   self.assertEqual(code,3)
+ def test_tver_playback_review_requires_all_displays_and_sources(self):
+  import re
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  self.assertEqual(report['reviewed_tver_playback_share']['review_id'],'tver-october-television-replay-share-2026-12-11')
+  self.assertIsNotNone(report['reviewed_video_overview'])
+  self.assertFalse(report['publish_allowed'])
+  for field,index in (('overview',None),('themes',4),('claims',80)):
+   with self.subTest(field=field,index=index):
+    data=self.check.snapshot(self.current)
+    item=data[field] if index is None else data[field][index]
+    if index is None: item['text']=item['text'].replace('約33%','約34%',1)
+    elif field=='themes': item['text']=item['text'].replace('2.2億回','2.3億回',1)
+    else: item['source_urls'].pop()
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(data,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_tver_playback_share'])
+
  def test_prescription_care_overview_requires_exact_copy_and_prior_sources(self):
   import re
   code,report=self.evaluate(self.current)
