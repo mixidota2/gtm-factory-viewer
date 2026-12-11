@@ -690,9 +690,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await page.goto(base+'#markets/'+constructionId);
    await waitForArticle(page,data.markets.find(m=>m.id===constructionId).title);
    const constructionPage=page.locator('#main');
-   for(const phrase of ['136件の回答のうち62.5%','20.6%','5.9%','32.2%','同じ職場を導入前後で追ったものではありません'])
+   for(const phrase of ['136件（31.9%）','39件（28.7%）','62.5%','20.6%','5.9%','32.2%','実際に契約したかも分かりません','分母は39件','46.2%','28.2%','導入前、62.5%を導入後と見なすことはできません'])
     assert.ok((await constructionPage.innerText()).includes(phrase),phrase);
-   for(const name of ['survey-sekokanridx-03-modified.webp','survey-sekokanridx-04.webp','kinoyoken_rev58_kaisetsu.pdf#page=8'])
+   for(const name of ['survey-sekokanridx-03-modified.webp','survey-sekokanridx-04.webp','kinoyoken_rev58_kaisetsu.pdf#page=8','survey-sekokanriapps-202604-06.webp','survey-sekokanriapps-202604-07.webp'])
     assert.ok(await constructionPage.locator('a[href$="'+name+'"]').count()>0,name);
    assert.deepEqual(errors,[]);
    const foodId='jp-food-store-ops-shortage.md';

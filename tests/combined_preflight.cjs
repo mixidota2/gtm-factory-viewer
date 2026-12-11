@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'fe4aa3bb98ba342fe9fcace31dc974e8517d88e2b77769b7bebfe05d74d54d3e','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'1651581aacfe8d86d16e8fdf407e04136d3a2c2e4723293854627866e00ad5a2','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -64,8 +64,20 @@ module.exports=function(candidate){
  assert.deepEqual(ukStats,{'uk-revenue':{'2024':4.37,'2025':5.17},'uk-viewing':{svod_avod:42},'uk-households':{share_pct:70}});
  assert.match(ukCross.text,/図29では2024年が40分、2025年が42分/);
  assert.equal(d.editorial.representative_of_world,false,'Examples are not a representative world sample');
- const construction=d.claims[16],market=d.markets[4],security=d.claims.find(c=>c.claim_id==='theme-4-text');
- assert.equal(construction.text,market.summary);assert(market.text.includes(construction.text));assert.match(construction.text,/136件の回答のうち62\.5%/);assert.match(construction.text,/同じ職場を導入前後で追ったものではありません/);for(const entry of ['426件のうち136件（31.9%）','68.5% | 62.5%','8.5% | 20.6%','元請けへの提出時に転記した人だけを数えたものではありません','独立した2件の調査として数えていません','kinoyoken_rev58_kaisetsu.pdf#page=14']) assert.ok(market.text.includes(entry),entry);assert(security.source_urls.some(u=>u.endsWith('r5keibigyougaikyou.pdf#page=6')));assert(!JSON.stringify(security).includes('印刷5頁'));
+ const construction=d.claims.find(c=>c.claim_id==='jp-construction-apps-dont-stick-observation');
+ const market=d.markets.find(m=>m.id==='jp-construction-apps-dont-stick.md');
+ const security=d.claims.find(c=>c.claim_id==='theme-4-text');
+ assert.equal(crypto.createHash('sha256').update(construction.text).digest('hex'),'f16d5edeaec6249ba08f8c2eebe0f5bd4a0f0b14ff221284a256ed2efcd65acd');
+ assert.match(construction.text,/136件の回答のうち62\.5%/);
+ assert.match(construction.text,/同じ職場を導入前後で追ったものではありません/);
+ const [constructionTitle,constructionLead]=market.text.split('\n\n');
+ assert.equal(constructionTitle,'# '+market.title);
+ assert.equal(constructionLead,market.summary);
+ assert.match(constructionLead,/426件のうち136件（31\.9%）.*136件のうち.*39件（28\.7%）.*62\.5%.*利用や支払いが以前より増えたことを示す数字ではありません.*実際に契約したかも分かりません/);
+ assert.match(market.text,/39件に理由を尋ねました.*46\.2%.*28\.2%.*分母は39件/);
+ for(const [n,base,want] of [[136,426,'31.9'],[39,136,'28.7'],[18,39,'46.2'],[11,39,'28.2']])assert.equal((100*n/base).toFixed(1),want);
+ for(const entry of ['68.5% | 62.5%','8.5% | 20.6%','元請けへの提出時だけの転記を測った数字ではありません','独立した二つの調査として数えていません','kinoyoken_rev58_kaisetsu.pdf#page=14','survey-sekokanriapps-202604-06.webp','survey-sekokanriapps-202604-07.webp'])assert.ok(market.text.includes(entry),entry);
+ assert(security.source_urls.some(u=>u.endsWith('r5keibigyougaikyou.pdf#page=6')));assert(!JSON.stringify(security).includes('印刷5頁'));
  const food=d.markets.find(m=>m.id==='jp-food-store-ops-shortage.md');
  const foodClaim=d.claims.find(c=>c.claim_id==='jp-food-store-ops-shortage-observation');
  assert(food.text.includes(food.summary));assert(food.summary.includes('899人のうち120人（13.3%）'));
