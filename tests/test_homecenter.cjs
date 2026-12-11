@@ -10,7 +10,7 @@ module.exports=function(candidate){
  assert.equal(m.text,fs.readFileSync(path.join(dir,'README.md'),'utf8'));
  assert.equal(m.text.split('\n')[0],'# '+m.title);
  assert.equal(m.text.split('\n\n')[1],m.summary);
- assert.equal(crypto.createHash('sha256').update(c.text).digest('hex'),'045e365eed0de649c858b154e79347379f040b0eebfedfa43306b3b946ae0bbd');
+ assert.equal(crypto.createHash('sha256').update(c.text).digest('hex'),'98aed5dedef7893832bbe86963e5d5ff10e075eeb0d1636b9f4f2da68b8c8144');
  assert.match(m.summary,/5社とも既存店の客数が前年の同じ月度を下回りました.*ジョイフル本田の客数は2\.0%増え、ほかの4社では減りました/);
  assert.equal(c.kind,'observed_with_stated_scope');
  assert.equal(m.proxy_map,false);
@@ -55,6 +55,15 @@ module.exports=function(candidate){
  assert.deepEqual(receipt.companies['ジョイフル本田'].reported_periods,{
   '2026-10':['2026-09-21','2026-10-20'],'2026-11':['2026-10-21','2026-11-20']
  });
+ const cum=receipt.joyful_honda_cumulative_customer_count;
+ assert.deepEqual(cum.current_period,['2026-06-21','2026-11-20']);
+ assert.deepEqual(cum.source_pages,{consolidated:1,non_consolidated:2});
+ assert.deepEqual(cum.indices,{consolidated_all:'101.7',non_consolidated_all:'98.6',consolidated_existing:'97.7',non_consolidated_existing:'97.7'});
+ assert.deepEqual(Object.values(cum.indices).map(x=>Number((Number(x)-100).toFixed(1))),[1.7,-1.4,-2.3,-2.3]);
+ const paragraph=c.text.split('\n\n').at(-1);
+ assert(allTable.includes(paragraph));
+ assert.match(paragraph,/連結の全店で1\.7%増えました.*単体の全店では1\.4%減り、既存店では連結・単体ともに2\.3%減りました/);
+ assert.match(paragraph,/2026年6月21日から11月20日まで.*期間中の客数の合計を前年同期と比べています.*伸び率の差から新店や株式会社本田だけが増やした客数は求められません/);
  assert.match(receipt.period_label_note,/共通の集計開始日・終了日ではありません/);
  assert.equal(rows.filter(([,r])=>Number(r.same_store[1][0])>0).length,2);
  assert.ok(rows.every(([,r])=>Number(r.same_store[1][1])<0&&Number(r.same_store[1][2])>0));
