@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'057d83ad6b4affa02d52c3574ac3e835a0171829459e7d8f492a83d938e88e38','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'612c2529dc0e4ed5bbe36c8adc2c6680c5340e2485216f3614590dfe02861b7a','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -195,19 +195,25 @@ module.exports=function(candidate){
  assert.match(dental.summary,/説明文は2026年度、図は2027年度/);
  assert.match(dental.text,/説明文と図で公表の年度が異なる/);
  assert(!dental.text.includes('2028年度以降に認証製品の普及・支援を進める計画です'));
- const latestDate='主要記事の内容を更新した日：2026年12月2日（日本時間）';
- assert(html.includes('<p class="meta">'+latestDate+'。電子処方箋の10月分'));
+ const latestDate='主要記事の内容を更新した日：2026年12月11日（日本時間）';
+ assert(html.includes('<p class="meta">'+latestDate+'。電子処方箋の11月分'));
  assert(html.includes("textContent='"+latestDate+' · 文章を見直した日：2026年11月18日'));
  const ep=d.markets.find(m=>m.id==='jp-e-prescription-clinic-lag.md');
  const epChart=d.charts.find(c=>c.memo===ep.id),epClaim=d.claims.find(c=>c.claim_id==='jp-e-prescription-clinic-lag-observation');
  assert(ep.text.includes(ep.summary));
  checkElectronicPrescriptionArticle(ep.text);
- assert.deepEqual(epChart.rows.map(r=>r.value),[92.1,32.8,22.7,13.8]);
+ assert.deepEqual(epChart.rows.map(r=>r.value),[92.3,33.2,23.0,14.0]);
+ assert(epClaim.source_urls.some(u=>u.includes('20261211_resources')));
  assert(epClaim.source_urls.some(u=>u.includes('20261113_resources')));
+ for(const number of ['27,523／83,023','56,140／60,847','1,818／7,903','8,424／60,073'])assert(ep.text.includes(number)&&epClaim.values.includes(number),number);
+ assert.equal(56160-56140,20);
+ assert.equal(60972-60847,125);
+ assert(56160/60972<56140/60847);
+ assert(393451<757769&&757769<800760&&11121529<16373016&&16373016<17172681);
  assert(ep.text.includes('800,760件')&&ep.text.includes('17,172,681件')&&ep.text.includes('全処方箋の件数にはならず'));
- for(const phrase of ['8,954施設（41.6%）','21,517施設','4,611施設（8.5%）','54,183施設','2026年3月以前に運用を始めた施設','10月の対応施設の表とは分母も時期も違います','24,049薬局','13,384薬局','約0.3〜0.4日','医療機関側の導入の効果を含めていません'])assert(ep.text.includes(phrase),phrase);
+ for(const phrase of ['8,954施設（41.6%）','21,517施設','4,611施設（8.5%）','54,183施設','2026年3月以前に運用を始めた施設','11月の対応施設の表とは分母も時期も違います','24,049薬局','13,384薬局','約0.3〜0.4日','医療機関側の導入の効果を含めていません'])assert(ep.text.includes(phrase),phrase);
  assert(epClaim.source_urls.includes('https://www.mhlw.go.jp/content/12401000/001742903.pdf#page=9'));
- assert.match(epClaim.verification.read_scope,/2026年12月2日.*2026年12月8日.*PDF9ページ/);
+ assert.match(epClaim.verification.read_scope,/2026年12月11日.*CSVとXLSX.*PDF9ページ/);
  const epEffects=d.claims.find(c=>c.claim_id==='jp-e-prescription-clinic-lag-value_hypothesis');
  assert.deepEqual(epEffects.source_urls.slice(-2),['https://www.mhlw.go.jp/content/12401000/001742903.pdf#page=7','https://www.mhlw.go.jp/content/12401000/001742903.pdf#page=8']);
  const care=d.markets.find(m=>m.id==='jp-care-layers-not-one.md');
@@ -514,7 +520,7 @@ module.exports=function(candidate){
 
 // Run the same text assertions on the snapshot before starting Chrome.
 function checkElectronicPrescriptionArticle(text) {
-  for (const phrase of ['800,760件','17,172,681件','398,478件','11,353,304件','692,818件','15,294,344件','653,972件','14,102,630件','登録する施設も段階も違います','同じ施設を1年間追った結果ではありません','診療所や薬局がシステムに支払った費用は、この推定では測っていません','全処方箋の件数にはならず','8,954施設（41.6%）','4,611施設（8.5%）','24,049薬局','13,384薬局','約0.3〜0.4日']) {
+  for (const phrase of ['800,760件','17,172,681件','393,451件','11,121,529件','757,769件','16,373,016件','対応施設は10月の56,160から11月に20減りました','60,972から125減った','692,818件','15,294,344件','653,972件','14,102,630件','登録する施設も段階も違います','同じ施設を1年間追った結果ではありません','診療所や薬局がシステムに支払った費用は、この推定では測っていません','全処方箋の件数にはならず','8,954施設（41.6%）','4,611施設（8.5%）','24,049薬局','13,384薬局','約0.3〜0.4日']) {
     assert.ok(text.includes(phrase), phrase);
   }
 }
