@@ -641,6 +641,10 @@ const server = http.createServer(require('./static_server.cjs')(html));
    for(const phrase of ['2時間を超えた運行の割合は分かりません','平均時間を施設ごとに報告','専用ソフトの購入が増えたかはこの調査から分かりません'])
     assert.ok((await logistics.innerText()).includes(phrase),phrase);
    assert.ok(await logistics.locator('a[href$="/002011131.pdf"]').count()>0);
+   for(const phrase of ['重複を除くと2,142事業者','2027年7月31日までに初回','提出数や専用ソフトを買った事業者数ではありません'])
+    assert.ok((await logistics.innerText()).includes(phrase),phrase);
+   for(const url of ["https://www.mlit.go.jp/seisakutokatsu/freight/content/002048474.pdf#page=6","https://www.mlit.go.jp/seisakutokatsu/freight/content/002047503.pdf#page=4"])
+    assert.equal(await logistics.locator('article > ul a[href="'+url+'"]').count(),1);
    const fastId='jp-fastfood-customer-count.md';
    await page.goto(base+'#markets/'+fastId);
    await waitForArticle(page,data.markets.find(m=>m.id===fastId).title);
