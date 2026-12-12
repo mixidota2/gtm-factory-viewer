@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'66af53ca0d179cc857a5c275f5d505cdaa3a2372fc047a2d865af7c99a126c1c','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'2f2f2c05b110834bceacc9fc74ecfd516b1f3e701818a07fedd7f6ba4b09c081','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -488,6 +488,16 @@ module.exports=function(candidate){
  ]) assert(securityOverview.includes('| '+label+' | '+before+'か所 | '+after+'か所 | '+change+' |'),label);
  assert(securityOverview.includes('店舗だけで警備の対象が増えたかは分かりません'));
  assert(activeSecurity.text.includes('店舗だけの増減は分かりません'));
+ assert.match(activeSecurity.text,/全施設から住宅を引いた「住宅以外」は1,247か所減りました/);
+ assert.equal((3525422-1950261)-(3423470-1847062),-1247);
+ assert.match(activeSecurity.limits,/物価調整前は7[.]64%増.*以前の集計で物価を調整した参考値は5[.]94%増.*調査に使う事業所の一覧が変わった/);
+ assert.equal(((3106552/2886096-1)*100).toFixed(2),'7.64');
+ assert.match(activeSecurity.judgment_change,/同じ地域とサービス.*新たに契約した件数、解約した件数/);
+ for(const key of ['text','value_hypothesis','limits','judgment_change']){
+  const c=d.claims.find(c=>c.claim_id==='theme-4-'+key);
+  assert.deepEqual(c.source_urls,activeSecurity.source_urls);
+  assert(c.source_urls.some(u=>u.endsWith('reiwa7keibigaikyo.pdf#page=9')));
+ }
  for(const key of ['text','value_hypothesis','limits','judgment_change'])
   assert.equal(d.claims.find(c=>c.claim_id==='theme-4-'+key)?.text,activeSecurity[key],key);
  const tver=only('5');

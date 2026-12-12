@@ -112,6 +112,11 @@ const server = http.createServer(require('./static_server.cjs')(html));
      for(const phrase of ['全国の二人以上の世帯全体の平均','1,255.7円から2026年の同じ期間の1,386.4円','コンビニなどで支払った場合も含みます','金額を割ってもネットで手続きした割合にはなりません','手続きが完了した契約を分母'])
       assert.ok(insurance.includes(phrase),phrase);
     }
+    if(theme.id==='4'){
+     const security=await detail.innerText();
+     for(const phrase of ['住宅は103,199か所増えました','「住宅以外」は1,247か所減りました','世帯数や新規契約数ではありません','6,316か所から6,886か所','以前の集計で物価を調整した参考値','新たに契約した件数、解約した件数'])
+      assert.ok(security.includes(phrase),phrase);
+    }
     if(theme.id==='5'){
      const tv=await detail.innerText();
      for(const phrase of ['全再生に占めるテレビの割合は約33%から約35%','約4,100万回（約43%）','約5,400万回はテレビ以外','人を1人ずつ数えた結果ではありません','同じ月にテレビで見た人が他の端末でも見ているか'])

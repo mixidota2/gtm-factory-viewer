@@ -456,6 +456,44 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertEqual(code,3)
   self.assertTrue(any(x['target']=='nursery' for x in report['issues']))
 
+ def test_security_theme_4_bundle_requires_exact_theme_and_all_four_claims(self):
+  import copy,re
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  tver=report['reviewed_tver_playback_share']
+  self.assertEqual(tver['security_theme_4_review_id'],'security-theme-4-locations-operators-and-sales-2026-12-13')
+  self.assertIsNotNone(tver['insurance_theme_3_review_id'])
+  self.assertIsNotNone(report['reviewed_video_overview']['social_theme_1_review_id'])
+  self.assertFalse(report['publish_allowed'])
+  bundle=json.loads(self.check.SECURITY_THEME_4_FILE.read_text())['rows']
+  original=self.check.snapshot(self.current)
+  restored=self.check.reviewed_security_theme_4_predecessor(original)
+  self.assertEqual({name:pair['before'] for name,pair in bundle.items()},restored['before'])
+  legacy=copy.deepcopy(original)
+  legacy['themes'][3]=restored['before']['4']
+  for i,card in enumerate(legacy['claims']):
+   if card['claim_id'] in self.check.SECURITY_THEME_4_CLAIMS:
+    legacy['claims'][i]=restored['before'][card['claim_id']]
+  self.assertIsNone(self.check.reviewed_security_theme_4_predecessor(legacy)['review_id'])
+  raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(legacy,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+  self.assertEqual(self.evaluate(raw)[0],0)
+  for key,field in [('4','title'),('4','classification'),('theme-4-text','text'),
+                    ('theme-4-limits','source_urls'),('theme-4-value_hypothesis','verification'),
+                    ('theme-4-judgment_change','text')]:
+   with self.subTest(key=key,field=field):
+    changed=copy.deepcopy(original)
+    obj=(changed['themes'][3] if key=='4' else next(c for c in changed['claims'] if c['claim_id']==key))
+    self.assertNotEqual(obj[field],bundle[key]['before'][field])
+    obj[field]=bundle[key]['before'][field]
+    self.assertIsNone(self.check.reviewed_security_theme_4_predecessor(changed))
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertTrue(any(x['target']=='/themes/4' for x in report['issues']))
+  code,report=self.evaluate(self.current,source_failure='nursery')
+  self.assertEqual(code,3)
+  self.assertTrue(any(x['target']=='nursery' for x in report['issues']))
+
  def test_tver_theme_5_bundle_requires_exact_theme_and_all_four_claims(self):
   import copy,re
   code,report=self.evaluate(self.current)

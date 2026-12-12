@@ -420,6 +420,33 @@ def reviewed_insurance_theme_3_predecessor(data):
   return {'review_id':None,'before':actual}
  return None
 
+SECURITY_THEME_4_FILE = pathlib.Path(__file__).with_name('reviewed-security-theme-4.json')
+SECURITY_THEME_4_CLAIMS = {'theme-4-text','theme-4-value_hypothesis','theme-4-limits','theme-4-judgment_change'}
+
+def reviewed_security_theme_4_predecessor(data):
+ # Keep an exact five-object current and historical bundle; mixed fields are not an approved edit.
+ if not SECURITY_THEME_4_FILE.exists():
+  return None
+ row=json.loads(SECURITY_THEME_4_FILE.read_text())
+ if set(row)!={'review_id','rows'} or set(row['rows'])!=({'4'}|SECURITY_THEME_4_CLAIMS):
+  return None
+ themes=[t for t in data['themes'] if t['id']=='4']
+ claims=[c for c in data['claims'] if c['claim_id'] in SECURITY_THEME_4_CLAIMS]
+ if len(themes)!=1 or len(claims)!=4 or {c['claim_id'] for c in claims}!=SECURITY_THEME_4_CLAIMS:
+  return None
+ actual={'4':themes[0],**{c['claim_id']:c for c in claims}}
+ rows=row['rows']
+ for name,pair in rows.items():
+  if (set(pair)!={'before','before_sha256','after_sha256'} or type(pair['before']) is not dict
+      or pair['before'].get('id' if name=='4' else 'claim_id')!=name or digest(pair['before'])!=pair['before_sha256']):
+   return None
+ hashes={name:digest(value) for name,value in actual.items()}
+ if all(hashes[name]==pair['after_sha256'] for name,pair in rows.items()):
+  return {'review_id':row['review_id'],'before':{name:pair['before'] for name,pair in rows.items()}}
+ if all(hashes[name]==pair['before_sha256'] for name,pair in rows.items()):
+  return {'review_id':None,'before':actual}
+ return None
+
 PRESCRIPTION_CARE_OVERVIEW_FILE = pathlib.Path(__file__).with_name('reviewed-prescription-care-overview.json')
 
 def reviewed_prescription_care_predecessor(current):
@@ -711,6 +738,13 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
    issues.append({'target':'/themes/3','reason':'Insurance theme and evidence do not match either exact five-object revision','decision':'Restore the registered theme and its four matching cards.'})
   elif insurance_theme_3['review_id']:
    tver_playback_review={**tver_playback_review,'insurance_theme_3_review_id':insurance_theme_3['review_id']}
+ # This modern theme bundle does not alter the canonical overview or older reviewed displays.
+ if tver_playback_review and SECURITY_THEME_4_FILE.exists():
+  security_theme_4=reviewed_security_theme_4_predecessor(data)
+  if security_theme_4 is None:
+   issues.append({'target':'/themes/4','reason':'Security theme and evidence do not match either exact five-object revision','decision':'Restore the registered theme and its four matching cards.'})
+  elif security_theme_4['review_id']:
+   tver_playback_review={**tver_playback_review,'security_theme_4_review_id':security_theme_4['review_id']}
  comparison_review=reviewed_comparison(previous,current,approvals)
  for pointer in sorted(set(previous)|set(current)):
   equal=pointer in previous and pointer in current and type(previous[pointer]) is type(current[pointer]) and previous[pointer]==current[pointer]
