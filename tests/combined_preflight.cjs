@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'13b315a3cbbc02bc3ca027b5073454326d7d2fe3385ea0881fd7a2615b6d47d2','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'66af53ca0d179cc857a5c275f5d505cdaa3a2372fc047a2d865af7c99a126c1c','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -546,7 +546,16 @@ module.exports=function(candidate){
  assert.equal(insurance.title,insurance.label);
  assert(insurance.text.includes('コンビニなどで支払った場合も含みます'));
  assert(insurance.text.includes('1世帯当たり月平均')&&insurance.limits.includes('個々の契約の支払方法')&&insurance.text.includes('1,255.7円')&&insurance.text.includes('1,386.4円'));
- assert(insurance.value_hypothesis.includes('同じ世帯の行動を追っていない'));
+ assert(insurance.value_hypothesis.includes('窓口からネットに切り替えた世帯の数'));
+ assert.match(insurance.text,/支払った世帯だけの平均ではなく.*全国の二人以上の世帯全体/);
+ assert.match(insurance.text,/10月だけでは前年の1,240円から1,361円/);
+ assert.match(insurance.limits,/金額を割ってもネットで手続きした割合にはなりません/);
+ assert.match(insurance.judgment_change,/新規契約と更新を分けます.*手続きが完了した契約を分母/);
+ const insuranceMonths=[[1187, 1215, 1387, 1274, 1252, 1206, 1227, 1271, 1298, 1240], [1262, 1316, 1428, 1603, 1381, 1457, 1370, 1390, 1296, 1361]];
+ const insuranceMeans=insuranceMonths.map(ms=>ms.reduce((a,b)=>a+b,0)/10);
+ assert.deepEqual(insuranceMeans,[1255.7,1386.4]);
+ assert.equal(((insuranceMeans[1]/insuranceMeans[0]-1)*100).toFixed(1),'10.4');
+ assert.deepEqual(insuranceMonths.map(ms=>ms.at(-1)),[1240,1361]);
  assert(d.overview.text.includes('ネットで手続きした掛け捨て保険への支出は、2026年1〜10月に10.4%増えた'));
  assert(d.overview.text.includes('2026年の11月と12月はこの集計に入っていない'));
  assert(d.overview.text.includes('コンビニで支払った掛け捨て保険も含みます'));
@@ -554,7 +563,8 @@ module.exports=function(candidate){
   const claim=d.claims.find(c=>c.claim_id==='theme-3-'+field);
   assert.equal(claim.text,insurance[field],field);
   assert(!/ネットで(?:払|支払)/u.test(claim.text),field);
-  assert.equal(claim.verification.checked_this_pass,field==='text');
+  assert.equal(claim.verification.checked_this_pass,true);
+  assert.deepEqual(claim.source_urls,insurance.source_urls);
   if(field==='text'){
    for(const year of ['2019','2025'])assert(claim.source_urls.includes('https://www.stat.go.jp/data/joukyou/'+year+'ar/gaikyou/pdf/gk01.pdf#page=2'));
    assert(claim.verification.unread.includes('公式の保険合計ではありません'));

@@ -418,6 +418,44 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertEqual(code,3)
   self.assertTrue(any(x['target']=='nursery' for x in report['issues']))
 
+ def test_insurance_theme_3_bundle_requires_exact_theme_and_all_four_claims(self):
+  import copy,re
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  tver=report['reviewed_tver_playback_share']
+  self.assertEqual(tver['insurance_theme_3_review_id'],'insurance-theme-3-handling-versus-payment-2026-12-13')
+  self.assertIsNotNone(tver['care_theme_2_review_id'])
+  self.assertIsNotNone(report['reviewed_video_overview']['social_theme_1_review_id'])
+  self.assertFalse(report['publish_allowed'])
+  bundle=json.loads(self.check.INSURANCE_THEME_3_FILE.read_text())['rows']
+  original=self.check.snapshot(self.current)
+  restored=self.check.reviewed_insurance_theme_3_predecessor(original)
+  self.assertEqual({name:pair['before'] for name,pair in bundle.items()},restored['before'])
+  legacy=copy.deepcopy(original)
+  legacy['themes'][2]=restored['before']['3']
+  for i,card in enumerate(legacy['claims']):
+   if card['claim_id'] in self.check.INSURANCE_THEME_3_CLAIMS:
+    legacy['claims'][i]=restored['before'][card['claim_id']]
+  self.assertIsNone(self.check.reviewed_insurance_theme_3_predecessor(legacy)['review_id'])
+  raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(legacy,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+  self.assertEqual(self.evaluate(raw)[0],0)
+  for key,field in [('3','title'),('3','classification'),('theme-3-text','text'),
+                    ('theme-3-limits','source_urls'),('theme-3-value_hypothesis','verification'),
+                    ('theme-3-judgment_change','text')]:
+   with self.subTest(key=key,field=field):
+    changed=copy.deepcopy(original)
+    obj=(changed['themes'][2] if key=='3' else next(c for c in changed['claims'] if c['claim_id']==key))
+    self.assertNotEqual(obj[field],bundle[key]['before'][field])
+    obj[field]=bundle[key]['before'][field]
+    self.assertIsNone(self.check.reviewed_insurance_theme_3_predecessor(changed))
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertTrue(any(x['target']=='/themes/3' for x in report['issues']))
+  code,report=self.evaluate(self.current,source_failure='nursery')
+  self.assertEqual(code,3)
+  self.assertTrue(any(x['target']=='nursery' for x in report['issues']))
+
  def test_tver_theme_5_bundle_requires_exact_theme_and_all_four_claims(self):
   import copy,re
   code,report=self.evaluate(self.current)
