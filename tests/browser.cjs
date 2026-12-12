@@ -83,6 +83,8 @@ const server = http.createServer(require('./static_server.cjs')(html));
    const overviewPanel=page.locator('#overview');
    await overviewPanel.locator('summary').click();
    const overviewText=await overviewPanel.innerText();
+   for(const phrase of ['約3.61億回','約4.15億回','約4,100万回で約43%','この二つの割合の分母は645人'])
+    assert.ok(overviewText.includes(phrase),phrase);
    const overviewVideo=overviewPanel.locator('p').filter({hasText:'スマホや携帯電話で動画投稿・共有サイトを見た日だけを数えると'});
    assert.equal(await overviewVideo.count(),1);
    assert.match(await overviewVideo.innerText(),/32[.]31%から31[.]86%に下がりました.*35[.]96分から38[.]32分に延びました/);
