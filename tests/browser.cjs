@@ -797,7 +797,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    const lawPage=page.locator('#main');
    await waitForArticle(page,data.markets.find(m=>m.id==='jp-law-firm-ai-rules-lag.md').title);
    const lawText=await lawPage.innerText();
-   for(const phrase of ['有効回答は223件','221件','148件','14件（24.6%）','1件（1.1%）','121件（78.1%）','どちらが先だったかは分かりません','1件÷68件で1.5%','需要地図の再計算'])assert(lawText.includes(phrase),phrase);
+   for(const phrase of ['有効回答は223件','221件','148件','14件（24.6%）','1件（1.1%）','121件（78.1%）','どちらが先だったかは分かりません','1件÷68件で1.5%','需要地図の再計算','23.7〜27.1%','1.0〜6.3%','全国での割合がこの範囲に入るという意味ではありません'])assert(lawText.includes(phrase),phrase);
    const lawTable=lawPage.getByRole('table').filter({hasText:'研修やガイドラインへの回答'});
    assert.equal(await lawTable.getByRole('row').count(),6);
    assert((await lawTable.innerText()).includes('148件'));
