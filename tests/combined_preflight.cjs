@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'158fe422729448d5e55d03d7ab77ae3b4c5b615f37f74e62250449904fad8216','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'040561eaa1cc8923f9a238868adebf8abe4ed59ea48b90c18b629611b3b1129c','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -589,7 +589,9 @@ module.exports=function(candidate){
  for(const fact of ['25.09%','5.3%','61.3%','42分','70%','6.51時間'])assert(use.body.includes(fact),fact);
  for(const fact of ['214,276.28','268,041.79','19.80%','15.62時間','9.11時間','図28','図29','対する有効ライセンス数の割合','家庭外での視聴','正確な差や増加率は求めません','個々のライセンスから集計し直したわけではありません'])assert(use.text.includes(fact),fact);
  assert.equal(new Set([...use.text.matchAll(/https:\/\/[^)\s]+/g)].map(m=>m[0])).size,7);
- assert.equal(use.observations.length,5);
+ assert.deepEqual(use.observations,['in-upi-rolling','jp-care-license','jp-care-time','uk-viewing','uk-households']);
+ assert.equal(use.text,`# ${use.title}\n\n${use.entry}\n\n${use.body}\n\n## 根拠と確認範囲\n${use.text.split('\n## 根拠と確認範囲\n')[1]}`);
+ for(const condition of ['全国で実際にデータを送受信した事業所の割合ではありません','見なかった人も平均に入れる','無料で試した世帯','印刷・郵送などの作業時間は、この差に含みません','導入しなかった事業所とは比べていない'])assert(use.body.includes(condition),condition);
  const felt=d.editorial.cross_industry_entries.find(e=>e.id==='felt-value');
  const observation=id=>d.editorial.observations.find(o=>o.id===id);
  assert.equal(felt.entry,felt.text.split('\n\n')[1]);
