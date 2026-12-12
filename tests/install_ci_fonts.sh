@@ -37,7 +37,7 @@ update_indexes() {
   sudo timeout --signal=TERM --kill-after=10s 90s apt-get "${apt_options[@]}" update
 }
 download_font() {
-  sudo timeout --signal=TERM --kill-after=10s 150s apt-get "${apt_options[@]}" --download-only --reinstall --no-install-recommends -y "$font_version"
+  sudo timeout --signal=TERM --kill-after=10s 150s apt-get "${apt_options[@]}" --download-only --reinstall --no-install-recommends -y install "$font_version"
 }
 use_snapshot() {
   # Use separate indexes and a fresh archive directory, never the partial

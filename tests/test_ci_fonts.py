@@ -28,6 +28,7 @@ if phase=='update' and os.environ.get('FONT_TEST_PRIMARY_TIMEOUT')=='1':
         sys.exit(124)
 if os.environ.get('FONT_TEST_FAIL')==phase: sys.exit(42)
 if phase=='download':
+    assert args[-2]=='install', 'apt-get requires an install command before the package'
     archive=next(x.split('=',1)[1] for x in args if x.startswith('Dir::Cache::archives='))
     partial=pathlib.Path(archive,'partial','fonts-noto-cjk_test.deb')
     if archive.endswith('/archives-primary') and os.environ.get('FONT_TEST_DOWNLOAD_TIMEOUT')=='1':
