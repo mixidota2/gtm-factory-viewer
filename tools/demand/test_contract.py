@@ -71,6 +71,13 @@ class ReviewedRenderer(unittest.TestCase):
   prior=self.check.reviewed_security_overview_predecessor({'/overview/text':insurance[0]})
   self.assertIsNotNone(prior,'exact security reversal required before testing earlier overview reviews')
   snap['overview']['text']=prior[0]
+  # The historical fixture must remove the newer five-object theme revision
+  # before restoring the older TVer paragraph and source URL.
+  theme_receipt=json.loads(self.check.TVER_THEME_5_FILE.read_text())['rows']
+  snap['themes'][4]=theme_receipt['5']['before']
+  for i,card in enumerate(snap['claims']):
+   if card['claim_id'] in self.check.TVER_THEME_5_CLAIMS:
+    snap['claims'][i]=theme_receipt[card['claim_id']]['before']
   for card in (snap['themes'][4],snap['claims'][80]):
    card['text']=card['text'].replace(tver[1]['paragraph'],tver[1]['prior_paragraph'],1)
    card['source_urls'].remove(tver[1]['source_url'])
@@ -369,6 +376,34 @@ class ReviewedRenderer(unittest.TestCase):
     code,report=self.evaluate(raw)
     self.assertEqual(code,3)
     self.assertIsNone(report['reviewed_video_overview'])
+  code,report=self.evaluate(self.current,source_failure='nursery')
+  self.assertEqual(code,3)
+  self.assertTrue(any(x['target']=='nursery' for x in report['issues']))
+
+ def test_tver_theme_5_bundle_requires_exact_theme_and_all_four_claims(self):
+  import copy,re
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  tver=report['reviewed_tver_playback_share']
+  self.assertEqual(tver['tver_theme_5_review_id'],'tver-theme-5-reach-replays-and-ads-2026-12-13')
+  self.assertIsNotNone(tver['tver_devices'])
+  self.assertIsNotNone(report['reviewed_video_overview']['social_theme_1_review_id'])
+  self.assertFalse(report['publish_allowed'])
+  bundle=json.loads(self.check.TVER_THEME_5_FILE.read_text())['rows']
+  data=self.check.snapshot(self.current)
+  for key,field in [('5','title'),('5','classification'),('theme-5-text','text'),
+                    ('theme-5-limits','source_urls'),('theme-5-value_hypothesis','verification'),
+                    ('theme-5-judgment_change','text')]:
+   with self.subTest(key=key,field=field):
+    changed=copy.deepcopy(data)
+    obj=(changed['themes'][4] if key=='5' else next(c for c in changed['claims'] if c['claim_id']==key))
+    self.assertNotEqual(obj[field],bundle[key]['before'][field])
+    obj[field]=bundle[key]['before'][field]
+    self.assertIsNone(self.check.reviewed_tver_theme_5_predecessor(changed))
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_tver_playback_share'])
   code,report=self.evaluate(self.current,source_failure='nursery')
   self.assertEqual(code,3)
   self.assertTrue(any(x['target']=='nursery' for x in report['issues']))

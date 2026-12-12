@@ -221,6 +221,33 @@ def reviewed_tver_overview_devices_predecessor(value):
   return None
  return prior,{k:row[k] for k in ('review_id','candidate_sha256','predecessor_sha256','source_scope','sources')}
 
+TVER_THEME_5_FILE = pathlib.Path(__file__).with_name('reviewed-tver-theme-5.json')
+TVER_THEME_5_CLAIMS = {'theme-5-text','theme-5-value_hypothesis','theme-5-limits','theme-5-judgment_change'}
+
+def reviewed_tver_theme_5_predecessor(data):
+ # Select only the exact reviewed bundle or its exact predecessor; reject mixed copies.
+ if not TVER_THEME_5_FILE.exists():
+  return None
+ row=json.loads(TVER_THEME_5_FILE.read_text())
+ if set(row)!={'review_id','rows'} or set(row['rows'])!=({'5'}|TVER_THEME_5_CLAIMS):
+  return None
+ themes=[t for t in data['themes'] if t['id']=='5']
+ claims=[c for c in data['claims'] if c['claim_id'] in TVER_THEME_5_CLAIMS]
+ if len(themes)!=1 or len(claims)!=4 or {c['claim_id'] for c in claims}!=TVER_THEME_5_CLAIMS:
+  return None
+ actual={'5':themes[0],**{c['claim_id']:c for c in claims}}
+ rows=row['rows']
+ for name,pair in rows.items():
+  if (set(pair)!={'before','before_sha256','after_sha256'} or type(pair['before']) is not dict
+      or pair['before'].get('id' if name=='5' else 'claim_id')!=name or digest(pair['before'])!=pair['before_sha256']):
+   return None
+ hashes={name:digest(value) for name,value in actual.items()}
+ if all(hashes[name]==pair['after_sha256'] for name,pair in rows.items()):
+  return rows['5']['before'],rows['theme-5-text']['before'],row['review_id']
+ if all(hashes[name]==pair['before_sha256'] for name,pair in rows.items()):
+  return themes[0],actual['theme-5-text'],None
+ return None
+
 TVER_PLAYBACK_FILE = pathlib.Path(__file__).with_name('reviewed-tver-playback-share.json')
 
 def reviewed_tver_playback_predecessor(data):
@@ -243,8 +270,15 @@ def reviewed_tver_playback_predecessor(data):
  if type(value) is not str or not TVER_PLAYBACK_FILE.exists():
   return None
  row=json.loads(TVER_PLAYBACK_FILE.read_text())
- themes=[t for t in data['themes'] if t['id']=='5']
- claims=[c for c in data['claims'] if c['claim_id']=='theme-5-text']
+ theme_5=None
+ if TVER_THEME_5_FILE.exists():
+  theme_5=reviewed_tver_theme_5_predecessor(data)
+  if theme_5 is None:
+   return None
+  themes,claims=[theme_5[0]],[theme_5[1]]
+ else:
+  themes=[t for t in data['themes'] if t['id']=='5']
+  claims=[c for c in data['claims'] if c['claim_id']=='theme-5-text']
  if len(themes)!=1 or len(claims)!=1:
   return None
  old={}
@@ -265,6 +299,8 @@ def reviewed_tver_playback_predecessor(data):
   row={**row,'social_age':social_age[1]}
  if devices:
   row={**row,'tver_devices':devices[1]}
+ if theme_5 and theme_5[2]:
+  row={**row,'tver_theme_5_review_id':theme_5[2]}
  return old['overview'],row
 
 VIDEO_OVERVIEW_FILE = pathlib.Path(__file__).with_name('reviewed-video-overview.json')
