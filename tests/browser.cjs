@@ -752,7 +752,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    for(const name of ['001748251.pdf#page=14','001748251.pdf#page=36','001748251.pdf#page=42','0000194708_00971.html','001748290.pdf#page=6','001748290.pdf#page=15','001748290.pdf#page=16','001777864.pdf#page=5'])
     assert.ok(await dentalPage.locator('a[href$="'+name+'"]').count()>0,name);
    for(const [slug,phrases,link] of [
-    ['jp-gakudo-ict-halfway.md',['13,339か所（51.4%）','25,928か所','1年間の伸びとはみなしません','1,004','30.5%','オンラインで申し込んだ割合には使えません'],'80.pdf#page=28'],
+    ['jp-gakudo-ict-halfway.md',['13,339か所（51.4%）','25,928か所','1年間の伸びとはみなしません','1,004','30.5%','オンラインで申し込んだ割合には使えません','4,255事業所（50.6%）','1,680事業所（20.0%）','システムを入れていない事業所だけの割合ではありません'],'80.pdf#page=28'],
     ['jp-nursery-ict-halfway.md',['16,709施設','1,305施設','82.7%','会計・勤怠記録','238施設','21〜30分','全施設の平均でも、職員1人当たりの実測値でもありません','41.8%','17.2%','未回答'],'250.pdf#page=1'],
    ]){
     await page.goto(base+'#markets/'+slug);
