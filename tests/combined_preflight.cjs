@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'e38eb5508c177ba546fc6691298515f1213773d59ebd6ee8ee139280c09165ac','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'13b315a3cbbc02bc3ca027b5073454326d7d2fe3385ea0881fd7a2615b6d47d2','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -528,6 +528,19 @@ module.exports=function(candidate){
  assert(d.overview.text.includes('645人')&&d.overview.text.includes('79.2%'));
  assert.deepEqual([Math.round((635/540-1)*100),Math.round((220/179-1)*100)],[18,23]);
  assert(only('1').limits.includes('短い動画だけ')&&only('2').text.includes('送受信したかは分かりません'));
+ const careTheme=only('2');
+ for(const phrase of ['有効ライセンス数を全国の対象事業所数で割った','2025年5月末は5.3%、2026年10月末は61.3%','居宅介護支援は69.8%、訪問介護は54.1%','それぞれの種類の対象事業所','実際に送受信したかは分かりません'])
+  assert(careTheme.text.includes(phrase),phrase);
+ assert.match(careTheme.value_hypothesis,/9事業所では15.62時間から9.11時間.*22事業所では6.11時間から5.72時間.*月平均は0[.]73時間増えました/);
+ assert.equal((11.06-10.33).toFixed(2),'0.73');
+ assert.match(careTheme.judgment_change,/送受信が必要だった取引先のうち.*実際にやり取りできた相手の割合/);
+ for(const key of ['text','limits','value_hypothesis','judgment_change']){
+  const evidence=d.claims.find(c=>c.claim_id==='theme-2-'+key);
+  assert.equal(evidence.text,careTheme[key]);
+  assert.deepEqual(evidence.source_urls,careTheme.source_urls);
+  for(const suffix of ['001777064.pdf#page=19','001769518.pdf#page=32','001769518.pdf#page=33'])
+   assert(evidence.source_urls.some(u=>u.endsWith(suffix)),suffix);
+ }
  assert(only('3').limits.includes('二つの調査')&&only('4').text.includes('世帯数や新規契約数ではありません'));
  const insurance=only('3');
  assert.equal(insurance.title,insurance.label);

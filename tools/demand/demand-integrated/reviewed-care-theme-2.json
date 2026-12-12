@@ -1,0 +1,143 @@
+{
+  "review_id": "care-theme-2-license-transmissions-and-time-2026-12-13",
+  "rows": {
+    "2": {
+      "before": {
+        "id": "2",
+        "title": "ケアプラン連携のライセンス数が対象事業所数の61.3%まで増えた",
+        "label": "ケアプラン連携のライセンスが増えた",
+        "classification": "有効ライセンスの数と実際の利用",
+        "text": "介護事業所はケアプランデータ連携システムを使って、介護の予定や実績を別の事業所とやり取りできます。全国の対象事業所数に対する有効ライセンス数の割合は、2025年5月末の5.3%から2026年10月末の61.3%に上がりました。この割合から分かるのは、使える状態がどれだけ広がったかです。実際に何件のデータを送受信したかは分かりません。",
+        "value_hypothesis": "導入前後の作業時間を比較した9事業所の結果があります。全国の事業所で二重入力がどれだけ減ったかは、この比較では分かりません。",
+        "limits": "利用料の無料化と制度への対応が同じ時期に重なりました。今後のためにライセンスだけ取得した事業所もありえます。何が取得増につながったかは、ライセンスの数だけでは分かりません。",
+        "judgment_change": "移行後に毎月送受信した事業所数と、取引先のうちデータを交換できた割合を見ます。紙やFAXと併用した場合の作業時間も確かめます。利用が広がらず、併用の負担が減らなければ、事業所の役に立ったという評価を見直します。",
+        "memos": [
+          "jp-careplan-link-surge.md"
+        ],
+        "proxy": false,
+        "source_urls": [
+          "https://www.mhlw.go.jp/content/12300000/001743315.pdf#page=20",
+          "https://www.mhlw.go.jp/content/12300000/001743315.pdf#page=71",
+          "https://www.mhlw.go.jp/content/12306000/001742527.pdf#page=5",
+          "https://www.mhlw.go.jp/content/12300000/001769518.pdf#page=30",
+          "https://www.mhlw.go.jp/content/001751848.pdf#page=2"
+        ],
+        "source_coverage": "導入率は厚生労働省の2026年11月16日資料のPDF30頁（印刷29頁）で確認しました。移行予定と利用料は同年9月18日通知のPDF2頁で確認しました。実証を含むその他の記述は以前の確認を引き継いでいます。すべての原典を読み直したわけではありません。"
+      },
+      "before_sha256": "f0b6e62bb4f4582ab6542490d2e1d8276180255f096aa0a727333214f514a48f",
+      "after_sha256": "e98c70d816acca6c09626f075b67f2657887785e5b423717ce22ecdc1f6df960"
+    },
+    "theme-2-text": {
+      "before": {
+        "claim_id": "theme-2-text",
+        "text": "ケアプランデータ連携システムは、介護の予定や実績などを事業所同士でやり取りする仕組みです。全国の対象事業所数に対する有効ライセンス数の割合は、2025年5月末の5.3%から2026年10月末の61.3%に上がりました。導入率が示すのはシステムを使える状態で、全国の実際の送受信量ではありません。",
+        "kind": "scoped_observation_or_limit",
+        "source_urls": [
+          "https://www.mhlw.go.jp/content/12300000/001743315.pdf#page=20",
+          "https://www.mhlw.go.jp/content/12300000/001743315.pdf#page=71",
+          "https://www.mhlw.go.jp/content/12306000/001742527.pdf#page=5",
+          "https://www.mhlw.go.jp/content/12300000/001769518.pdf#page=30",
+          "https://www.mhlw.go.jp/content/001751848.pdf#page=2"
+        ],
+        "source_relation": "supports_observation_with_scope",
+        "verification": {
+          "checked_this_pass": true,
+          "inherited_targeted_audit": true,
+          "read_scope": "導入率は厚生労働省の2026年11月16日資料のPDF30頁（印刷29頁）で確認しました。移行予定と利用料は同年9月18日通知のPDF2頁で確認しました。9事業所の実証は、以前に2026年8月28日資料のPDF70～71頁で確認した記録を使いました。",
+          "unread": "全国の送受信量や、毎月実際に送受信する事業所数は確認できていません。全国での作業時間の変化や検証計画の結果も未確認です。"
+        },
+        "source_locators": {
+          "license": "PDF30頁（印刷29頁、2026年11月16日資料）",
+          "time_pilot": "時間比較図はPDFの71頁（印刷70頁）、実証の概要はPDFの70頁（印刷69頁）を参照します。",
+          "transition": "PDF2頁（2026年9月18日通知）"
+        }
+      },
+      "before_sha256": "fc32aa16eb3b36d863254fe3025bc3462fc71425254d4c3e42b5de8dc21e3f69",
+      "after_sha256": "c421371536dd455eadbe05a843d29eabdc26014b6e0e70bde8b3d783c1ebcf44"
+    },
+    "theme-2-value_hypothesis": {
+      "before": {
+        "claim_id": "theme-2-value_hypothesis",
+        "text": "9事業所で導入前後の作業時間を比べた結果があります。二重入力が全国でどの程度減るかは分かりません。",
+        "kind": "hypothesis",
+        "source_urls": [
+          "https://www.mhlw.go.jp/content/12300000/001743315.pdf#page=20",
+          "https://www.mhlw.go.jp/content/12300000/001743315.pdf#page=71",
+          "https://www.mhlw.go.jp/content/12306000/001742527.pdf#page=5",
+          "https://www.mhlw.go.jp/content/12300000/001769518.pdf#page=30",
+          "https://www.mhlw.go.jp/content/001751848.pdf#page=2"
+        ],
+        "source_relation": "context_only; does_not_establish_hypothesis_or_test_outcome",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": true,
+          "read_scope": "導入率は厚生労働省の2026年11月16日資料のPDF30頁（印刷29頁）で確認しました。移行予定と利用料は同年9月18日通知のPDF2頁で確認しました。9事業所の実証は、以前に2026年8月28日資料のPDF70～71頁で確認した記録を使いました。",
+          "unread": "全国の送受信量や、毎月実際に送受信する事業所数は確認できていません。全国での作業時間の変化や検証計画の結果も未確認です。"
+        },
+        "source_locators": {
+          "license": "PDF30頁（印刷29頁、2026年11月16日資料）",
+          "time_pilot": "時間比較図はPDFの71頁（印刷70頁）、実証の概要はPDFの70頁（印刷69頁）を参照します。",
+          "transition": "PDF2頁（2026年9月18日通知）"
+        }
+      },
+      "before_sha256": "37b913a3b7dd6836d0265993fa533697e0980eb21d7c72d8c299b584a4ea9a4d",
+      "after_sha256": "3a7afc20b9c28d270f0c844d2a3082ffc695ca79d27be65a4b229f5edc22b4b6"
+    },
+    "theme-2-limits": {
+      "before": {
+        "claim_id": "theme-2-limits",
+        "text": "無料化と制度への対応が同じ時期に重なりました。今後の利用に備えてライセンスだけ取った事業所もあったかもしれません。どの理由で取得が増えたかは切り分けられません。",
+        "kind": "scoped_observation_or_limit",
+        "source_urls": [
+          "https://www.mhlw.go.jp/content/12300000/001743315.pdf#page=20",
+          "https://www.mhlw.go.jp/content/12300000/001743315.pdf#page=71",
+          "https://www.mhlw.go.jp/content/12306000/001742527.pdf#page=5",
+          "https://www.mhlw.go.jp/content/12300000/001769518.pdf#page=30",
+          "https://www.mhlw.go.jp/content/001751848.pdf#page=2"
+        ],
+        "source_relation": "supports_observation_with_scope",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": true,
+          "read_scope": "導入率は厚生労働省の2026年11月16日資料のPDF30頁（印刷29頁）で確認しました。移行予定と利用料は同年9月18日通知のPDF2頁で確認しました。9事業所の実証は、以前に2026年8月28日資料のPDF70～71頁で確認した記録を使いました。",
+          "unread": "全国の送受信量や、毎月実際に送受信する事業所数は確認できていません。全国での作業時間の変化や検証計画の結果も未確認です。"
+        },
+        "source_locators": {
+          "license": "PDF30頁（印刷29頁、2026年11月16日資料）",
+          "time_pilot": "時間比較図はPDFの71頁（印刷70頁）、実証の概要はPDFの70頁（印刷69頁）を参照します。",
+          "transition": "PDF2頁（2026年9月18日通知）"
+        }
+      },
+      "before_sha256": "38e17dcc3a70608c0c85ee594d126401f68479ca59e9ad4efa35aa689cec90f6",
+      "after_sha256": "2daf13c87c081c5da36a912fd699cbdde88a1119ecfcce4620d282871d293e54"
+    },
+    "theme-2-judgment_change": {
+      "before": {
+        "claim_id": "theme-2-judgment_change",
+        "text": "移行後に毎月データを送受信する事業所数、取引先のうち実際に連携できる割合、紙やFAXも使った場合の作業時間を確かめます。導入後も利用が広がらず、併用の負担が減らなければ、利用者に役立つという評価を見直します。",
+        "kind": "test_plan",
+        "source_urls": [
+          "https://www.mhlw.go.jp/content/12300000/001743315.pdf#page=20",
+          "https://www.mhlw.go.jp/content/12300000/001743315.pdf#page=71",
+          "https://www.mhlw.go.jp/content/12306000/001742527.pdf#page=5",
+          "https://www.mhlw.go.jp/content/12300000/001769518.pdf#page=30",
+          "https://www.mhlw.go.jp/content/001751848.pdf#page=2"
+        ],
+        "source_relation": "context_only; does_not_establish_hypothesis_or_test_outcome",
+        "verification": {
+          "checked_this_pass": true,
+          "inherited_targeted_audit": true,
+          "read_scope": "導入率は厚生労働省の2026年11月16日資料のPDF30頁（印刷29頁）で確認しました。移行予定と利用料は同年9月18日通知のPDF2頁で確認しました。9事業所の実証は、以前に2026年8月28日資料のPDF70～71頁で確認した記録を使いました。",
+          "unread": "全国の送受信量や、毎月実際に送受信する事業所数は確認できていません。全国での作業時間の変化や検証計画の結果も未確認です。"
+        },
+        "source_locators": {
+          "license": "PDF30頁（印刷29頁、2026年11月16日資料）",
+          "time_pilot": "時間比較図はPDFの71頁（印刷70頁）、実証の概要はPDFの70頁（印刷69頁）を参照します。",
+          "transition": "PDF2頁（2026年9月18日通知）"
+        }
+      },
+      "before_sha256": "90b966836ae4923aa2b24c6d586d0665281e5f6005b95effc1216025893bf139",
+      "after_sha256": "39c9de2b2f676695ba184e4cefb4b4cd6b5c60e7c56772d24e356175cb27543c"
+    }
+  }
+}

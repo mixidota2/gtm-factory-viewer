@@ -366,6 +366,33 @@ def video_overview_matches_related_text(data,row):
    return False
  return True
 
+CARE_THEME_2_FILE = pathlib.Path(__file__).with_name('reviewed-care-theme-2.json')
+CARE_THEME_2_CLAIMS = {'theme-2-text','theme-2-value_hypothesis','theme-2-limits','theme-2-judgment_change'}
+
+def reviewed_care_theme_2_predecessor(data):
+ # Keep an exact five-object current and historical bundle; mixed fields are not an approved edit.
+ if not CARE_THEME_2_FILE.exists():
+  return None
+ row=json.loads(CARE_THEME_2_FILE.read_text())
+ if set(row)!={'review_id','rows'} or set(row['rows'])!=({'2'}|CARE_THEME_2_CLAIMS):
+  return None
+ themes=[t for t in data['themes'] if t['id']=='2']
+ claims=[c for c in data['claims'] if c['claim_id'] in CARE_THEME_2_CLAIMS]
+ if len(themes)!=1 or len(claims)!=4 or {c['claim_id'] for c in claims}!=CARE_THEME_2_CLAIMS:
+  return None
+ actual={'2':themes[0],**{c['claim_id']:c for c in claims}}
+ rows=row['rows']
+ for name,pair in rows.items():
+  if (set(pair)!={'before','before_sha256','after_sha256'} or type(pair['before']) is not dict
+      or pair['before'].get('id' if name=='2' else 'claim_id')!=name or digest(pair['before'])!=pair['before_sha256']):
+   return None
+ hashes={name:digest(value) for name,value in actual.items()}
+ if all(hashes[name]==pair['after_sha256'] for name,pair in rows.items()):
+  return {'review_id':row['review_id'],'before':{name:pair['before'] for name,pair in rows.items()}}
+ if all(hashes[name]==pair['before_sha256'] for name,pair in rows.items()):
+  return {'review_id':None,'before':actual}
+ return None
+
 PRESCRIPTION_CARE_OVERVIEW_FILE = pathlib.Path(__file__).with_name('reviewed-prescription-care-overview.json')
 
 def reviewed_prescription_care_predecessor(current):
@@ -643,6 +670,13 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
  if theme_1 and theme_1[2]:
   video_review={**video_review,'social_theme_1_review_id':theme_1[2]}
  tver_playback_review=tver_playback[1] if tver_playback and video_review else None
+ # This modern theme bundle does not alter the canonical overview or older reviewed displays.
+ if tver_playback_review and CARE_THEME_2_FILE.exists():
+  care_theme_2=reviewed_care_theme_2_predecessor(data)
+  if care_theme_2 is None:
+   issues.append({'target':'/themes/2','reason':'Care theme and evidence do not match either exact five-object revision','decision':'Restore the registered theme and its four matching cards.'})
+  elif care_theme_2['review_id']:
+   tver_playback_review={**tver_playback_review,'care_theme_2_review_id':care_theme_2['review_id']}
  comparison_review=reviewed_comparison(previous,current,approvals)
  for pointer in sorted(set(previous)|set(current)):
   equal=pointer in previous and pointer in current and type(previous[pointer]) is type(current[pointer]) and previous[pointer]==current[pointer]
