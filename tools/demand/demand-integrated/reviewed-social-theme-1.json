@@ -1,0 +1,125 @@
+{
+  "review_id": "social-theme-1-age-and-diary-2026-12-12",
+  "rows": {
+    "1": {
+      "before": {
+        "id": "1",
+        "title": "TikTokとInstagramは利用者の割合が上がり、ネット動画全体は視聴時間が延びた",
+        "label": "SNSの利用割合とネット動画の視聴時間",
+        "classification": "日本の13〜79歳の利用割合と1日平均視聴時間",
+        "text": "総務省が日本の13〜79歳を対象に行った調査では、TikTokを使う人の割合が2020年度の14.9%から2025年度の36.7%に上がりました。Instagramを使う人の割合も36.1%から54.8%に上がりました。\n\nネット動画全体の1日の平均視聴時間は、2024年度から2025年度にかけて平日で68.97分から76.12分、休日で97.94分から104.58分に延びました。この平均には、ネット動画を見なかった人も含まれます。\n\nスマートフォン・携帯電話で動画投稿・共有サイトを見た日の割合は、平日の日記を集計すると、2024年度の32.31%から2025年度の31.86%に下がりました。一方、見なかった日も含む1日平均の視聴時間は35.96分から38.32分に延びました。どちらも各年度の平日3,600日分の記録をもとにしています。全端末のネット動画を数えた集計とは対象が異なり、TikTokやInstagramだけの変化も分かりません。",
+        "value_hypothesis": "時間や場所を選んで動画を楽しめることが、利用の理由かもしれません。調査した数字からは、利用の理由や支払額は分かりません。",
+        "limits": "平均視聴時間の対象はネット動画全体です。TikTokとInstagramだけの時間や、短い動画だけの時間は分かりません。テレビ局のネット番組配信を扱うテーマ5でも同じ調査を使っているので、二つの結果は足し合わせません。",
+        "judgment_change": "利用割合、視聴時間、支払額はそれぞれ別の数字で比べます。それぞれの変化を調べるときは、対象と数え方をそろえます。",
+        "memos": [
+          "jp-phone-daily-stack.md"
+        ],
+        "proxy": false,
+        "source_urls": [
+          "https://www.soumu.go.jp/main_content/001079136.pdf",
+          "https://www.soumu.go.jp/main_content/001079079.xlsx",
+          "https://www.soumu.go.jp/main_content/001017277.xlsx"
+        ],
+        "source_coverage": "保存済みの分析と、以前の監査で確認した範囲を引き継いでいます。すべての原典について、全ページを読了したわけではありません。"
+      },
+      "before_sha256": "753586dd8410310e241114696622e0ed2391e7db52d032692594f928d1bdacf1",
+      "after_sha256": "dd65f7cdeae08de795b319f87753ac6bbb7de9be50beab24e5a7dd66bdae01e6"
+    },
+    "theme-1-text": {
+      "before": {
+        "claim_id": "theme-1-text",
+        "text": "日本の13〜79歳を対象にした調査では、TikTokを使う人の割合は、2020年度の14.9%から2025年度の36.7%に増えました。同じ期間に、Instagramを使う人の割合も36.1%から54.8%に増えました。\n\n時間の集計は、これらのサービスに限らず、ネット動画全体が対象です。1日の平均視聴時間は、2024年度から2025年度にかけて、平日で68.97分から76.12分に、休日で97.94分から104.58分に延びました。この平均には動画を見ない人も含まれます。短い動画だけの視聴時間でもありません。\n\nスマートフォン・携帯電話で動画投稿・共有サイトを見た日の割合は、平日の日記を集計すると、2024年度の32.31%から2025年度の31.86%に下がりました。一方、見なかった日も含む1日平均の視聴時間は35.96分から38.32分に延びました。どちらも各年度の平日3,600日分の記録をもとにしています。全端末のネット動画を数えた集計とは対象が異なり、TikTokやInstagramだけの変化も分かりません。",
+        "kind": "scoped_observation_or_limit",
+        "source_urls": [
+          "https://www.soumu.go.jp/main_content/001079136.pdf",
+          "https://www.soumu.go.jp/main_content/001079079.xlsx",
+          "https://www.soumu.go.jp/main_content/001017277.xlsx"
+        ],
+        "source_relation": "supports_observation_with_scope",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": false,
+          "read_scope": "保存されている本文と分析の記録に基づきます。今回は原典の該当ページを読んでいません。",
+          "unread": "原典の該当箇所は今回未読で、全ページの読了も終わっていません。URLやページへのリンクがあるだけでは、原典を読んだ証拠にはなりません。"
+        },
+        "source_locators": {
+          "exact_primary_page": "unread"
+        }
+      },
+      "before_sha256": "d66d9ab1b9480d6e9567ca5c471d84972c5d560b18b74975f2af8b67c70b14d8",
+      "after_sha256": "72541c73aedbde7ae66cad879f1ba83ac8ed3d3af373775794b782cdb14809c9"
+    },
+    "theme-1-value_hypothesis": {
+      "before": {
+        "claim_id": "theme-1-value_hypothesis",
+        "text": "動画を楽しめることや、都合のよい時間・場所で見られることが、利用する理由かもしれません。この調査結果からは、利用した理由や支払額は分かりません。",
+        "kind": "hypothesis",
+        "source_urls": [
+          "https://www.soumu.go.jp/main_content/001079136.pdf",
+          "https://www.soumu.go.jp/main_content/001079079.xlsx",
+          "https://www.soumu.go.jp/main_content/001017277.xlsx"
+        ],
+        "source_relation": "context_only; does_not_establish_hypothesis_or_test_outcome",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": false,
+          "read_scope": "保存されている本文と分析の記録に基づきます。今回は原典の該当ページを読んでいません。",
+          "unread": "原典の該当箇所は今回未読で、全ページの読了も終わっていません。URLやページへのリンクがあるだけでは、原典を読んだ証拠にはなりません。"
+        },
+        "source_locators": {
+          "exact_primary_page": "unread"
+        }
+      },
+      "before_sha256": "47ba1b3146b37e6575fd4bd8b5fd170a5eaa1908e56540eb754b608625b39e99",
+      "after_sha256": "d7312c34dc208041dcb1e1775324ce1a5df43ff1bbc64b95c874c1dc73340fbb"
+    },
+    "theme-1-limits": {
+      "before": {
+        "claim_id": "theme-1-limits",
+        "text": "テレビ局のネット番組配信（テーマ5）でも、同じ総務省調査を使っています。調査対象が重なるので、二つの独立した市場が伸びたとみなして足し合わせることはしません。",
+        "kind": "scoped_observation_or_limit",
+        "source_urls": [
+          "https://www.soumu.go.jp/main_content/001079136.pdf",
+          "https://www.soumu.go.jp/main_content/001079079.xlsx",
+          "https://www.soumu.go.jp/main_content/001017277.xlsx"
+        ],
+        "source_relation": "supports_observation_with_scope",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": false,
+          "read_scope": "保存されている本文と分析の記録に基づきます。今回は原典の該当ページを読んでいません。",
+          "unread": "原典の該当箇所は今回未読で、全ページの読了も終わっていません。URLやページへのリンクがあるだけでは、原典を読んだ証拠にはなりません。"
+        },
+        "source_locators": {
+          "exact_primary_page": "unread"
+        }
+      },
+      "before_sha256": "a00b7f8f71f85d692883a861c0a96b897ed0743dced1b6c82708ae89534692a2",
+      "after_sha256": "fc5ef3548c7bd90d13c62ee327891deb35fb8469c64df6becff9493471329fcf"
+    },
+    "theme-1-judgment_change": {
+      "before": {
+        "claim_id": "theme-1-judgment_change",
+        "text": "利用する人の割合、見る時間、支払額を、それぞれ定義をそろえて追います。何を測ったかが異なる数字は、一つの増加率にまとめずに表示します。",
+        "kind": "test_plan",
+        "source_urls": [
+          "https://www.soumu.go.jp/main_content/001079136.pdf",
+          "https://www.soumu.go.jp/main_content/001079079.xlsx",
+          "https://www.soumu.go.jp/main_content/001017277.xlsx"
+        ],
+        "source_relation": "context_only; does_not_establish_hypothesis_or_test_outcome",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": false,
+          "read_scope": "保存されている本文と分析の記録に基づきます。今回は原典の該当ページを読んでいません。",
+          "unread": "原典の該当箇所は今回未読で、全ページの読了も終わっていません。URLやページへのリンクがあるだけでは、原典を読んだ証拠にはなりません。"
+        },
+        "source_locators": {
+          "exact_primary_page": "unread"
+        }
+      },
+      "before_sha256": "60c373bb6307352aa53d1b334548f83c4832b9383f5eedfd285d877c0972d92f",
+      "after_sha256": "11b809cee9ccb91f179d89a1df8727f8d3744535a418c375c80e506237e9498e"
+    }
+  }
+}
