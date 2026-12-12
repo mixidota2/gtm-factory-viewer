@@ -1,0 +1,144 @@
+{
+  "review_id": "security-theme-4-locations-operators-and-sales-2026-12-13",
+  "rows": {
+    "4": {
+      "before": {
+        "id": "4",
+        "title": "機械警備の対象住宅は増えたが、住宅以外はほぼ横ばい",
+        "label": "機械警備の対象住宅は増えたが、住宅以外はほぼ横ばい",
+        "classification": "年末時点の警備対象のか所数",
+        "text": "警察庁が数えた機械警備の対象住宅は、2019年末の1,611,522か所から2025年末の1,950,261か所へ約21.0%増えました。2024年末の1,847,062か所と比べると約5.6%増です。2024年末から2025年末に全施設は101,952か所増えましたが、うち住宅は103,199か所増え、住宅以外は1,247か所減りました。店舗だけの増減は分かりません。警察庁が数えたのは、その年の末に警備の対象だった場所です。世帯数や新規契約数ではありません。\n\n2024年末から2025年末にかけて、機械警備の対象は全体で3,423,470か所から3,525,422か所に増えました。一方、機械警備を行う業者の数は542から512に減りました。対象施設数を業者数で割ると、1業者あたりの対象施設は6,316か所から6,886か所に増えました。これは全国の平均です。個々の業者で何か所増えたかや、通報を受けてから現場に着くまでの時間が変わったかは、この数字では分かりません。",
+        "value_hypothesis": "警備の対象住宅は増えました。対象の数だけでは、警備でどれだけ損害を防げたか、住む人がどの程度安心できたかは分かりません。",
+        "limits": "警備業の売上を2021年と2024年で比べると、物価調整前は7.64%増、物価調整後の参考値は5.94%増でした。この間に調査対象の選び方が変わり、2025年の調査で比較に使う2023年の売上も改定されました。売上は住宅向けの機械警備に限らず、保安職の求人には公務の職種も含まれます。",
+        "judgment_change": "世帯が警備に以前より多く支払っているかは、調査条件をそろえた売上、料金、新規契約と解約を確かめます。防げた損害や、住む人が安心できたかは別に調べます。",
+        "memos": [],
+        "proxy": false,
+        "source_urls": [
+          "https://www.npa.go.jp/publications/statistics/safetylife/reiwa7keibigaikyo.pdf#page=8",
+          "https://www.stat.go.jp/data/kkj/kekka/pdf/2025gaiyo2.pdf#page=3",
+          "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040074060&fileKind=0",
+          "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040472220&fileKind=0",
+          "https://cdn.j-bma.or.jp/wp-content/uploads/2024/07/19112144/r5keibigyougaikyou.pdf#page=6"
+        ],
+        "source_coverage": "警察庁の2025年版PDF8頁（印刷6頁）で全施設と住宅を照合し、住宅以外は全施設から住宅を引いて求めました。2019年の住宅は2023年版PDF6頁で確認しました。売上の伸び率は既存の集計を引き継いでおり、今回再計算していません。"
+      },
+      "before_sha256": "28da68d8d9bd5fe90eda1c97faff3c8fac7353667e125bfee3cf72cc6e963c9e",
+      "after_sha256": "3dad6882a873aa2eb7e3d28a24bc34d69a8836816c6597bbd23d64b507f776ee"
+    },
+    "theme-4-text": {
+      "before": {
+        "claim_id": "theme-4-text",
+        "text": "警察庁が数えた機械警備の対象住宅は、2019年末の1,611,522か所から2025年末の1,950,261か所へ約21.0%増えました。2024年末の1,847,062か所と比べると約5.6%増です。2024年末から2025年末に全施設は101,952か所増えましたが、うち住宅は103,199か所増え、住宅以外は1,247か所減りました。店舗だけの増減は分かりません。警察庁が数えたのは、その年の末に警備の対象だった場所です。世帯数や新規契約数ではありません。\n\n2024年末から2025年末にかけて、機械警備の対象は全体で3,423,470か所から3,525,422か所に増えました。一方、機械警備を行う業者の数は542から512に減りました。対象施設数を業者数で割ると、1業者あたりの対象施設は6,316か所から6,886か所に増えました。これは全国の平均です。個々の業者で何か所増えたかや、通報を受けてから現場に着くまでの時間が変わったかは、この数字では分かりません。",
+        "kind": "scoped_observation_or_limit",
+        "source_urls": [
+          "https://www.npa.go.jp/publications/statistics/safetylife/reiwa7keibigaikyo.pdf#page=8",
+          "https://www.stat.go.jp/data/kkj/kekka/pdf/2025gaiyo2.pdf#page=3",
+          "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040074060&fileKind=0",
+          "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040472220&fileKind=0",
+          "https://cdn.j-bma.or.jp/wp-content/uploads/2024/07/19112144/r5keibigyougaikyou.pdf#page=6"
+        ],
+        "source_relation": "supports_observation_with_scope",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": true,
+          "read_scope": "警察庁の2025年版PDF8頁（印刷6頁）で全施設と住宅を照合し、住宅以外は全施設から住宅を引いて求めました。2019年の住宅は2023年版PDF6頁で確認しました。売上の伸び率は既存の集計を引き継いでおり、今回再計算していません。",
+          "unread": "原典の全ページは読了していません。同じ条件で比べた長期の数量需要、実際に誰が支払っているか、安心を測った結果も確認していません。"
+        },
+        "source_locators": {
+          "frame_break": "2025gaiyo2.pdfのPDF3頁、注8を参照します。",
+          "residential_locations": "2019年値は警察庁「令和5年における警備業の概況」PDF6頁、各年末の表のR1列「うち住宅数」。j-bma.or.jp掲載の同庁資料を確認。2024・2025年値は令和7年版PDF8頁（印刷6頁）。",
+          "sales_2021": "b00201 H655",
+          "sales_2024": "b00201 H662",
+          "total_and_residential_2024_2025": "警察庁の2025年版PDF8頁（印刷6頁）の「対象施設数」と「うち住宅数」。住宅以外は差し引き。",
+          "average_per_provider_2024_2025": "警察庁の2025年版PDF8頁（印刷6頁）の対象施設数・業者数と、PDF9頁（印刷7頁）の「即応体制の整備状況の年別推移」の1業者当たりの対象施設数。"
+        }
+      },
+      "before_sha256": "6446f64f5508a47ebcb6484604a35db3f3225c2c134933318e2e2cc88b00f25e",
+      "after_sha256": "b351afbc9e07733c39a19310c7d736304ab3d0fb339da370a3b1207c2d7f84da"
+    },
+    "theme-4-value_hypothesis": {
+      "before": {
+        "claim_id": "theme-4-value_hypothesis",
+        "text": "警備の対象住宅は増えました。対象の数だけでは、警備でどれだけ損害を防げたか、住む人がどの程度安心できたかは分かりません。",
+        "kind": "hypothesis",
+        "source_urls": [
+          "https://www.npa.go.jp/publications/statistics/safetylife/reiwa7keibigaikyo.pdf#page=8",
+          "https://www.stat.go.jp/data/kkj/kekka/pdf/2025gaiyo2.pdf#page=3",
+          "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040074060&fileKind=0",
+          "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040472220&fileKind=0"
+        ],
+        "source_relation": "context_only; does_not_establish_hypothesis_or_test_outcome",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": true,
+          "read_scope": "直前の原典監査では、警察庁のPDFの8頁、統計の注意事項を示すPDFの3頁、保存した売上表のH655/H662と計算を確認しています。",
+          "unread": "原典の全ページは読了していません。同じ条件で比べた長期の数量需要、実際に誰が支払っているか、安心を測った結果も確認していません。"
+        },
+        "source_locators": {
+          "frame_break": "2025gaiyo2.pdfのPDF3頁、注8を参照します。",
+          "residential_locations": "NPAのPDF8頁に当たる、印刷6頁を参照します。",
+          "sales_2021": "b00201 H655",
+          "sales_2024": "b00201 H662"
+        }
+      },
+      "before_sha256": "9d2f61a3a39c79f51c3428c404361932a7ffa8e251b47220073fdf40599b93dd",
+      "after_sha256": "e8eab3b8452d411442d90b9f2ca89bdad164e9a6caad38d6d68f871f9af4460d"
+    },
+    "theme-4-limits": {
+      "before": {
+        "claim_id": "theme-4-limits",
+        "text": "警備業の売上を2021年と2024年で比べると、物価調整前は7.64%増、物価調整後の参考値は5.94%増でした。この間に調査対象の選び方が変わり、2025年の調査で比較に使う2023年の売上も改定されました。売上は住宅向けの機械警備に限らず、保安職の求人には公務の職種も含まれます。",
+        "kind": "scoped_observation_or_limit",
+        "source_urls": [
+          "https://www.npa.go.jp/publications/statistics/safetylife/reiwa7keibigaikyo.pdf#page=8",
+          "https://www.stat.go.jp/data/kkj/kekka/pdf/2025gaiyo2.pdf#page=3",
+          "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040074060&fileKind=0",
+          "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040472220&fileKind=0"
+        ],
+        "source_relation": "supports_observation_with_scope",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": true,
+          "read_scope": "直前の原典監査では、警察庁のPDFの8頁、統計の注意事項を示すPDFの3頁、保存した売上表のH655/H662と計算を確認しています。",
+          "unread": "原典の全ページは読了していません。同じ条件で比べた長期の数量需要、実際に誰が支払っているか、安心を測った結果も確認していません。"
+        },
+        "source_locators": {
+          "frame_break": "2025gaiyo2.pdfのPDF3頁、注8を参照します。",
+          "residential_locations": "NPAのPDF8頁に当たる、印刷6頁を参照します。",
+          "sales_2021": "b00201 H655",
+          "sales_2024": "b00201 H662"
+        }
+      },
+      "before_sha256": "7b36fa3eea16aae9f6adaee49a0fe3c255c32ff76b9aa53bfac60cb8f7966e6c",
+      "after_sha256": "9d1f201ea33b9ea8d487b92041753374121a49d9291f8c97ac959ed3e46eae8f"
+    },
+    "theme-4-judgment_change": {
+      "before": {
+        "claim_id": "theme-4-judgment_change",
+        "text": "世帯が警備に以前より多く支払っているかは、調査条件をそろえた売上、料金、新規契約と解約を確かめます。防げた損害や、住む人が安心できたかは別に調べます。",
+        "kind": "test_plan",
+        "source_urls": [
+          "https://www.npa.go.jp/publications/statistics/safetylife/reiwa7keibigaikyo.pdf#page=8",
+          "https://www.stat.go.jp/data/kkj/kekka/pdf/2025gaiyo2.pdf#page=3",
+          "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040074060&fileKind=0",
+          "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040472220&fileKind=0"
+        ],
+        "source_relation": "context_only; does_not_establish_hypothesis_or_test_outcome",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": true,
+          "read_scope": "直前の原典監査では、警察庁のPDFの8頁、統計の注意事項を示すPDFの3頁、保存した売上表のH655/H662と計算を確認しています。",
+          "unread": "原典の全ページは読了していません。同じ条件で比べた長期の数量需要、実際に誰が支払っているか、安心を測った結果も確認していません。"
+        },
+        "source_locators": {
+          "frame_break": "2025gaiyo2.pdfのPDF3頁、注8を参照します。",
+          "residential_locations": "NPAのPDF8頁に当たる、印刷6頁を参照します。",
+          "sales_2021": "b00201 H655",
+          "sales_2024": "b00201 H662"
+        }
+      },
+      "before_sha256": "c2247869836e5e37a755a97d736bce8128212a6e5687f29e31827020e719ddeb",
+      "after_sha256": "ffba6aca3d05ccde7280a708eb558a117ef63ee637e757b55a50012dfce7c6b2"
+    }
+  }
+}
