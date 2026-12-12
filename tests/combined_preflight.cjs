@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'db3c05027b2618a550034638e4ee2ac46d5fab4806c871505e826c9aac5f60e1','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'7548ef06c8fa4d533b8ad496aad4e971931c43c732c3beec336dd90386963d6e','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -389,6 +389,18 @@ module.exports=function(candidate){
  assert.deepEqual(cohort.pdf_pages,[1,2,3,8]);assert.deepEqual(cohort.visual_pages,[]);
  for(const phrase of ['21〜30分','238施設','全施設の平均でも、職員1人当たりの実測値でもありません','件数は足しません'])assert(nursery.text.includes(phrase),phrase);
  const agent=d.markets.find(m=>m.id==='agent-ops-harness-demand.md');
+ const agentInterpretation=d.claims.find(c=>c.claim_id==='agent-ops-harness-demand-interpretation');
+ assert(agentInterpretation.source_urls.some(u=>u.endsWith('/viewing-traffic-to-a-repository')));
+ assert(agentInterpretation.source_urls.some(u=>u.endsWith('/traffic#get-repository-clones')));
+ assert.match(agentInterpretation.text,/直近14日間.*フェッチは数えません/);
+ const trial=agent.text.match(/試し始めた(\d+)社のうち(\d+)社がその月に仕事で使い始め、その\d+社のうち(\d+)社が翌月も使ったとします/);
+ assert(trial);
+ const [,tried,first,continued]=trial.map(Number);
+ assert.deepEqual([tried,first,continued],[12,8,5]);
+ assert.match(agent.text,new RegExp(`（${(100*continued/tried).toFixed(1)}%）`));
+ assert.match(agent.text,new RegExp(`（${(100*continued/first).toFixed(1)}%）`));
+ for(const token of ['直近14日間','フェッチ）は、クローン数に入りません','協定世界時（UTC）','5本の閲覧数やクローン数を取得しておらず','架空の例'])
+  assert(agent.text.includes(token),token);
  const reuse=d.markets.find(m=>m.id==='jp-reuse-quality-trust.md');
  const rw=d.claims.find(c=>c.claim_id==='jp-reuse-quality-trust-value_hypothesis');
  assert.equal(reuse.text.split('\n\n')[1],reuse.summary);
@@ -402,7 +414,7 @@ module.exports=function(candidate){
   assert.equal(article.proxy_map,true);
   assert.equal(d.claims.filter(c=>c.claim_id.startsWith(article.id.slice(0,-3)+'-')).length,4);
  }
- for(const phrase of ['約5,400件','約7,300件','約6,500件','約5,500件','売上や継続利用の証拠には含めません'])assert(agent.text.includes(phrase),phrase);
+ for(const phrase of ['約5,400件','約7,300件','約6,500件','約5,500件','仕事で使い続けた会社や売上の証拠には含めません'])assert(agent.text.includes(phrase),phrase);
  for(const phrase of ['月39米ドル','1件0.99米ドル','追加の助けを求めず','どの方式が更新につながるかは判断しません'])assert(pricing.text.includes(phrase),phrase);
  const pricingObservation=d.claims.find(c=>c.claim_id==='ai-pricing-renewal-observation');
  assert(pricingObservation.source_urls.includes('https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes'));

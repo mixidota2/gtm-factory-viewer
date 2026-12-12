@@ -764,7 +764,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth),slug);
    }
    for(const [slug,terms,source] of [
-    ['agent-ops-harness-demand.md',['約5,400件','約7,300件','売上や継続利用の証拠には含めません'],'/saving-repositories-with-stars'],
+    ['agent-ops-harness-demand.md',['約5,400件','約7,300件','直近14日間','5社／12社（41.7%）','5社／8社（62.5%）','仕事で使い続けた会社や売上の証拠には含めません'],'/viewing-traffic-to-a-repository'],
     ['ai-pricing-renewal.md',['月39米ドル','1件0.99米ドル','1件9.99米ドル','384.00米ドル','同じ会話に戻って','どの方式が更新につながるかは判断しません'],'/8205718-fin-ai-agent-outcomes'],
    ]){
     await page.goto(base+'#markets/'+slug);
@@ -772,6 +772,8 @@ const server = http.createServer(require('./static_server.cjs')(html));
     const article=page.locator('#main'),text=await article.innerText();
     for(const term of terms)assert(text.includes(term),term);
     assert(await article.locator('a[href$="'+source+'"]').count()>0,source);
+    if(slug==='agent-ops-harness-demand.md')
+      assert(await article.locator('a[href$="/saving-repositories-with-stars"]').count()>0);
     assert.equal(await article.locator('details.claim-evidence').count(),4);
    }
    await page.goto(base+'#markets/jp-care-layers-not-one.md');
