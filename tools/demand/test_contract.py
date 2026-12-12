@@ -324,6 +324,24 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertIsNone(report['reviewed_three_sector_comparison'])
   self.assertTrue(any(x['target']=='/comparison' for x in report['issues']))
 
+ def test_rental_availability_keeps_exact_earlier_overview_sources(self):
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  self.assertEqual(report['reviewed_tver_playback_share']['rental_availability']['review_id'],
+                   'rental-travel-availability-2026-12-12')
+  self.assertTrue(report['reviewed_rental_overview'])
+  self.assertTrue(report['reviewed_coffee_overview'])
+  self.assertFalse(report['publish_allowed'])
+  for old,new in [('38.1%','38.2%'),('分母は車両の検索','分母は検索した人')]:
+   with self.subTest(changed=old):
+    raw=self.current.replace(old.encode(),new.encode(),1);self.assertNotEqual(raw,self.current)
+    code,report=self.evaluate(raw);self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_tver_playback_share'])
+    self.assertTrue(any(x['target']=='/overview/text' for x in report['issues']))
+  code,report=self.evaluate(self.current,source_failure='nursery')
+  self.assertEqual(code,3)
+  self.assertTrue(any(x['target']=='nursery' for x in report['issues']))
+
  def test_rental_review_keeps_existing_sources_and_refuses_subsection_drift(self):
   predecessor=self.previous_security_overview_bytes()
   import re

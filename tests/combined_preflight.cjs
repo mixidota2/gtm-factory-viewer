@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c826013847dfb8f7e126afeeedb558c01b2c10c98961d7a01353e07aefa6f335','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'85474324f6a308797c39b59d7fb6be87281a5e2f58e983584f678b01d5aa4b6f','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -19,6 +19,7 @@ module.exports=function(candidate){
  assert.equal(travel.id,'foreign-package-travel');
  assert.match(travel.summary,/同じ暦月の物価指数で調整した参考値/);
  for(const v of ['支出を記録した月','旅行の出発月','45.6%増は参考値','85,294人','23.7%','fu3.pdf#page=4']) assert.ok(travel.text.includes(v),v);
+ for(const phrase of ['2025年3月','213,588回','21,627台','38.1%','7.3ポイント','分母は車両の検索','成立した予約や契約の件数','2026年の全国値ではありません','000000054.000134974.html','レンタカー型カーシェアも含めます','yu-renta-jissekihoukoku.pdf#page=1']) assert.ok(rental.includes(phrase),phrase);
  const d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const compare=d.comparison;
  const headings=compare.split(/^## /m).slice(1).filter(s=>['建設','保育','ケアプラン'].includes(s.split('\n')[0]));
