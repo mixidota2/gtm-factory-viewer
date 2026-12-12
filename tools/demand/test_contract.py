@@ -324,6 +324,27 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertIsNone(report['reviewed_three_sector_comparison'])
   self.assertTrue(any(x['target']=='/comparison' for x in report['issues']))
 
+ def test_social_age_edit_preserves_earlier_reviews_and_rejects_number_drift(self):
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  self.assertEqual(report['reviewed_tver_playback_share']['social_age']['review_id'],
+                   'social-usage-by-age-and-video-time-2026-12-12')
+  self.assertIsNotNone(report['reviewed_tver_playback_share']['coffee_october'])
+  self.assertIsNotNone(report['reviewed_video_overview'])
+  self.assertFalse(report['publish_allowed'])
+  for old,new in [('75.0% | 69.3% | −5.7ポイント','75.0% | 79.3% | ＋4.3ポイント'),
+                  ('各年140人です','各年1,400人です')]:
+   with self.subTest(changed=old):
+    raw=self.current.replace(old.encode(),new.encode(),1)
+    self.assertNotEqual(raw,self.current)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_tver_playback_share'])
+    self.assertTrue(any(x['target']=='/overview/text' for x in report['issues']))
+  code,report=self.evaluate(self.current,source_failure='nursery')
+  self.assertEqual(code,3)
+  self.assertTrue(any(x['target']=='nursery' for x in report['issues']))
+
  def test_coffee_october_preserves_the_review_chain_and_fails_closed(self):
   code,report=self.evaluate(self.current)
   self.assertEqual(code,0)

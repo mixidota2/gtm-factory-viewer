@@ -83,7 +83,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
    const overviewPanel=page.locator('#overview');
    await overviewPanel.locator('summary').click();
    const overviewText=await overviewPanel.innerText();
-   assert.match(overviewText,/32[.]31%から2025年度の31[.]86%に下がりました.*35[.]96分から38[.]32分に延びました/);
+   const overviewVideo=overviewPanel.locator('p').filter({hasText:'スマホや携帯電話で動画投稿・共有サイトを見た日だけを数えると'});
+   assert.equal(await overviewVideo.count(),1);
+   assert.match(await overviewVideo.innerText(),/32[.]31%から31[.]86%に下がりました.*35[.]96分から38[.]32分に延びました/);
    assert.match(overviewText,/2025年11月の23[.]9%から2026年11月の33[.]2%.*実際に電子処方箋を発行した割合ではありません/);
    assert.match(overviewText,/2025年5月末の5[.]3%から2026年10月末の61[.]3%.*実際にデータを送受信した事業所の割合ではありません/);
    await overviewPanel.locator('summary').click();
@@ -264,6 +266,8 @@ const server = http.createServer(require('./static_server.cjs')(html));
 
    await page.goto(base+'#overview');
    const overview=page.locator('#overview');
+   for(const phrase of ['10代でInstagramの動きが違った','75.0%','69.3%','各年140人','平日3,600日分の日記'])
+    assert.ok((await overview.innerText()).includes(phrase),phrase);
    for(const heading of ['5つの事例で、増えたものを見分ける','コーヒーは支出が24.0%増え、購入量も3.8%増えた','100g当たりの額は、12か月では上がり、10月だけでは下がった','どこまで調べたか'])
     assert.equal(await overview.getByRole('heading',{name:heading,exact:true}).count(),1);
    await overview.getByRole('link',{name:'ケアプラン連携の記事',exact:true}).click();

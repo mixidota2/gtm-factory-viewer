@@ -175,10 +175,37 @@ def reviewed_coffee_october_predecessor(value):
   return None
  return prior,{k:row[k] for k in ('review_id','candidate_sha256','predecessor_sha256','source_scope','sources')}
 
+SOCIAL_AGE_FILE = pathlib.Path(__file__).with_name('reviewed-social-age-overview.json')
+
+def reviewed_social_age_predecessor(value):
+ # Only restore the reviewed social-media subsection; keep the complete older source chain.
+ if type(value) is not str or not SOCIAL_AGE_FILE.exists():
+  return None
+ row=json.loads(SOCIAL_AGE_FILE.read_text())
+ if (set(row)!={'review_id','predecessor_sha256','candidate_sha256','offset','length','after_sha256','before','source_scope','sources'}
+     or digest(value)!=row['candidate_sha256']):
+  return None
+ start,length=row['offset'],row['length']
+ if type(start) is not int or type(length) is not int or start<=0 or length<=0 or start+length>=len(value) or value[start-1]!='\n':
+  return None
+ after=value[start:start+length];before=row['before']
+ if (digest(after)!=row['after_sha256'] or value.count(after)!=1
+     or not all(part.startswith('### TikTokとInstagramを使う人の割合が増えた\n') and part.endswith('\n\n') for part in (after,before))
+     or not value[start+length:].startswith('### ケアプランのやり取り')):
+  return None
+ prior=value[:start]+before+value[start+length:]
+ if digest(prior)!=row['predecessor_sha256']:
+  return None
+ return prior,{k:row[k] for k in ('review_id','candidate_sha256','predecessor_sha256','source_scope','sources')}
+
 TVER_PLAYBACK_FILE = pathlib.Path(__file__).with_name('reviewed-tver-playback-share.json')
 
 def reviewed_tver_playback_predecessor(data):
  value=data['overview'].get('text')
+ social_age=reviewed_social_age_predecessor(value)
+ if social_age:
+  value=social_age[0]
+  data={**data,'overview':{**data['overview'],'text':value}}
  coffee_october=reviewed_coffee_october_predecessor(value)
  if coffee_october:
   value=coffee_october[0]
@@ -207,6 +234,8 @@ def reviewed_tver_playback_predecessor(data):
   row={**row,'rental_availability':rental[1]}
  if coffee_october:
   row={**row,'coffee_october':coffee_october[1]}
+ if social_age:
+  row={**row,'social_age':social_age[1]}
  return old['overview'],row
 
 VIDEO_OVERVIEW_FILE = pathlib.Path(__file__).with_name('reviewed-video-overview.json')
@@ -557,6 +586,9 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
     if 'coffee_october' in tver_playback_review:
      dependency['evidence_status']='exact coffee monthly and annual comparison; previous overview and original source checks still required'
      dependency['review_id']=tver_playback_review['coffee_october']['review_id']
+    if 'social_age' in tver_playback_review:
+     dependency['evidence_status']='exact social-media comparison subsection; earlier overview receipts and original sources still required'
+     dependency['review_id']=tver_playback_review['social_age']['review_id']
   coffee_scope=coffee_review if pointer==COFFEE_SCOPE_POINTER else None
   if coffee_scope:
    dependency['evidence_status']='exact coffee line; all other scope bytes match the approved childcare dependency'

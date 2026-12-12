@@ -1,0 +1,16 @@
+{
+  "review_id": "social-usage-by-age-and-video-time-2026-12-12",
+  "predecessor_sha256": "179f512a6f6cc513462c540ae106766e157e4e922585cb60c79abe3aa484d8f0",
+  "candidate_sha256": "44d796c14db08b06cdab9363e23ae826c78a658e03d8f556019ad61822d75e98",
+  "offset": 749,
+  "length": 1920,
+  "after_sha256": "6e8e61cc5486ffda4d888a593094465b65bfcea4eccd5d489e0bbce4cba69d8c",
+  "before": "### TikTokとInstagramを使う人の割合が増えた\n\n日本の13〜79歳の調査で、TikTokを使う人の割合は2020年度の14.9%から2025年度の36.7%に、Instagramは36.1%から54.8%に増えました。\n\nこれとは別に、ネット動画全体の1日あたりの平均視聴時間は、2024年度から2025年度にかけて、平日で68.97分から76.12分に、休日で97.94分から104.58分に延びました。この平均には動画を見なかった人も含みます。短い動画だけの時間でも、TikTokやInstagramだけの時間でもありません。\n\nスマートフォン・携帯電話で動画投稿・共有サイトを見た日の割合は、平日の日記を集計すると、2024年度の32.31%から2025年度の31.86%に下がりました。一方、見なかった日も含む1日平均の視聴時間は35.96分から38.32分に延びました。どちらも各年度の平日3,600日分の記録をもとにしています。全端末のネット動画を数えた集計とは対象が異なり、TikTokやInstagramだけの変化も分かりません。\n\n都合のよい時間や場所で動画を楽しめることが利用を後押しした可能性はあります。ただし、この調査では理由や支払額は分かりません。テレビ局のネット配信（テーマ5）にも同じ総務省調査を使っているため、独立した二つの市場の伸びとして足し合わせません。\n\n出典：\n- https://www.soumu.go.jp/main_content/001079136.pdf\n- https://www.soumu.go.jp/main_content/001079079.xlsx\n- https://www.soumu.go.jp/main_content/001017277.xlsx\n\n",
+  "source_scope": "13-79 survey users and 13-19 respondent percentages, marked as cohort comparisons. Separate diary time by day and terminal. Legacy theme and claim text checked unchanged.",
+  "sources": [
+    "https://www.soumu.go.jp/main_content/001079136.pdf",
+    "https://www.soumu.go.jp/main_content/001017159.pdf#page=13",
+    "https://www.soumu.go.jp/main_content/001079079.xlsx",
+    "https://www.soumu.go.jp/main_content/001017277.xlsx"
+  ]
+}
