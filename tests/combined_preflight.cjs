@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'2f2f2c05b110834bceacc9fc74ecfd516b1f3e701818a07fedd7f6ba4b09c081','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'158fe422729448d5e55d03d7ab77ae3b4c5b615f37f74e62250449904fad8216','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -594,10 +594,14 @@ module.exports=function(candidate){
  const observation=id=>d.editorial.observations.find(o=>o.id===id);
  assert.equal(felt.entry,felt.text.split('\n\n')[1]);
  for(const n of ['426','32.2%','103人','89.3%','144人','68.1%','63.2%','520人','51.7%','51.2%'])assert(felt.body.includes(n),n);
- assert(felt.text.includes('74ページと92ページ')&&felt.text.includes('12月2日に取得した報告'));
+ assert(felt.text.includes('74ページと92ページ')&&felt.text.includes('公表日は未確認です'));
+ assert.equal(felt.observations.length,4);
+ for(const token of ['## 何を尋ね、誰の回答を数えたか','89.3%と32.2%を比べて','誤回答が起きた割合ではなく','51.7%は実際に買った割合ではありません','同じ価格帯の商品'])
+  assert(felt.body.includes(token),token);
+ for(const id of felt.observations)assert.equal(observation(id).verification_as_of,'2026-12-13');
  assert.equal(observation('jp-law-concerns').label,'日本：生成AIの正確性と情報漏えいへの懸念');
  assert.equal(observation('jp-reuse-intent').label,'日本：品質保証がある場合に中古品を買う意向');
- assert.equal(observation('jp-law-concerns').verification_as_of,'2026-12-02');
+
  assert(observation('jp-law-concerns').population.includes('問18には144人'));
  assert.equal(observation('jp-law-concerns').source_publication_date,'未確認');
  assert.equal(observation('jp-reuse-intent').source_publication_date,'2026-07-14');
