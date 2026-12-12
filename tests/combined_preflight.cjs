@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'7548ef06c8fa4d533b8ad496aad4e971931c43c732c3beec336dd90386963d6e','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'f36afb33d225975b9b67e479faebce6e182e7cd9be4d60f677963f0bd1118a13','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -556,6 +556,14 @@ module.exports=function(candidate){
  assert.deepEqual(coffee.values,{expenditure_previous:9082,expenditure_current:11259,expenditure_change_pct:23.97,quantity_previous:2462,quantity_current:2556,quantity_change_pct:3.82,unit_value_previous:368.8871,unit_value_current:440.493,unit_value_change_pct:19.41});
  assert.match(coffee.unconfirmed,/食品の調査方法に従った推計値/);
  const coffeeIds=['000040221821','000040226501','000040364569','000040378872','000040523970','000040539058'];
+ const octBefore=100*837/188, octAfter=100*905/214;
+ assert.deepEqual([Math.round(octBefore),Math.round(octAfter)],[445,423]);
+ assert.equal(((octAfter/octBefore-1)*100).toFixed(1),'-5.0');
+ assert(octAfter<octBefore&&coffee.values.unit_value_current>coffee.values.unit_value_previous);
+ const coffeeUnit=d.claims.find(c=>c.claim_id==='overview-coffee-unit-value');
+ assert.match(coffeeUnit.text,/約445円から約423円へ5.0%下がりました/);
+ for(const token of ['約445円から約423円へ5.0%下がります','調査世帯の6分の1','別々に実測した調査ではありません'])
+  assert(d.overview.text.includes(token),token);
  for(const id of coffeeIds){
   assert(coffee.source_urls.some(x=>x.endsWith(id)));
   assert(d.overview.text.includes(id));
