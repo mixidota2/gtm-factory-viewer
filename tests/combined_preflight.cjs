@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'e7ed9a2de269c2c99a57374fe5575dd59eb4a57a60697636815d2d024e25001f','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'a0e7b6ac12e4d86bbb37f66d9e01a2d4f7b4beea6ef37d414a18c5855ee73825','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -217,6 +217,16 @@ module.exports=function(candidate){
  assert.match(logisticsClaim.source_locators.designation_and_first_report,/PDF6頁.*重複除外.*PDF4頁/);
  assert.equal(1792+1446+19,3257);
  assert.notEqual(2142,3257);
+ const waitExample=logistics.text.match(/たとえば(\d+):(\d+)に到着し、荷主側の都合で(\d+):(\d+)に荷役が始まった/);
+ assert(waitExample);
+ const [,ah,am,bh,bm]=waitExample.map(Number);
+ assert.equal((bh-ah)*60+bm-am,55);
+ assert.equal(bh*60+bm-8*60,35);
+ for(const phrase of ['指示時刻から数えます','途中に業務から離れられる時間がなく','算定の起点は8:00なので35分','指示がなければこの例では55分','平均2時間2分の調査に、この架空の例が含まれているわけではありません'])
+  assert(logistics.text.includes(phrase),phrase);
+ const logInterpretation=d.claims.find(c=>c.claim_id==='jp-logistics-wait-report-interpretation');
+ assert.match(logInterpretation.text,/指示された時刻より早く着いた場合、指示時刻から/);
+ assert(logInterpretation.source_urls.includes('https://www.revised-logistics-act-portal.mlit.go.jp/method/'));
  const dental=d.markets.find(m=>m.id==='jp-dental-ehr-rececon-gap.md');
  const dentalClaim=d.claims.find(c=>c.claim_id==='jp-dental-ehr-rececon-gap-observation');
  assert.equal(dental.summary,dentalClaim.text);assert(dental.text.includes(dental.summary));
