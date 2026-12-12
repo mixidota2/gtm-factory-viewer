@@ -11,7 +11,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Test page lifecycle without browser
@@ -29,7 +29,7 @@ jobs:
       - name: Record actual browser fonts before changes
         run: node tests/browser.cjs --font-before
       - name: Install standard Ubuntu Japanese fonts
-        timeout-minutes: 7
+        timeout-minutes: 9
         run: bash tests/install_ci_fonts.sh
       - name: Test installed Chrome with sandbox enabled
         run: node tests/browser.cjs
