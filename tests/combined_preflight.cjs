@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'a0e7b6ac12e4d86bbb37f66d9e01a2d4f7b4beea6ef37d414a18c5855ee73825','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'db3c05027b2618a550034638e4ee2ac46d5fab4806c871505e826c9aac5f60e1','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -161,7 +161,7 @@ module.exports=function(candidate){
  const wasteCounts=wasteRows.map(m=>m.slice(2,4).map(n=>Number(n.replaceAll(',',''))));
  assert.deepEqual(wasteCounts,[[4289209,4709308],[3830156,4474883]]);
  assert.equal(wasteRows[1][4],((wasteCounts[1][1]/wasteCounts[1][0]-1)*100).toFixed(1));
- assert(wasteCounts[1][1]<wasteCounts[0][1]&&waste.summary.includes('2026年10月の4,709,308件は下回りました'));
+ assert(wasteCounts[1][1]<wasteCounts[0][1]&&waste.text.includes('2026年10月の4,709,308件は下回りました'));
  const wasteClaims=d.claims.filter(c=>c.claim_id.startsWith('jp-waste-emanifest-catchup-'));
  assert.equal(wasteClaims.length,4);
  const [wasteObserved,wasteInterpretation]=wasteClaims;
@@ -177,6 +177,19 @@ module.exports=function(candidate){
  assert.match(wasteObserved.periods.join(' '),/2025年12月〜2026年11月/);
  assert.match(wasteInterpretation.text,/月末に加入していた事業者を数えても、その月に使った事業者が何者いたかは分かりません/);
  assert.match(wasteInterpretation.text,/法令を守った事業者の割合/);
+ const y1=43472689-28656279+31277086;
+ const y2=47512676-31277086+34320398;
+ assert.equal(y1,46093496);
+ assert.equal(y2,50555988);
+ assert.equal(Math.round(y2/1000),50556);
+ assert.equal(((y2/y1-1)*100).toFixed(1),'9.7');
+ assert.equal(360263-305364+33043-31265+10711-10511,404017-347140);
+ assert.equal((((360263-305364)/(404017-347140))*100).toFixed(1),'96.5');
+ assert(waste.summary.includes('増加率は9.7%'));
+ for(const token of ['46,093,496件','50,555,988件','二つの12か月に共通する月はありません','増加分の96.5%','84.7%から67.9%への差を電子化の後退とは読めません'])
+  assert(waste.text.includes(token),token);
+ assert(wasteObserved.source_urls.some(x=>x.endsWith('/R06_11jwnet_toukei.pdf')));
+
  for(const token of ['404,017者','重量で見る捕捉率と件数で見る電子化率','1億6,000万トン','7,000万件','その年度の実測値を分母に使っていません','2026_11jwnet_toukei.pdf','2025_11jwnet_toukei.pdf'])assert(waste.text.includes(token),token);
  const careplan=d.markets.find(m=>m.id==='jp-careplan-link-surge.md');
  assert.equal(careplan.text.split('\n\n')[0],'# '+careplan.title);
