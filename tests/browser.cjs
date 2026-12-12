@@ -269,7 +269,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    await overview.getByRole('link',{name:'ケアプラン連携の記事',exact:true}).click();
    await page.waitForFunction(()=>location.hash==='#markets/jp-careplan-link-surge.md' && document.querySelector('#main h1')?.textContent.includes('61.3%'));
    const careplanArticle=page.locator('#main');
-   for(const item of ['居宅介護支援9事業所','訪問系・通所系の22事業所','0.39時間減','0.73時間増','全業務の時間ではありません','2027年1月13日午前8時','2027年3月中を目安','相手が古いシステムに残っていれば','介護WEBサービス同士、または旧システム同士','全ての取引先と試すことまでは求めていません','相手がダウンロードできたか'])
+   for(const item of ['居宅介護支援9事業所','訪問系・通所系の22事業所','0.39時間減','0.73時間増','全業務の時間ではありません','2027年1月13日午前8時','2027年3月中を目安','相手が古いシステムに残っていれば','介護WEBサービス同士、または旧システム同士','全ての取引先と試すことまでは求めていません','相手がダウンロードできたか','9,203.3円','2,301.1円','2,620.2円','697.3円','支払い総額ではありません'])
     assert.ok((await careplanArticle.innerText()).includes(item),item);
    assert.ok(await careplanArticle.locator('a[href="https://www.mhlw.go.jp/content/001772420.pdf#page=3"]').count()>0);
    for(const p of [5,10,11,12,19])assert.ok(await careplanArticle.locator('a[href="https://www.mhlw.go.jp/content/12306000/001777064.pdf#page='+p+'"]').count()>0,p);
