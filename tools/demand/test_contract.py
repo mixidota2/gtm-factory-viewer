@@ -345,6 +345,34 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertEqual(code,3)
   self.assertTrue(any(x['target']=='nursery' for x in report['issues']))
 
+ def test_social_theme_1_bundle_requires_exact_theme_and_all_four_claims(self):
+  import copy,re
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  self.assertEqual(report['reviewed_video_overview']['social_theme_1_review_id'],
+                   'social-theme-1-age-and-diary-2026-12-12')
+  self.assertIsNotNone(report['reviewed_tver_playback_share']['tver_devices'])
+  self.assertFalse(report['publish_allowed'])
+  bundle=json.loads(self.check.SOCIAL_THEME_1_FILE.read_text())['rows']
+  data=self.check.snapshot(self.current)
+  self.assertIsNotNone(self.check.reviewed_social_theme_1_predecessor(data))
+  for key,field in [('1','title'),('1','classification'),('theme-1-text','text'),
+                    ('theme-1-limits','source_urls'),('theme-1-value_hypothesis','verification'),
+                    ('theme-1-judgment_change','text')]:
+   with self.subTest(key=key,field=field):
+    changed=copy.deepcopy(data)
+    obj=(changed['themes'][0] if key=='1' else next(c for c in changed['claims'] if c['claim_id']==key))
+    obj[field]=bundle[key]['before'][field]
+    self.assertNotEqual(obj,(data['themes'][0] if key=='1' else next(c for c in data['claims'] if c['claim_id']==key)))
+    self.assertIsNone(self.check.reviewed_social_theme_1_predecessor(changed))
+    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_video_overview'])
+  code,report=self.evaluate(self.current,source_failure='nursery')
+  self.assertEqual(code,3)
+  self.assertTrue(any(x['target']=='nursery' for x in report['issues']))
+
  def test_tver_device_overview_keeps_prior_reviews_and_fails_closed(self):
   code,report=self.evaluate(self.current)
   self.assertEqual(code,0)

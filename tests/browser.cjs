@@ -95,7 +95,11 @@ const server = http.createServer(require('./static_server.cjs')(html));
    for(const theme of data.themes){
     await page.locator(`[data-theme="${theme.id}"]`).click();
     const detail=page.locator('#theme-detail');
-    if(theme.id==='1')assert.match(await detail.innerText(),/32[.]31%から2025年度の31[.]86%に下がりました.*35[.]96分から38[.]32分に延びました/);
+    if(theme.id==='1'){
+     const social=await detail.innerText();
+     for(const phrase of ['13〜19歳（各年度140人）','75.0%から69.3%に下がりました','32.31%から31.86%に下がりました','35.96分から38.32分に延びました','平日3,600日分','同じ総務省調査','13〜19歳向けの動画をどこで配信するか'])
+      assert.ok(social.includes(phrase),phrase);
+    }
     assert.ok((await detail.innerText()).includes(theme.title));
     assert.deepEqual(await detail.locator('h4').allTextContents().then(xs=>xs.slice(0,3)),['利用者にどう役立つか','この数字だけでは分からないこと','次に確かめること']);
     if(theme.id==='5'){

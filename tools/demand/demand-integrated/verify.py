@@ -284,9 +284,43 @@ def reviewed_video_overview_predecessor(current):
   return None
  return prior,row
 
+SOCIAL_THEME_1_FILE = pathlib.Path(__file__).with_name('reviewed-social-theme-1.json')
+SOCIAL_THEME_1_CLAIMS = {'theme-1-text','theme-1-value_hypothesis','theme-1-limits','theme-1-judgment_change'}
+
+def reviewed_social_theme_1_predecessor(data):
+ # The bundle is all-or-nothing: even changes only to the compact card, a link,
+ # locator, or one of the three supporting claims must fail the exact check.
+ if not SOCIAL_THEME_1_FILE.exists():
+  return None
+ row=json.loads(SOCIAL_THEME_1_FILE.read_text())
+ if set(row)!={'review_id','rows'} or set(row['rows'])!=({'1'}|SOCIAL_THEME_1_CLAIMS):
+  return None
+ themes=[t for t in data['themes'] if t['id']=='1']
+ claims=[c for c in data['claims'] if c['claim_id'] in SOCIAL_THEME_1_CLAIMS]
+ if len(themes)!=1 or len(claims)!=4 or {c['claim_id'] for c in claims}!=SOCIAL_THEME_1_CLAIMS:
+  return None
+ actual={'1':themes[0],**{c['claim_id']:c for c in claims}}
+ rows=row['rows']
+ for name,pair in rows.items():
+  if (set(pair)!={'before','before_sha256','after_sha256'} or type(pair['before']) is not dict
+      or pair['before'].get('id' if name=='1' else 'claim_id')!=name or digest(pair['before'])!=pair['before_sha256']):
+   return None
+ hashes={name:digest(value) for name,value in actual.items()}
+ if all(hashes[name]==pair['after_sha256'] for name,pair in rows.items()):
+  return rows['1']['before']['text'],rows['theme-1-text']['before']['text'],row['review_id']
+ if all(hashes[name]==pair['before_sha256'] for name,pair in rows.items()):
+  return themes[0]['text'],actual['theme-1-text']['text'],None
+ return None
+
 def video_overview_matches_related_text(data,row):
- theme=[t['text'] for t in data['themes'] if t['id']=='1']
- claim=[c['text'] for c in data['claims'] if c['claim_id']=='theme-1-text']
+ if SOCIAL_THEME_1_FILE.exists():
+  paired=reviewed_social_theme_1_predecessor(data)
+  if paired is None:
+   return False
+  theme,claim=[paired[0]],[paired[1]]
+ else:
+  theme=[t['text'] for t in data['themes'] if t['id']=='1']
+  claim=[c['text'] for c in data['claims'] if c['claim_id']=='theme-1-text']
  end='\n\n'+row['paragraph']
  if len(theme)!=1 or len(claim)!=1 or set(row['rows'])!={'theme','claim'}:
   return False
@@ -569,6 +603,9 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
  insurance_review=insurance_candidate[1] if insurance_candidate and security_review else None
  prescription_care_review=prescription_care_candidate[1] if prescription_care_candidate and insurance_review else None
  video_review=video_candidate[1] if video_candidate and prescription_care_review and video_overview_matches_related_text(data,video_candidate[1]) else None
+ theme_1=reviewed_social_theme_1_predecessor(data) if video_review else None
+ if theme_1 and theme_1[2]:
+  video_review={**video_review,'social_theme_1_review_id':theme_1[2]}
  tver_playback_review=tver_playback[1] if tver_playback and video_review else None
  comparison_review=reviewed_comparison(previous,current,approvals)
  for pointer in sorted(set(previous)|set(current)):

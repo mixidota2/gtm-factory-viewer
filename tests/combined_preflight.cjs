@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'575a3653971f9941ecbd78878c8d6681bf3568648be7e74af08f13c2dbfb3c5f','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'4e573f0e5cd831c2d744d36f19693823a78d7da60dca83e77d6a5e3ad64eb08c','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -444,11 +444,21 @@ module.exports=function(candidate){
  for(const distinction of ['資料の公表日と、資料が数えた期間は別','別の調査で結果を確かめたことにはなりません','掲載アプリがゼロだったとは判断しません'])assert(guideText.includes(distinction),distinction);
  const themes=d.themes, only=id=>themes.find(t=>t.id===id);
  assert.deepEqual(themes.map(t=>t.text.split('\n\n').length),[3,1,1,2,3]);
- const videoParagraph=only('1').text.split('\n\n').at(-1);
- const themeVideoClaim=d.claims.find(c=>c.claim_id==='theme-1-text');
- assert.equal(themeVideoClaim.text.split('\n\n').at(-1),videoParagraph);
+ const themeOne=only('1');
+ const themeOneReceipt=JSON.parse(fs.readFileSync(path.join(__dirname,'../tools/demand/demand-integrated/reviewed-social-theme-1.json'),'utf8'));
+ const videoParagraph=themeOneReceipt.rows['1'].before.text.split('\n\n').at(-1);
+ assert.equal(themeOneReceipt.rows['theme-1-text'].before.text.split('\n\n').at(-1),videoParagraph);
  const socialReceipt=JSON.parse(fs.readFileSync(path.join(__dirname,'../tools/demand/demand-integrated/reviewed-social-age-overview.json'),'utf8'));
- assert.equal(socialReceipt.before.split(videoParagraph).length,2,'the rewritten overview can restore the exact previous video wording');
+ assert.equal(socialReceipt.before.split(videoParagraph).length,2,'historical overview and theme paragraph remain replayable');
+ for(const key of ['text','value_hypothesis','limits','judgment_change']){
+  const evidence=d.claims.find(c=>c.claim_id==='theme-1-'+key);
+  assert.equal(evidence.text,themeOne[key],key);
+  assert.deepEqual(evidence.source_urls,themeOne.source_urls,key);
+ }
+ for(const phrase of ['各年度140人','1,782人','1,800人','33.2%から36.7%','52.6%から54.8%','65.7%から67.9%','75.0%から69.3%に下がりました','平日3,600日分','TikTokとInstagramだけの視聴時間ではありません','32.31%から31.86%','35.96分から38.32分'])
+  assert(themeOne.text.includes(phrase),phrase);
+ assert.match(themeOne.limits,/同じ総務省調査.*独立した二つの調査として数えません/);
+ assert.match(themeOne.judgment_change,/13〜19歳向け.*サービスごとに動画を見た人の割合.*その人たちが見た時間/);
  const socialOverview=d.overview.text.split('### TikTokとInstagramを使う人の割合が増えた')[1].split('### ケアプランのやり取り')[0];
  for(const token of ['1,782人','各年140人','75.0% | 69.3% | −5.7ポイント','52.6% | 54.8% | ＋2.2ポイント','32.31%から31.86%','35.96分から38.32分','平日3,600日分の日記','同じ人がInstagramからTikTokへ移った','標本誤差'])
   assert(socialOverview.includes(token),token);
