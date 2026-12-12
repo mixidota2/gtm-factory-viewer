@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'4e573f0e5cd831c2d744d36f19693823a78d7da60dca83e77d6a5e3ad64eb08c','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'e38eb5508c177ba546fc6691298515f1213773d59ebd6ee8ee139280c09165ac','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -500,9 +500,17 @@ module.exports=function(candidate){
   assert.equal(evidence.text,tver[field],field);
  }
  const tvSource=d.claims.find(c=>c.claim_id==='theme-5-text');
- const tvParagraph=tver.text.split('\n\n')[1];
+ const theme5Receipt=JSON.parse(fs.readFileSync(path.join(__dirname,'../tools/demand/demand-integrated/reviewed-tver-theme-5.json'),'utf8'));
+ const tvParagraph=theme5Receipt.rows['5'].before.text.split('\n\n')[1];
+ assert.equal(theme5Receipt.rows['theme-5-text'].before.text.split('\n\n')[1],tvParagraph);
+ for(const phrase of ['全再生に占めるテレビの割合は約33%から約35%','増加した約9,500万回','約4,100万回（約43%）','約5,400万回はテレビ以外','13〜79歳の1,800人'])
+  assert(tver.text.includes(phrase),phrase);
+ assert.match(tver.limits,/5,306万は、人を1人ずつ数えた結果ではありません/);
+ assert.match(tver.judgment_change,/同じ月にテレビで見た人が他の端末でも見ているか/);
+ for(const key of ['text','limits','value_hypothesis','judgment_change'])
+  assert.deepEqual(d.claims.find(c=>c.claim_id==='theme-5-'+key).source_urls,tver.source_urls);
  const tverDeviceReceipt=JSON.parse(fs.readFileSync(path.join(__dirname,'../tools/demand/demand-integrated/reviewed-tver-overview-devices.json'),'utf8'));
- assert.equal(tverDeviceReceipt.before.split(tvParagraph).length,2,'restores the verified old TVer display without editing the theme');
+ assert.equal(tverDeviceReceipt.before.split(tvParagraph).length,2,'restores the verified old TVer display as the exact previous theme');
  const tverOverview=d.overview.text.split('### テレビ番組のネット配信は、使う人の割合・再生回数・広告費を別に見る')[1].split('## コーヒーは支出が')[0];
  for(const phrase of ['約3.61億回','約4.15億回','約5,400万回','約4,100万回で約43%','増加分の過半をテレビが占めたわけではありません','この二つの割合の分母は645人','約33%から約35%'])
   assert(tverOverview.includes(phrase),phrase);
@@ -541,7 +549,7 @@ module.exports=function(candidate){
    for(const id of ['000040270655','000040409801'])assert(claim.source_urls.some(x=>x.endsWith('statInfId='+id)));
   }
  }
- assert(only('5').limits.includes('利用した人の人数ではなく')&&only('5').limits.includes('ダウンロード数は、その月に視聴した回数や人数を示しません'));
+ assert(only('5').limits.includes('人を1人ずつ数えた結果ではありません')&&only('5').limits.includes('その月に何人が番組を見たか、何回再生されたかは分かりません'));
  assert.equal(security.text,only('4').text);
  const use=d.editorial.cross_industry_entries.find(e=>e.id==='use-and-adoption');
  assert.equal(use.entry,use.text.split('\n\n')[1]);

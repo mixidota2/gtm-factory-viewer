@@ -104,6 +104,8 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.deepEqual(await detail.locator('h4').allTextContents().then(xs=>xs.slice(0,3)),['利用者にどう役立つか','この数字だけでは分からないこと','次に確かめること']);
     if(theme.id==='5'){
      const tv=await detail.innerText();
+     for(const phrase of ['全再生に占めるテレビの割合は約33%から約35%','約4,100万回（約43%）','約5,400万回はテレビ以外','人を1人ずつ数えた結果ではありません','同じ月にテレビで見た人が他の端末でも見ているか'])
+      assert.ok(tv.includes(phrase),phrase);
      for(const phrase of ['5.4億回','6.35億回','1.79億回','2.2億回','約33%から約35%','5,306万','653億円','645人','79.2%','63.1%','前年同月どうしの比較ではありません'])
       assert.ok(tv.includes(phrase),phrase);
     }
