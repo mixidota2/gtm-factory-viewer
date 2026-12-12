@@ -264,6 +264,8 @@ const server = http.createServer(require('./static_server.cjs')(html));
 
    await page.goto(base+'#overview');
    const overview=page.locator('#overview');
+   for(const phrase of ['10代でInstagramの動きが違った','75.0%','69.3%','各年140人','平日3,600日分の日記'])
+    assert.ok((await overview.innerText()).includes(phrase),phrase);
    for(const heading of ['5つの事例で、増えたものを見分ける','コーヒーは支出が24.0%増え、購入量も3.8%増えた','100g当たりの額は、12か月では上がり、10月だけでは下がった','どこまで調べたか'])
     assert.equal(await overview.getByRole('heading',{name:heading,exact:true}).count(),1);
    await overview.getByRole('link',{name:'ケアプラン連携の記事',exact:true}).click();

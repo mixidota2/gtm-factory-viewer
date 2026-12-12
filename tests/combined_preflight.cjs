@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'f36afb33d225975b9b67e479faebce6e182e7cd9be4d60f677963f0bd1118a13','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'29b303c21f11d27a03dbfd72610898cb818637a93ccf4fd0ffd0cd1d284a446e','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -447,7 +447,15 @@ module.exports=function(candidate){
  const videoParagraph=only('1').text.split('\n\n').at(-1);
  const themeVideoClaim=d.claims.find(c=>c.claim_id==='theme-1-text');
  assert.equal(themeVideoClaim.text.split('\n\n').at(-1),videoParagraph);
- assert.equal(d.overview.text.split(videoParagraph).length,2);
+ const socialReceipt=JSON.parse(fs.readFileSync(path.join(__dirname,'../tools/demand/demand-integrated/reviewed-social-age-overview.json'),'utf8'));
+ assert.equal(socialReceipt.before.split(videoParagraph).length,2,'the rewritten overview can restore the exact previous video wording');
+ const socialOverview=d.overview.text.split('### TikTokとInstagramを使う人の割合が増えた')[1].split('### ケアプランのやり取り')[0];
+ for(const token of ['1,782人','各年140人','75.0% | 69.3% | −5.7ポイント','52.6% | 54.8% | ＋2.2ポイント','32.31%から31.86%','35.96分から38.32分','平日3,600日分の日記','同じ人がInstagramからTikTokへ移った','標本誤差'])
+  assert(socialOverview.includes(token),token);
+ assert.equal((69.3-75.0).toFixed(1),'-5.7');
+ assert.equal((54.8-52.6).toFixed(1),'2.2');
+ assert.equal((36.7-33.2).toFixed(1),'3.5');
+ assert.equal((67.9-65.7).toFixed(1),'2.2');
  assert.match(videoParagraph,/2024年度の32[.]31%から2025年度の31[.]86%に下がりました/);
  assert.match(videoParagraph,/見なかった日も含む1日平均の視聴時間は35[.]96分から38[.]32分に延びました/);
  assert.match(videoParagraph,/各年度の平日3,600日分の記録.*全端末のネット動画.*TikTokやInstagramだけの変化も分かりません/);
