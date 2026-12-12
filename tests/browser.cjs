@@ -384,7 +384,15 @@ const server = http.createServer(require('./static_server.cjs')(html));
    // Same periods do not make broad water-transport sales and coastwise cargo the same scope.
    await page.goto(base+'#question/money-and-quantity');
    await page.waitForFunction(()=>document.querySelector('#question-detail')?.innerText.includes('水運の売上と内航貨物の量は対象が違う'));
-   const waterBody=await page.locator('#question-detail').innerText();
+   const moneyRoute=page.locator('#question-detail');
+   const moneyRows=moneyRoute.locator(':scope > .prose table tbody tr');
+   assert.equal(await moneyRows.count(),2);
+   for(const [i,facts] of [['24.0%','3.8%'],['6.62%','0.06%']].entries()){
+    const row=await moneyRows.nth(i).innerText();
+    for(const fact of facts)assert.ok(row.includes(fact),fact);
+   }
+   assert.equal(await moneyRoute.locator('.observation').count(),5);
+   const waterBody=await moneyRoute.innerText();
    for(const phrase of ['2024年8月〜2025年7月','2025年8月〜2026年7月','7.92%','0.54%','0.03%減','対象が違う','2026年6〜7月売上には速報','内航船舶輸送統計月報'])assert.ok(waterBody.includes(phrase),phrase);
    const waterExpected=data.editorial.observations.find(o=>o.id==='jp-water-sales-coastwise-quantity');
    assert.equal(waterExpected.label,'日本：水運業全体の売上と、国内航路の貨物量');

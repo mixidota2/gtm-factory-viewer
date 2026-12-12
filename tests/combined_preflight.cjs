@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'040561eaa1cc8923f9a238868adebf8abe4ed59ea48b90c18b629611b3b1129c','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'253d4f9843c482306291760bf0bceb29a3d30c10e4b8d0bc5e926d559efe434b','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -644,7 +644,9 @@ module.exports=function(candidate){
  assert.deepEqual([8696-498-621+668+837,11088-668-837+771+905,2494-180-202+162+188,2501-162-188+191+214],[9082,11259,2462,2556]);
  const money=d.editorial.cross_industry_entries.find(e=>e.id==='money-and-quantity');
  assert.equal(money.entry,money.text.split('\n\n')[1]);
- assert.equal(money.observations.length,5);
+ assert.deepEqual(money.observations,['jp-coffee','us-household','es-nights','es-adr','jp-water-sales-coastwise-quantity']);
+ assert.equal(money.text,`# ${money.title}\n\n${money.entry}\n\n${money.body}\n\n## 根拠と確認範囲\n${money.text.split('\n## 根拠と確認範囲\n')[1]}`);
+ for(const phrase of ['100g当たりの支出は5.0%下がっています','1kWh当たりの収入が6.56%上がりました','使われた客室は1室','売上をこの貨物量で割っても、国内貨物の運賃は分かりません'])assert(money.body.includes(phrase),phrase);
  for(const fact of ['24.0%','3.8%','6.62%','0.06%','1.38%','7.32%','7.92%','0.54%','0.03%減','延べ宿泊数と客室単価を掛けても、客室の売上は求められません'])assert(money.body.includes(fact),fact);
  for(const fact of ['100g当たり369円から440円へ19.4%','6.56%','166.90ユーロ','6.34%','品質を固定した価格指数でもありません'])assert(money.text.includes(fact),fact);
  const moneyLinks=new Set([...money.text.matchAll(/https:\/\/[^)\s]+/g)].map(m=>m[0]));
