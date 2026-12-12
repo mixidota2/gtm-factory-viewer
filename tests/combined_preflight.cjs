@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'253d4f9843c482306291760bf0bceb29a3d30c10e4b8d0bc5e926d559efe434b','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'b812353bff592ff97840647246f2169420db0bd0e6c07f4bce6401d978f6a461','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -644,6 +644,7 @@ module.exports=function(candidate){
  assert.deepEqual([8696-498-621+668+837,11088-668-837+771+905,2494-180-202+162+188,2501-162-188+191+214],[9082,11259,2462,2556]);
  const money=d.editorial.cross_industry_entries.find(e=>e.id==='money-and-quantity');
  assert.equal(money.entry,money.text.split('\n\n')[1]);
+ assert(money.body.includes('https://mixidota2.github.io/gtm-factory-viewer/data/water-quantity/2026-11-09/monthly.csv'),'monthly CSV must remain accessible before expanding the full text');
  assert.deepEqual(money.observations,['jp-coffee','us-household','es-nights','es-adr','jp-water-sales-coastwise-quantity']);
  assert.equal(money.text,`# ${money.title}\n\n${money.entry}\n\n${money.body}\n\n## 根拠と確認範囲\n${money.text.split('\n## 根拠と確認範囲\n')[1]}`);
  for(const phrase of ['100g当たりの支出は5.0%下がっています','1kWh当たりの収入が6.56%上がりました','使われた客室は1室','売上をこの貨物量で割っても、国内貨物の運賃は分かりません'])assert(money.body.includes(phrase),phrase);
