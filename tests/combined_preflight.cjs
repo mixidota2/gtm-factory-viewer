@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'b422ff76207bd0c2febf6a9ed6d185e6f63695a51ab398ceade38815edb7aa5e','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c826013847dfb8f7e126afeeedb558c01b2c10c98961d7a01353e07aefa6f335','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -319,6 +319,18 @@ module.exports=function(candidate){
  assert(gakudoInterpretation.source_urls.some(u=>u.endsWith('koukai_250515_01.pdf#page=39')));
  for(const phrase of ['1,004 | 30.5%','641 | 19.5%','4,126人（77%）','912人（17%）','30.5%を、保護者がオンラインで申し込んだ割合には使えません'])assert(gakudo.text.includes(phrase),phrase);
  assert.deepEqual(gakudoEvidence.source_locators[0].pdf_pages,[2,3,5]);
+ const barriers=gakudoEvidence.source_locators.find(r=>r.key==='gakudo-barriers');
+ assert.deepEqual(barriers.pdf_pages,[6]);
+ assert.deepEqual(barriers.visual_pages,[6]);
+ assert(barriers.url.endsWith('58.pdf#page=6'));
+ assert(gakudoEvidence.source_urls.includes(barriers.url));
+ for(const [n,rate] of [[4255,'50.6'],[1924,'22.9'],[1800,'21.4'],[1680,'20.0']]){
+  const token=new Intl.NumberFormat('en-US').format(n)+'事業所（'+rate+'%）';
+  assert.equal((100*n/8404).toFixed(1),rate);
+  assert(gakudo.text.includes(token)&&gakudoEvidence.text.includes(token),token);
+ }
+ assert(gakudo.text.includes('システムを入れていない事業所だけの割合ではありません'));
+ assert(gakudoEvidence.text.includes('実際の購入や導入を断念した割合でもありません'));
  for(const phrase of ['業務支援システムの導入率はこの速報には載っていません','3,288事業所に占める割合','472 | 14.4%','693事業所（21.1%）','全回答施設のうち15.0%','5,392人の回答'])assert(gakudo.text.includes(phrase),phrase);
  assert(d.claims.find(c=>c.claim_id==='jp-nursery-ict-halfway-observation').text.includes('2024年'));
  const nurseryEvidence=d.claims.find(c=>c.claim_id==='jp-nursery-ict-halfway-observation');

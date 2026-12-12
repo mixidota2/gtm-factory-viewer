@@ -4,6 +4,12 @@ import argparse,hashlib,json,pathlib,re,subprocess,decimal
 HASH='5bb7a9c99758cbd7193f3dab2d3fa04ca82cb7d0cd5a772ef81b2adec4327339'
 URL='https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/69799c33-85cb-44f6-8c70-08ed3a292ab5/0bdcddd8/20250307_policies_kosodateshien_houkago-jidou_58.pdf'
 CLAIM='jp-gakudo-ict-halfway-observation'
+# Exact labels on page 6. The published shares use all office responses, not only non-adopters.
+BARRIERS={'operation_barrier':'職員がデバイスやアプリの操作に苦手意識がある',
+          'selection_barrier':'どのような業務支援システムを選べばよいかわからない',
+          'initial_cost_barrier':'システム導入に必要な予算（初期費用）の確保ができない',
+          'monthly_cost_barrier':'月々のシステム利用料などランニングコスト（月額費用）を捻'}
+
 def require(c,m):
  if not c:raise ValueError(m)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -16,6 +22,9 @@ def reviewed_claim_matches(claim, metrics):
  expected=json.loads(reviewed.read_text())['claims'][CLAIM]['reviewed']
  if sha(json.dumps(claim,ensure_ascii=False,sort_keys=True).encode())!=expected:return False
  labels={'contact':'連絡','entry':'入退室','absence':'欠席・遅刻','application':'利用申請の管理','calculation':'利用料・延長料の計算','payment':'決済','linked':'自治体連携','counter':'窓口','online':'オンライン'}
+ if not all(k in metrics and metrics[k]['denominator']==metrics['adoption']['denominator']
+            and f'{metrics[k]["numerator"]:,}事業所（{metrics[k]["percent"]}%）' in claim['text']
+            for k in BARRIERS):return False
  return all(f'{label}{metrics[k]["numerator"]:,}（{metrics[k]["percent"]}%）' in claim['values']
             for k,label in labels.items()) and f'{metrics["adoption"]["numerator"]:,}／{metrics["adoption"]["denominator"]:,}（{metrics["adoption"]["percent"]}%）' in claim['values']
 
@@ -27,7 +36,7 @@ def run(pdf,html,out):
  if sha(raw)!=HASH:
   report.update(status='changed_source_review_required',candidate_created=False,reason='Changed bytes require origin, table, period and methodology review before using this adapter');save();return 3
  try:
-  pages={n:subprocess.check_output(['pdftotext','-f',str(n),'-l',str(n),'-layout',str(out/'source.pdf'),'-'],text=True,timeout=30) for n in [2,3,5]}
+  pages={n:subprocess.check_output(['pdftotext','-f',str(n),'-l',str(n),'-layout',str(out/'source.pdf'),'-'],text=True,timeout=30) for n in [2,3,5,6]}
   for n,t in pages.items():(out/f'page-{n}.txt').write_text(t)
   p=pages[5];p3=pages[3];periods=re.findall(r'令和６年([０-９0-9]+)月([０-９0-9]+)日から令和６年([０-９0-9]+)月([０-９0-9]+)日',pages[2]);require(len(periods)==3,'Survey period mapping differs')
   parent_period,_,office_period=[[int(v) for v in x] for x in periods]
@@ -36,6 +45,8 @@ def run(pdf,html,out):
    m=field(re.escape(label)+r'\s+([\d,]+)'+('事業所' if office else '')+r'\s+([\d.]+)%',text);n=int(m[1].replace(',',''));calculated=decimal.Decimal(n)*100/decimal.Decimal(denom);rounded=calculated.quantize(decimal.Decimal('0.1') if places else decimal.Decimal('1'),rounding=decimal.ROUND_HALF_UP);require(rounded==decimal.Decimal(m[2]),key+' count/percent mismatch');metrics[key]={'numerator':n,'denominator':denom,'percent':str(rounded),'source_label':label,'pdf_page':page};return n
   adopted=row('adoption','有り',p,respondents,5)
   for key,label in [('contact','保護者への連絡'),('entry','入退室の記録・管理'),('absence','保護者からの欠席・遅刻の受付'),('payment','利用料・延長料の決済'),('linked','連携している')]:row(key,label,p,adopted,5)
+  barrier_text=pages[6].split('⑥導入課題',1)[1]
+  for key,label in BARRIERS.items():row(key,label,barrier_text,respondents,6,office=False)
   row('counter','窓口提出',p3,parents,3,0,False);row('online','オンライン',p3,parents,3,0,False)
   require('（MA）N=3,288' in p and '（SA）N=3,288' in p and '（SA）N=5,392' in p3,'Response-mode anchors differ')
   value=lambda k:metrics[k]['percent']

@@ -457,13 +457,19 @@ class ReviewedRenderer(unittest.TestCase):
   metrics={k:{'numerator':n,'percent':pct} for k,n,pct in [
    ('adoption',3288,'39.1'),('contact',2550,'77.6'),('entry',2522,'76.7'),('absence',2464,'74.9'),
    ('application',1004,'30.5'),('calculation',641,'19.5'),('payment',472,'14.4'),('linked',693,'21.1'),
-   ('counter',4126,'77'),('online',912,'17')]}
-  metrics['adoption']['denominator']=8404
+   ('counter',4126,'77'),('online',912,'17'),('operation_barrier',4255,'50.6'),
+   ('selection_barrier',1924,'22.9'),('initial_cost_barrier',1800,'21.4'),('monthly_cost_barrier',1680,'20.0')]}
+  for k in ('adoption','operation_barrier','selection_barrier','initial_cost_barrier','monthly_cost_barrier'):
+   metrics[k]['denominator']=8404
   check=self.check.ADAPTERS['gakudo'].reviewed_claim_matches
   self.assertTrue(check(claim,metrics))
   mutated=copy.deepcopy(metrics);mutated['calculation']['numerator']=642
   self.assertFalse(check(claim,mutated))
   self.assertFalse(check(dict(claim,limits=claim['limits']+' altered'),metrics))
+  mutated=copy.deepcopy(metrics);mutated['operation_barrier']['denominator']=5116
+  self.assertFalse(check(claim,mutated))
+  mutated=copy.deepcopy(metrics);mutated['monthly_cost_barrier']['numerator']=1681
+  self.assertFalse(check(claim,mutated))
  def test_adapter_failure_propagates_for_each_source(self):
   for name in self.check.ADAPTERS:
    with self.subTest(name=name):

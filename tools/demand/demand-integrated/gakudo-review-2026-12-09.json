@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "review_id": "2026-12-09-gakudo-separate-survey-denominators",
+  "review_id": "2026-12-09-gakudo-separate-survey-denominators/2026-12-12-adoption-barriers",
   "article_fields": {
     "title": "89fc971d28a255f7afe24a2ae264c0eedcef619610f079a9d1897361f3d2beee",
-    "summary": "1fe9a6d8f4e484066f999c704a02924d73accec2c41c32eb58bce85b67d38c18",
-    "text": "3a1f9bf75e64728e63d7d8380e8d39b2e3c1d872fedd3afab70947813392954e"
+    "summary": "f5d2492bb2d1454db89cc8b68dbc6f491d0cc6b6eb0f16cadb1356b832495a5f",
+    "text": "c086462ca13879083c36bc03a28b4ba22321ccfc05f49063ba41cd5f869211fd"
   },
   "claims": {
     "jp-gakudo-ict-halfway-observation": {
       "original": "b0f23d629e6dfbd49e573020d961f342a3f738d8181e8f6fcc5a5f5b4c193b9e",
-      "reviewed": "5671a5324f38ace5e6f92d81b65045dfba0d846116b03236f55dc97b4e3f0582"
+      "reviewed": "59dd944b45d750f1ec4f2991bd72b18b4bcc8ff91439a735095259000ba2ed76"
     },
     "jp-gakudo-ict-halfway-interpretation": {
       "original": "7cc03d6779784bc41e5f8b43047548eaa69f95069284c47f10e319ef5c913a93",
