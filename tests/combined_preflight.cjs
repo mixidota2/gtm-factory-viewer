@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'29b303c21f11d27a03dbfd72610898cb818637a93ccf4fd0ffd0cd1d284a446e','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'575a3653971f9941ecbd78878c8d6681bf3568648be7e74af08f13c2dbfb3c5f','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -491,7 +491,13 @@ module.exports=function(candidate){
  }
  const tvSource=d.claims.find(c=>c.claim_id==='theme-5-text');
  const tvParagraph=tver.text.split('\n\n')[1];
- assert.equal(d.overview.text.split(tvParagraph).length,2);
+ const tverDeviceReceipt=JSON.parse(fs.readFileSync(path.join(__dirname,'../tools/demand/demand-integrated/reviewed-tver-overview-devices.json'),'utf8'));
+ assert.equal(tverDeviceReceipt.before.split(tvParagraph).length,2,'restores the verified old TVer display without editing the theme');
+ const tverOverview=d.overview.text.split('### テレビ番組のネット配信は、使う人の割合・再生回数・広告費を別に見る')[1].split('## コーヒーは支出が')[0];
+ for(const phrase of ['約3.61億回','約4.15億回','約5,400万回','約4,100万回で約43%','増加分の過半をテレビが占めたわけではありません','この二つの割合の分母は645人','約33%から約35%'])
+  assert(tverOverview.includes(phrase),phrase);
+ assert.deepEqual([540-179,635-220,635-540,220-179,(635-220)-(540-179)],[361,415,95,41,54]);
+ assert.equal(Math.round((220-179)/(635-540)*100),43);
  assert.match(tvParagraph,/約33%から約35%.*乗り換えたかは分かりません/);
  assert.equal(tver.source_urls.at(-1),'https://digitalpr.jp/r/147819');
  assert.deepEqual(tvSource.source_urls,tver.source_urls);

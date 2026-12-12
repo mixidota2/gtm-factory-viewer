@@ -345,6 +345,26 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertEqual(code,3)
   self.assertTrue(any(x['target']=='nursery' for x in report['issues']))
 
+ def test_tver_device_overview_keeps_prior_reviews_and_fails_closed(self):
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  tver=report['reviewed_tver_playback_share']
+  self.assertEqual(tver['tver_devices']['review_id'],'tver-overview-device-contribution-2026-12-12')
+  self.assertIsNotNone(tver['coffee_october'])
+  self.assertIsNotNone(report['reviewed_video_overview'])
+  self.assertFalse(report['publish_allowed'])
+  for old,new in [('4,100万回で約43%','5,100万回で約54%'),('この二つの割合の分母は645人','この二つの割合の分母は1,800人')]:
+   with self.subTest(changed=old):
+    raw=self.current.replace(old.encode(),new.encode(),1)
+    self.assertNotEqual(raw,self.current)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_tver_playback_share'])
+    self.assertTrue(any(x['target']=='/overview/text' for x in report['issues']))
+  code,report=self.evaluate(self.current,source_failure='nursery')
+  self.assertEqual(code,3)
+  self.assertTrue(any(x['target']=='nursery' for x in report['issues']))
+
  def test_coffee_october_preserves_the_review_chain_and_fails_closed(self):
   code,report=self.evaluate(self.current)
   self.assertEqual(code,0)
