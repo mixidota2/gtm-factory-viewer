@@ -641,7 +641,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    const logisticsTable=await logistics.locator('table').innerText();
    for(const phrase of ['1,259','1,032','1時間28分','1時間34分','48分','3時間18分','2時間2分','10時間13分'])
     assert.ok(logisticsTable.includes(phrase),phrase);
-   for(const phrase of ['2時間を超えた運行の割合は分かりません','平均時間を施設ごとに報告','専用ソフトの購入が増えたかはこの調査から分かりません'])
+   for(const phrase of ['2時間を超えた運行の割合は分かりません','平均時間を施設ごとに報告','専用ソフトの購入が増えたかはこの調査から分かりません','算定の起点は8:00なので35分','指示がなければこの例では55分'])
     assert.ok((await logistics.innerText()).includes(phrase),phrase);
    assert.ok(await logistics.locator('a[href$="/002011131.pdf"]').count()>0);
    for(const phrase of ['重複を除くと2,142事業者','2027年7月31日までに初回','提出数や専用ソフトを買った事業者数ではありません'])
