@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'0720071c38437164ab4418c3c95358c405ef051d2100379dc09294637636493f','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'b422ff76207bd0c2febf6a9ed6d185e6f63695a51ab398ceade38815edb7aa5e','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -290,6 +290,18 @@ module.exports=function(candidate){
  const lawLimit=d.claims.find(c=>c.claim_id==='jp-law-firm-ai-rules-lag-interpretation');
  assert.match(lawLimit.text,/91件.*23件.*1件÷68件で1\.5%.*需要地図の再計算.*どちらが先だったかは分かりません/);
  assert.equal((100*1/(91-23)).toFixed(1),'1.5');
+ assert.deepEqual(lawLimit.source_locators[0].visual_pages,[62,69,74,92]);
+ assert(lawLimit.source_urls.some(u=>u.endsWith('#page=69')));
+ const bounds = [[59,cells[4][0],cells[0][0]],[96,cells[4][1],cells[0][1]]].map(([use,group,done])=>{
+  const omitted=use-group;
+  return [omitted,100*done/use,100*(done+omitted)/use];
+ });
+ assert.deepEqual(bounds.map(([n,lo,hi])=>[n,lo.toFixed(1),hi.toFixed(1)]),[[2,'23.7','27.1'],[5,'1.0','6.3']]);
+ assert(bounds[0][1]>bounds[1][2]);
+ for(const phrase of ['23.7〜27.1%','1.0〜6.3%','全国での割合がこの範囲に入るという意味ではありません'])
+  assert.ok(law.text.includes(phrase),phrase);
+ for(const phrase of ['23.7〜27.1%','1.0〜6.3%','今回の回答の中では差は逆転しません'])
+  assert.ok(lawLimit.text.includes(phrase),phrase);
 
  const gakudo=d.markets.find(m=>m.id==='jp-gakudo-ict-halfway.md');
  const nursery=d.markets.find(m=>m.id==='jp-nursery-ict-halfway.md');
