@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'30550b5eca413eb53550589309a3764c0ac5d767737078aa83e39caa1991bce3','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'3ab70bc8be9b5e4d1c4f5ca7fb6259ab5ebc097a8571e6cd5ea78b3c69666bc9','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -71,12 +71,15 @@ module.exports=function(candidate){
  const construction=d.claims.find(c=>c.claim_id==='jp-construction-apps-dont-stick-observation');
  const market=d.markets.find(m=>m.id==='jp-construction-apps-dont-stick.md');
  const security=d.claims.find(c=>c.claim_id==='theme-4-text');
- assert.equal(crypto.createHash('sha256').update(construction.text).digest('hex'),'f16d5edeaec6249ba08f8c2eebe0f5bd4a0f0b14ff221284a256ed2efcd65acd');
+ assert.equal(crypto.createHash('sha256').update(construction.text).digest('hex'),'e772d6766d1f893695a3e25e6afa920806b8173b6d73e19a3888fd2e175f05b7');
  assert.match(construction.text,/136件の回答のうち62\.5%/);
  assert.match(construction.text,/同じ職場を導入前後で追ったものではありません/);
  const [constructionTitle,constructionLead]=market.text.split('\n\n');
  assert.equal(constructionTitle,'# '+market.title);
  assert.equal(constructionLead,market.summary);
+ assert.match(market.text,/導入済みの回答で52[.]1%、未導入の回答で14[.]5%/);
+ assert.ok(market.text.includes('導入前後の変化ではありません'));
+ assert.ok(construction.source_urls.some(u=>u.endsWith('survey-sekokanriapps-202604-10.webp')));
  assert.match(constructionLead,/426件のうち136件（31\.9%）.*136件のうち.*39件（28\.7%）.*62\.5%.*利用や支払いが以前より増えたことを示す数字ではありません.*実際に契約したかも分かりません/);
  assert.match(market.text,/39件に理由を尋ねました.*46\.2%.*28\.2%.*分母は39件/);
  for(const [n,base,want] of [[136,426,'31.9'],[39,136,'28.7'],[18,39,'46.2'],[11,39,'28.2']])assert.equal((100*n/base).toFixed(1),want);
