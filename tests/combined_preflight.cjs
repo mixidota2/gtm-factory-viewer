@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'85474324f6a308797c39b59d7fb6be87281a5e2f58e983584f678b01d5aa4b6f','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'88c431de05ebc6446c44263cf34825520fcee4b1d5cb7c7fa10e9389e0d74eff','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -589,6 +589,21 @@ module.exports=function(candidate){
  assert.match(mediaClaim.source_locators.mobile_video,/22行目.*E・H・I列/);
  for(const phrase of ['32.31% → 31.86%','31.67% → 30.11%','35.96分 → 38.32分','47.36分 → 49.43分','111.30分 → 120.26分','149.57分 → 164.16分','平日は3,600日分、休日は1,800日分','ダウンロード済み動画を見た時間は含みません','2020年度の分母は1,782人、2025年度は1,800人','集計上の関係','標本誤差'])assert(mediaArticle.text.includes(phrase),phrase);
  assert.match(mediaClaim.population_denominator,/1,800人.*3,600日分.*1,800日分/);
+ const diaryParts=[[3600,1163,1147,111.30,120.26], [1800,570,542,149.57,164.16]].map(([n,a,b,x,y])=>{
+  const share=(b-a)*x/n, watched=b*(y-x)/n;
+  return [share, watched, share+watched].map(v=>v.toFixed(2));
+ });
+ assert.deepEqual(diaryParts,[['-0.49','2.85','2.36'],['-2.33','4.39','2.07']]);
+ const effectsTable=[
+  ['見た日の割合だけを置き換えたとき','−0.49分','−2.33分'],
+  ['さらに見た日の平均時間を置き換えたとき','＋2.85分','＋4.39分'],
+  ['両方を置き換えた差（丸め前に計算）','＋2.36分','＋2.07分'],
+ ];
+ for(const row of effectsTable)assert(mediaArticle.text.includes('| '+row.join(' | ')+' |'));
+ assert(mediaArticle.text.includes('順番を逆にすると各段階の値は変わります'));
+ const diaryScope=d.claims.find(x=>x.claim_id==='jp-phone-daily-stack-interpretation');
+ assert(diaryScope.text.includes('誰かの視聴時間が延びたことや原因を示すものではありません'));
+ assert.match(diaryScope.source_locators.recalculation,/22行目.*G列.*I列/);
  const sellerCases=[
   ['jp-merihari-consumption-seller-2026-08-lodging','718,854','2025年8月より2.3%','客数や利用量が増えたか'],
   ['jp-merihari-consumption-seller-2026-08-restaurants','1,833,150','2025年8月より3.7%','客数や利用量が増えたか'],
