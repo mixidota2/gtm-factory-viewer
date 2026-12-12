@@ -349,6 +349,14 @@ const server = http.createServer(require('./static_server.cjs')(html));
    }
 
 
+   await page.goto(base+'#question/use-and-adoption');
+   const useRoute=page.locator('#question-detail');
+   await useRoute.getByRole('heading',{name:'使えるようになった人と、実際に使った人を分けて数える',exact:true}).waitFor({state:'visible'});
+   const useRows=useRoute.locator(':scope > .prose table tbody tr');
+   assert.equal(await useRows.count(),4);
+   for(const [i,fact] of ['25.09%','61.3%','1人1日平均42分','英国の全世帯の70%'].entries())assert.ok((await useRows.nth(i).innerText()).includes(fact),fact);
+   assert.equal(await useRoute.locator('.observation').count(),5);
+
    // Read each repaired observation card, including the expanded numeric detail, at every viewport.
    await page.goto(base+'#question/felt-value');
    const feltRoute=page.locator('#question-detail');
