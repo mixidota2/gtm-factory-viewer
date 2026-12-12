@@ -1,0 +1,129 @@
+{
+  "review_id": "insurance-theme-3-handling-versus-payment-2026-12-13",
+  "rows": {
+    "3": {
+      "before": {
+        "id": "3",
+        "title": "ネットで手続きした掛け捨て保険への支出は、2026年1〜10月に10.4%増えた",
+        "label": "ネットで手続きした掛け捨て保険への支出は、2026年1〜10月に10.4%増えた",
+        "classification": "掛け捨て保険への世帯支出",
+        "text": "総務省の家計消費状況調査では、全国の二人以上の世帯がネットで購入または手続きした掛け捨て保険への支出は、2026年1〜10月に1世帯当たり月平均1,386.4円でした。前年の同じ期間の1,255.7円より名目で10.4%増えました。コンビニなどで支払った場合も含みます。2019年の12か月平均は約581円、2025年は約1,262円です。別の家計調査で保険料6品目を足した年の月平均は、それぞれ約12,854円と13,457円でした。",
+        "value_hypothesis": "世帯当たりの支出が増えた理由は、手続きした世帯が増えたのか、保険料が上がったのか、この数字だけでは分かりません。調査は同じ世帯の行動を追っていないため、窓口からネットに切り替えた世帯の数も分かりません。",
+        "limits": "二つの調査は保険の範囲が同じと確認できないため、金額を割ってもネットで手続きした割合にはなりません。個々の契約の支払方法や件数も確認していません。",
+        "judgment_change": "窓口からネットに手続きが移ったかを知るには、同じ種類の保険で、経路ごとの契約・更新件数と保険料を比べます。手続きが楽になったかは、完了までの時間や途中でやめた件数を別に確認します。",
+        "memos": [],
+        "proxy": false,
+        "source_urls": [
+          "https://www.stat.go.jp/data/joukyou/zuhyou/netz29-m.xlsx",
+          "https://www.stat.go.jp/data/joukyou/yougo-s.html",
+          "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00200561&tstat=000000330001&cycle=0&tclass1=000001228280&tclass2val=0"
+        ],
+        "source_coverage": "総務省の月別Excel「支出金額（二人以上）」の40行で2025・2026年の1〜10月を比較しました。2019年と2025年の年平均および別調査の6品目は原表と照合しました。"
+      },
+      "before_sha256": "f193bd162ea9c628f6c4f4e27c85d262f79951a92ed54d4920a40349de702dc3",
+      "after_sha256": "b9b486489dcd0011e29da6a24676970f11b8c3ebb991bf604f0341cc73f61dd3"
+    },
+    "theme-3-text": {
+      "before": {
+        "claim_id": "theme-3-text",
+        "text": "総務省の家計消費状況調査では、全国の二人以上の世帯がネットで購入または手続きした掛け捨て保険への支出は、2026年1〜10月に1世帯当たり月平均1,386.4円でした。前年の同じ期間の1,255.7円より名目で10.4%増えました。コンビニなどで支払った場合も含みます。2019年の12か月平均は約581円、2025年は約1,262円です。別の家計調査で保険料6品目を足した年の月平均は、それぞれ約12,854円と13,457円でした。",
+        "kind": "scoped_observation_or_limit",
+        "source_urls": [
+          "https://www.stat.go.jp/data/joukyou/zuhyou/netz29-m.xlsx",
+          "https://www.stat.go.jp/data/joukyou/yougo-s.html",
+          "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00200561&tstat=000000330001&cycle=0&tclass1=000001228280&tclass2val=0",
+          "https://www.stat.go.jp/data/joukyou/2019ar/gaikyou/pdf/gk01.pdf#page=2",
+          "https://www.stat.go.jp/data/joukyou/2025ar/gaikyou/pdf/gk01.pdf#page=2",
+          "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040270655",
+          "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040409801",
+          "https://www.stat.go.jp/data/joukyou/12.html"
+        ],
+        "source_relation": "supports_observation_with_scope",
+        "verification": {
+          "checked_this_pass": true,
+          "inherited_targeted_audit": false,
+          "read_scope": "総務省の月別Excel「支出金額（二人以上）」の40行で2025・2026年の1〜10月を比較しました。2019年と2025年の年平均および別調査の6品目は原表と照合しました。",
+          "unread": "六項目の集計は家計調査の公式の保険合計ではありません。二つの調査で保険の定義や契約の種類がどこまで一致するかは未確認です。"
+        },
+        "source_locators": {
+          "exact_primary_page": "家計消費状況調査の2019年報PDF2ページと2025年報PDF2ページの保険欄、用語説明「インターネットを利用して購入した商品・サービスについて」の保険欄。 家計調査の年次CSVは符号429・757・758・759・95X・952、2019年と2025年の列。",
+          "same_period_2025_2026": "月別Excel「支出金額（二人以上）」68 保険：2025年DS40:EB40、2026年EE40:EN40。各10値の単純平均。"
+        }
+      },
+      "before_sha256": "cd6e953e5fd46553f89ad45e62e6a1ac91aee337127378f319f577d1ee592b03",
+      "after_sha256": "10d6666f1f6abb149a8b1fd073e6dcfa0e9fcebab43636669d26408505867fbc"
+    },
+    "theme-3-value_hypothesis": {
+      "before": {
+        "claim_id": "theme-3-value_hypothesis",
+        "text": "世帯当たりの支出が増えた理由は、手続きした世帯が増えたのか、保険料が上がったのか、この数字だけでは分かりません。調査は同じ世帯の行動を追っていないため、窓口からネットに切り替えた世帯の数も分かりません。",
+        "kind": "hypothesis",
+        "source_urls": [
+          "https://www.stat.go.jp/data/joukyou/zuhyou/netz29-m.xlsx",
+          "https://www.stat.go.jp/data/joukyou/yougo-s.html",
+          "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00200561&tstat=000000330001&cycle=0&tclass1=000001228280&tclass2val=0"
+        ],
+        "source_relation": "context_only; does_not_establish_hypothesis_or_test_outcome",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": false,
+          "read_scope": "保存されている本文と分析の記録に基づきます。今回は原典の該当ページを読んでいません。",
+          "unread": "原典の該当箇所は今回未読で、全ページの読了も終わっていません。URLやページへのリンクがあるだけでは、原典を読んだ証拠にはなりません。"
+        },
+        "source_locators": {
+          "exact_primary_page": "unread"
+        }
+      },
+      "before_sha256": "fc92401c0d3fce303bd02660024d4bdf8ddc2c9bec423cbf6153fce9616016ce",
+      "after_sha256": "46736f7e91f45da8d37387561a05cef4a4f6d85b1ddf7ebdde0d1dbc29480aab"
+    },
+    "theme-3-limits": {
+      "before": {
+        "claim_id": "theme-3-limits",
+        "text": "二つの調査は保険の範囲が同じと確認できないため、金額を割ってもネットで手続きした割合にはなりません。個々の契約の支払方法や件数も確認していません。",
+        "kind": "scoped_observation_or_limit",
+        "source_urls": [
+          "https://www.stat.go.jp/data/joukyou/zuhyou/netz29-m.xlsx",
+          "https://www.stat.go.jp/data/joukyou/yougo-s.html",
+          "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00200561&tstat=000000330001&cycle=0&tclass1=000001228280&tclass2val=0"
+        ],
+        "source_relation": "supports_observation_with_scope",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": false,
+          "read_scope": "保存されている本文と分析の記録に基づきます。今回は原典の該当ページを読んでいません。",
+          "unread": "原典の該当箇所は今回未読で、全ページの読了も終わっていません。URLやページへのリンクがあるだけでは、原典を読んだ証拠にはなりません。"
+        },
+        "source_locators": {
+          "exact_primary_page": "unread"
+        }
+      },
+      "before_sha256": "f21412de1050596d7ee3381f7ba1fb46c342d7b19a205324e401fd176b478c8a",
+      "after_sha256": "326c8edf9078584a39225b1e1ab44d49a550ec57306afe13ed17abdc9d37f051"
+    },
+    "theme-3-judgment_change": {
+      "before": {
+        "claim_id": "theme-3-judgment_change",
+        "text": "窓口からネットに手続きが移ったかを知るには、同じ種類の保険で、経路ごとの契約・更新件数と保険料を比べます。手続きが楽になったかは、完了までの時間や途中でやめた件数を別に確認します。",
+        "kind": "test_plan",
+        "source_urls": [
+          "https://www.stat.go.jp/data/joukyou/zuhyou/netz29-m.xlsx",
+          "https://www.stat.go.jp/data/joukyou/yougo-s.html",
+          "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00200561&tstat=000000330001&cycle=0&tclass1=000001228280&tclass2val=0"
+        ],
+        "source_relation": "context_only; does_not_establish_hypothesis_or_test_outcome",
+        "verification": {
+          "checked_this_pass": false,
+          "inherited_targeted_audit": false,
+          "read_scope": "保存されている本文と分析の記録に基づきます。今回は原典の該当ページを読んでいません。",
+          "unread": "原典の該当箇所は今回未読で、全ページの読了も終わっていません。URLやページへのリンクがあるだけでは、原典を読んだ証拠にはなりません。"
+        },
+        "source_locators": {
+          "exact_primary_page": "unread"
+        }
+      },
+      "before_sha256": "28fa12a1ba3d344019d71213edc96600cf8fe4b2ff226564b498d7c629bdf00b",
+      "after_sha256": "394660a1678e3a0a234b732049412bd73f92e99c7e8f802df45644b485acd57d"
+    }
+  }
+}
