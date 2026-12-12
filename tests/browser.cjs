@@ -322,6 +322,12 @@ const server = http.createServer(require('./static_server.cjs')(html));
     await page.waitForFunction(({id,title})=>location.hash==='#global/'+id && document.querySelector('#main h1')?.textContent===title,{id,title:globalTitle});
     assert.ok(await page.locator('#main a[href^="http"]').count()>0);
 
+    if(id==='es-hotel'){
+     const rows=page.locator('#main article.prose > .table-scroll table tbody tr');
+     assert.equal(await rows.count(),3);
+     for(const [i,value] of ['166.90ユーロ、7.32%増','133.1ユーロ、7.0%増','6.34%上昇'].entries())assert.ok((await rows.nth(i).innerText()).includes(value),value);
+     assert.equal(await page.locator('#main .observation').count(),3);
+    }
     if(id==='us-electricity'){
      const archive='https://www.eia.gov/electricity/monthly/archive/september2026.zip';
      assert.equal(await page.locator('#main .observation').count(),4);

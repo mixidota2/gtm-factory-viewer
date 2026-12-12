@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'b812353bff592ff97840647246f2169420db0bd0e6c07f4bce6401d978f6a461','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'250d2dfe974189ceba916446cc831bde4bee71b360eb7e06a909a238b2f2a134','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -44,7 +44,8 @@ module.exports=function(candidate){
  const esCard=d.editorial.cards.find(c=>c.id==='es-hotel');
  assert.deepEqual(esCard.observations,['es-nights','es-adr','es-annual']);
  assert.equal(esCard.text,`# ${esCard.title}\n\n${esCard.entry}\n\n${esCard.body}\n\n## 根拠と確認範囲\n${esCard.text.split('\n## 根拠と確認範囲\n')[1]}`);
- for(const phrase of ['人泊を掛けても客室売上にはなりません','価格指数は同じ月に6.34%','366,146,835人泊','国籍ではなく居住地']) assert.ok(esCard.body.includes(phrase),phrase);
+ for(const phrase of ['人泊を掛けても客室売上にはなりません','6.34%上昇','366,146,835人泊','国籍ではなく居住地','133.1ユーロ、7.0%増','空室も含めて提供した客室','この76.1%をADRに掛けてRevPARを求めることはできません']) assert.ok(esCard.body.includes(phrase),phrase);
+ assert.match(esCard.text,/124\.4ユーロから2026年8月の133\.1ユーロ/);
  const esStats=Object.fromEntries(d.editorial.observations.filter(o=>esCard.observations.includes(o.id)).map(o=>[o.id,o.values]));
  assert.deepEqual(esStats['es-nights'],{august_2026_person_nights:48798426,august_yoy_pct:1.38,resident_yoy_pct:-1.11,nonresident_yoy_pct:2.77,january_august_yoy_pct:1.45});
  assert.deepEqual(esStats['es-adr'],{adr_eur:166.9,adr_yoy_pct:7.32,hotel_price_index_yoy_pct:6.34});
