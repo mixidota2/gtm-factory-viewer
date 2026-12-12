@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'ef500bb9db90ea3b9dcb59a23a6c0a2e880e42f871040b21bb716c5e2c451722','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'e7ed9a2de269c2c99a57374fe5575dd59eb4a57a60697636815d2d024e25001f','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -190,6 +190,15 @@ module.exports=function(candidate){
  for(const token of ['15.7ポイント','訪問介護事業所の54.1%に送れるという意味ではありません','各種類の対象事業所','29.90時間から20.92時間','001777064.pdf#page=19'])assert(careplan.text.includes(token),token);
  assert.equal((5.06+10.56+14.28).toFixed(2),'29.90');
  assert.equal((3.41+2.67+3.03+11.81).toFixed(2),'20.92');
+ const sendingCosts=[[377.0,168.3,8658.0],[302.5,56.1,1942.5],[344.1,56.1,2220.0],[295.0,32.3,370.0]];
+ const careplanClaim=d.claims.find(c=>c.claim_id==='jp-careplan-link-surge-observation');
+ const totals=sendingCosts.map(xs=>xs.reduce((sum,v)=>sum+v).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+'円');
+ assert.deepEqual(totals,['9,203.3円','2,301.1円','2,620.2円','697.3円']);
+ for(const v of totals){assert(careplan.text.includes(v),v);assert(careplanClaim.text.includes(v),v);}
+ for(const phrase of ['居宅介護支援（8事業所）','訪問系・通所系（19事業所）','支払い総額ではありません','22事業所を対象にした集計'])
+  assert(careplan.text.includes(phrase),phrase);
+ assert(careplanClaim.source_urls.some(u=>u.endsWith('001769518.pdf#page=33')));
+ assert.match(careplanClaim.source_locators.pilot_sending_cost,/費用の表では居宅介護支援8事業所、訪問系・通所系19事業所/);
  const logistics=d.markets.find(m=>m.id==='jp-logistics-wait-report.md');
  assert.equal(logistics.text.split('\n\n')[1],logistics.summary);
  const durations=[...logistics.text.matchAll(/^\| (荷待ち|荷役|付随する作業|荷待ち・荷役・付随する作業の合計) \| ([^|]+) \| ([^|]+) \| ([^|]+)減 \|$/gm)];
