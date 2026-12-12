@@ -264,7 +264,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
 
    await page.goto(base+'#overview');
    const overview=page.locator('#overview');
-   for(const heading of ['5つの事例で、増えたものを見分ける','コーヒーは支出が24.0%増え、購入量も3.8%増えた','どこまで調べたか'])
+   for(const heading of ['5つの事例で、増えたものを見分ける','コーヒーは支出が24.0%増え、購入量も3.8%増えた','100g当たりの額は、12か月では上がり、10月だけでは下がった','どこまで調べたか'])
     assert.equal(await overview.getByRole('heading',{name:heading,exact:true}).count(),1);
    await overview.getByRole('link',{name:'ケアプラン連携の記事',exact:true}).click();
    await page.waitForFunction(()=>location.hash==='#markets/jp-careplan-link-surge.md' && document.querySelector('#main h1')?.textContent.includes('61.3%'));

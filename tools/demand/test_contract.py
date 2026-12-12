@@ -324,6 +324,27 @@ class ReviewedRenderer(unittest.TestCase):
   self.assertIsNone(report['reviewed_three_sector_comparison'])
   self.assertTrue(any(x['target']=='/comparison' for x in report['issues']))
 
+ def test_coffee_october_preserves_the_review_chain_and_fails_closed(self):
+  code,report=self.evaluate(self.current)
+  self.assertEqual(code,0)
+  self.assertEqual(report['reviewed_tver_playback_share']['coffee_october']['review_id'],
+                   'coffee-month-and-annual-unit-values-2026-12-12')
+  self.assertIsNotNone(report['reviewed_coffee_overview'])
+  self.assertIsNotNone(report['reviewed_rental_overview'])
+  self.assertFalse(report['publish_allowed'])
+  for old,new in [('約445円から約423円へ5.0%下がります','約445円から約425円へ4.5%下がります'),
+                  ('調査世帯の6分の1','調査世帯のすべて')]:
+   with self.subTest(changed=old):
+    raw=self.current.replace(old.encode(),new.encode(),1)
+    self.assertNotEqual(raw,self.current)
+    code,report=self.evaluate(raw)
+    self.assertEqual(code,3)
+    self.assertIsNone(report['reviewed_tver_playback_share'])
+    self.assertTrue(any(x['target']=='/overview/text' for x in report['issues']))
+  code,report=self.evaluate(self.current,source_failure='nursery')
+  self.assertEqual(code,3)
+  self.assertTrue(any(x['target']=='nursery' for x in report['issues']))
+
  def test_rental_availability_keeps_exact_earlier_overview_sources(self):
   code,report=self.evaluate(self.current)
   self.assertEqual(code,0)

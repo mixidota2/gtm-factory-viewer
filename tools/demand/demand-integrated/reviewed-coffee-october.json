@@ -1,0 +1,15 @@
+{
+  "review_id": "coffee-month-and-annual-unit-values-2026-12-12",
+  "predecessor_sha256": "a607fad10de2506026e95db23aa6f5125408c21f7acbc2886ba3bbf5cebc9470",
+  "candidate_sha256": "179f512a6f6cc513462c540ae106766e157e4e922585cb60c79abe3aa484d8f0",
+  "offset": 6737,
+  "length": 2095,
+  "after_sha256": "9885e12ba5a509c55ad3cada74032e115b2255c63ffb720f6e30f00d37d5f7dd",
+  "before": "## コーヒーは支出が24.0%増え、購入量も3.8%増えた\n\n総務省の家計調査では、全国の二人以上の世帯が2026年10月までの12か月にコーヒーへ使った金額は、1世帯当たり11,259円でした。その前の12か月の9,082円と比べて24.0%増えました。購入量も2,462gから2,556gへ3.8%増えました。ここでいうコーヒーは豆や粉、顆粒などで、インスタントも含みます。缶やペットボトルなどのコーヒー飲料や、店で飲むコーヒーは含みません。\n\n10月だけを前年同月と比べると、支出は837円から905円へ8.1%増え、購入量は188gから214gへ13.8%増えました。8月までの12か月では購入量にほとんど差がありませんでしたが、9月と10月を含むように集計期間をずらすと、購入量も前年を上回りました。\n\n12か月分の支出を購入量で割ると、100g当たりの平均額は369円から440円へ19.4%上がりました。この平均額は、買った商品の内訳が変わるだけでも動きます。同じ商品がどのくらい値上がりしたかは分かりません。また、統計局は、調査を始めた月の世帯から得た平均価格で、全調査世帯の平均支出額を割って食品の購入量を推計します。購入量は、全調査世帯が記録した重量を合計した値ではありません。この結果から、実際に飲んだ量、買う世帯の割合、単身世帯や外食を含む市場全体の動きは分かりません。\n\n出典：総務省「家計調査」第4-1表、分類382。各年の[2024年9月](https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040221821)・[10月](https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040226501)、[2025年9月](https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040364569)・[10月](https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040378872)、[2026年9月](https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040523970)・[10月](https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040539058)で、全国の二人以上の世帯の1世帯当たりの支出と購入量を確かめました。以前の12か月合計に、集計期間に入る9月と10月の値を足し、期間から外れる9月と10月の値を引きました。品目の範囲は[2020年版](https://www.stat.go.jp/data/kakei/kou2020/zuhyou/kouh2020.xlsx)と[2025年版](https://www.stat.go.jp/data/kakei/kou2025/zuhyou/kouh2025.xlsx)の収支項目分類、購入量の計算は[総務省の用語解説](https://www.stat.go.jp/data/kakei/kaisetsu.htm)を参照しました。\n\n",
+  "source_scope": "October 2025 and 2026, Family Income and Expenditure Survey table 4-1, nationwide households with two or more persons, item 382 and calculation of monthly and annual unit values. Original source checks still required.",
+  "sources": [
+    "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040378872",
+    "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040539058",
+    "https://www.stat.go.jp/data/kakei/kaisetsu.htm"
+  ]
+}

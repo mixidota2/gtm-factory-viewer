@@ -152,10 +152,37 @@ def reviewed_rental_availability_predecessor(value):
   return None
  return prior,{k:row[k] for k in ('review_id','candidate_sha256','predecessor_sha256','source_scope','sources')}
 
+COFFEE_OCTOBER_FILE = pathlib.Path(__file__).with_name('reviewed-coffee-october.json')
+
+def reviewed_coffee_october_predecessor(value):
+ # Restore just the exact coffee passage, then run the older overview chain unchanged.
+ if type(value) is not str or not COFFEE_OCTOBER_FILE.exists():
+  return None
+ row=json.loads(COFFEE_OCTOBER_FILE.read_text())
+ if (set(row)!={'review_id','predecessor_sha256','candidate_sha256','offset','length','after_sha256','before','source_scope','sources'}
+     or digest(value)!=row['candidate_sha256']):
+  return None
+ start,length=row['offset'],row['length']
+ if type(start) is not int or type(length) is not int or start<=0 or length<=0 or start+length>=len(value) or value[start-1]!='\n':
+  return None
+ after=value[start:start+length];before=row['before']
+ if (digest(after)!=row['after_sha256'] or value.count(after)!=1
+     or not all(part.startswith('## コーヒーは支出が') and part.endswith('\n\n') for part in (after,before))
+     or not value[start+length:].startswith('## 国内旅行でレンタカー')):
+  return None
+ prior=value[:start]+before+value[start+length:]
+ if digest(prior)!=row['predecessor_sha256']:
+  return None
+ return prior,{k:row[k] for k in ('review_id','candidate_sha256','predecessor_sha256','source_scope','sources')}
+
 TVER_PLAYBACK_FILE = pathlib.Path(__file__).with_name('reviewed-tver-playback-share.json')
 
 def reviewed_tver_playback_predecessor(data):
  value=data['overview'].get('text')
+ coffee_october=reviewed_coffee_october_predecessor(value)
+ if coffee_october:
+  value=coffee_october[0]
+  data={**data,'overview':{**data['overview'],'text':value}}
  rental=reviewed_rental_availability_predecessor(value)
  if rental:
   data={**data,'overview':{**data['overview'],'text':rental[0]}}
@@ -176,7 +203,11 @@ def reviewed_tver_playback_predecessor(data):
    return None
   if name!='overview' and card.get('source_urls')!=expected['source_urls']:
    return None
- return old['overview'],{**row,'rental_availability':rental[1]} if rental else row
+ if rental:
+  row={**row,'rental_availability':rental[1]}
+ if coffee_october:
+  row={**row,'coffee_october':coffee_october[1]}
+ return old['overview'],row
 
 VIDEO_OVERVIEW_FILE = pathlib.Path(__file__).with_name('reviewed-video-overview.json')
 
@@ -523,6 +554,9 @@ def run(html,baseline,pdfs,out,supplemental_pdfs=None):
     if 'rental_availability' in tver_playback_review:
      dependency['evidence_status']='exact rental availability revision and original overview/source chain; rental sources not refetched by this check'
      dependency['review_id']=tver_playback_review['rental_availability']['review_id']
+    if 'coffee_october' in tver_playback_review:
+     dependency['evidence_status']='exact coffee monthly and annual comparison; previous overview and original source checks still required'
+     dependency['review_id']=tver_playback_review['coffee_october']['review_id']
   coffee_scope=coffee_review if pointer==COFFEE_SCOPE_POINTER else None
   if coffee_scope:
    dependency['evidence_status']='exact coffee line; all other scope bytes match the approved childcare dependency'
