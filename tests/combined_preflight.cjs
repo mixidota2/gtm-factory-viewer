@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'88c431de05ebc6446c44263cf34825520fcee4b1d5cb7c7fa10e9389e0d74eff','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'ef500bb9db90ea3b9dcb59a23a6c0a2e880e42f871040b21bb716c5e2c451722','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -213,6 +213,17 @@ module.exports=function(candidate){
  assert.equal(dental.summary,dentalClaim.text);assert(dental.text.includes(dental.summary));
  assert(dental.text.includes('未回答の全施設が導入済みと仮定すると48.3%'));
  assert(dental.text.includes('12%')&&dental.text.includes('4,209件'));
+ const schedule=[[838,'1.9'],[1454,'3.3'],[6400,'14.3'],[17384,'39.0']];
+ assert.equal(schedule.reduce((n,[v])=>n+v,0),26076);
+ for(const [n,p] of schedule){
+  assert.equal((n/44609*100).toFixed(1),p);
+  assert(dental.text.includes('| '+n.toLocaleString('en-US')+' | '+p+'% |'));
+ }
+ assert.equal((17384/26076*100).toFixed(1),'66.7');
+ assert.equal(((838+1454)/26076*100).toFixed(1),'8.8');
+ for(const phrase of ['26,076施設だけを分母にすると66.7%','2,292施設で、未導入の8.8%','契約や購入、導入が済んだ施設の数ではありません'])
+  assert(dental.text.includes(phrase),phrase);
+ assert.match(dentalClaim.verification.read_scope,/12月12日にPDF14ページ.*2,292施設（8\.8%）/);
  assert.deepEqual(dentalClaim.source_locators[0].visual_pages,[14,36]);
  assert.match(dentalClaim.verification.read_scope,/2026年12月2日.*2026年12月8日/);
  assert.equal(dentalClaim.source_locators[1].url,'https://www.mhlw.go.jp/content/10808000/001748290.pdf#page=6');
