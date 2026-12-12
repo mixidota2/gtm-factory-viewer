@@ -102,6 +102,11 @@ const server = http.createServer(require('./static_server.cjs')(html));
     }
     assert.ok((await detail.innerText()).includes(theme.title));
     assert.deepEqual(await detail.locator('h4').allTextContents().then(xs=>xs.slice(0,3)),['利用者にどう役立つか','この数字だけでは分からないこと','次に確かめること']);
+    if(theme.id==='2'){
+     const care=await detail.innerText();
+     for(const phrase of ['有効ライセンス数を全国の対象事業所数で割った','2025年5月末は5.3%、2026年10月末は61.3%','居宅介護支援は69.8%、訪問介護は54.1%','22事業所では6.11時間から5.72時間','月平均は0.73時間増えました','送受信が必要だった取引先のうち'])
+      assert.ok(care.includes(phrase),phrase);
+    }
     if(theme.id==='5'){
      const tv=await detail.innerText();
      for(const phrase of ['全再生に占めるテレビの割合は約33%から約35%','約4,100万回（約43%）','約5,400万回はテレビ以外','人を1人ずつ数えた結果ではありません','同じ月にテレビで見た人が他の端末でも見ているか'])
