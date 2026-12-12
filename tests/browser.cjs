@@ -351,7 +351,12 @@ const server = http.createServer(require('./static_server.cjs')(html));
 
    // Read each repaired observation card, including the expanded numeric detail, at every viewport.
    await page.goto(base+'#question/felt-value');
-   for(const id of ['jp-law-concerns','jp-reuse-intent','jp-food-effects']){
+   const feltRoute=page.locator('#question-detail');
+   await feltRoute.getByRole('heading',{name:'何を尋ね、誰の回答を数えたか',exact:true}).waitFor({state:'visible'});
+   const feltTable=feltRoute.locator(':scope > .prose table');
+   assert.equal(await feltTable.locator('tbody tr').count(),4);
+   for(const phrase of ['426人','103人','144人','520人'])assert.ok((await feltTable.innerText()).includes(phrase),phrase);
+   for(const id of ['jp-construction-burden','jp-law-concerns','jp-reuse-intent','jp-food-effects']){
     const expected=data.editorial.observations.find(o=>o.id===id);
     assert.ok(expected?.label,id+': configured label');
     const card=page.locator('#question-detail .observation').filter({has:page.getByRole('heading',{name:expected.label,exact:true})});
