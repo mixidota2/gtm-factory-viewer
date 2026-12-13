@@ -322,6 +322,12 @@ const server = http.createServer(require('./static_server.cjs')(html));
     await page.waitForFunction(({id,title})=>location.hash==='#global/'+id && document.querySelector('#main h1')?.textContent===title,{id,title:globalTitle});
     assert.ok(await page.locator('#main a[href^="http"]').count()>0);
 
+    if(id==='uk-video'){
+     const rows=page.locator('#main article.prose > .table-scroll table tbody tr');
+     assert.equal(await rows.count(),3);
+     for(const [i,value] of ['51.7億ポンド','1人1日42分','71%（2,100万世帯）'].entries())assert.ok((await rows.nth(i).innerText()).includes(value),value);
+     assert.equal(await page.locator('#main .observation').count(),3);
+    }
     if(id==='es-hotel'){
      const rows=page.locator('#main article.prose > .table-scroll table tbody tr');
      assert.equal(await rows.count(),3);

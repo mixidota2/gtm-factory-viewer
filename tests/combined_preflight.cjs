@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'fc432096f01a34a700e9015be4a1954895062402862e278c0bab9c7c91e2fd1c','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c6b1a4f19e2587e7185436a554b4109e9026a30f394a7be35881a2e2eaa02525','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -66,6 +66,8 @@ module.exports=function(candidate){
  assert.deepEqual(ukCard.observations,['uk-revenue','uk-viewing','uk-households']);
  assert.equal(ukCard.text,`# ${ukCard.title}\n\n${ukCard.entry}\n\n${ukCard.body}\n\n## 根拠と確認範囲\n${ukCard.text.split('\n## 根拠と確認範囲\n')[1]}`);
  for(const v of ['概要だけが267分','1人1日263分','2024年を40分、2025年を42分','丸め前の値','英国の4歳以上全体','家庭外で見た時間と配信サービスNOWは入りません','2026年第1四半期','有料契約だけの世帯割合、視聴者数、契約総数や純増は分かりません']) assert.ok(ukCard.body.includes(v),v);
+ for(const phrase of ['2026年7〜9月','71%（2,100万世帯）','70.3%','69.7%','有料契約と無料試用を含む','答えた人が契約者とは限らず'])assert.ok(ukCard.text.includes(phrase),phrase);
+ assert.match(ukCard.text,/7〜9月の公表（11月12日）.*barb\.co\.uk/);
  const ukStats=Object.fromEntries(d.editorial.observations.filter(o=>ukCard.observations.includes(o.id)).map(o=>[o.id,o.values]));
  assert.deepEqual(ukStats,{'uk-revenue':{'2024':4.37,'2025':5.17},'uk-viewing':{svod_avod:42},'uk-households':{share_pct:70}});
  assert.match(ukCross.text,/図29では2024年が40分、2025年が42分/);
