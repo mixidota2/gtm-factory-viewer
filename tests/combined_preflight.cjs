@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'b6d4a5076e3ca6162fab206785b847b73c537184a5e119be6b188ae8b0ae574c','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'2a905548d64192ae5065ff8751babc0fa80932cf6fb78726821cf8c6565c488f','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -87,11 +87,15 @@ module.exports=function(candidate){
  assert.equal(constructionLead,market.summary);
  assert.match(market.text,/導入済みの回答で52[.]1%、未導入の回答で14[.]5%/);
  assert.ok(market.text.includes('導入前後の変化ではありません'));
- assert.match(market.text,/全体は約26[.]5%になり、Q2の19[.]7%と一致しません/);
+ assert.match(market.text,/仮にQ10にも導入済み136件と未導入290件がすべて入っていたとすると、52[.]1%と14[.]5%をその回答数で重み付けした全体の割合は約26[.]5%になります。Q2の19[.]7%と一致しません/);
+ assert.match(market.text,/Q10で各グループの有効回答が何件だったかは確認できません。26\.5%は仮定を置いた計算で、公表された全体の割合ではありません/);
+ assert.equal(((136*52.1+290*14.5)/426).toFixed(1),'26.5');
+ assert.equal((18.1+1.6).toFixed(1),'19.7');
  assert.match(construction.text,/19[.]7%.*26[.]5%と一致せず/);
  assert.ok(construction.source_urls.some(u=>u.endsWith('survey-sekokanriapps-202604-10.webp')));
- assert.match(constructionLead,/426件のうち136件（31\.9%）.*136件のうち.*39件（28\.7%）.*62\.5%.*利用や支払いが以前より増えたことを示す数字ではありません.*実際に契約したかも分かりません/);
- assert.match(market.text,/39件に理由を尋ねました.*46\.2%.*28\.2%.*分母は39件/);
+ assert.match(constructionLead,/建設業で働く人から426件の回答があり、施工管理アプリを導入済みとする回答は136件（31\.9%）.*136件のうち.*39件（28\.7%）.*62\.5%.*実際に契約したかも分かりません.*以前よりアプリを多く使うようになったか、支払いが増えたかは、この調査からは分かりません/);
+ assert.match(market.text,/426件は建設業で働く人からの回答数です。同じ会社から何人が答えたか分からない/);
+ assert.match(market.text,/検討していると答えた人に理由を尋ねました。39件の回答のうち.*46\.2%.*28\.2%.*分母は39件/);
  for(const [n,base,want] of [[136,426,'31.9'],[39,136,'28.7'],[18,39,'46.2'],[11,39,'28.2']])assert.equal((100*n/base).toFixed(1),want);
  for(const entry of ['68.5% | 62.5%','8.5% | 20.6%','元請けへの提出時だけの転記を測った数字ではありません','独立した二つの調査として数えていません','kinoyoken_rev58_kaisetsu.pdf#page=14','survey-sekokanriapps-202604-06.webp','survey-sekokanriapps-202604-07.webp'])assert.ok(market.text.includes(entry),entry);
  assert(security.source_urls.some(u=>u.endsWith('r5keibigyougaikyou.pdf#page=6')));assert(!JSON.stringify(security).includes('印刷5頁'));
