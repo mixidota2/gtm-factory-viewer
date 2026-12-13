@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'1dcf2dbddc35bebef65c5f80d1b56ce975de081a3ccb1cd9bd7ce62b4101058d','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'9a07a12042f27c23c366cd6c4cbac919fc1ed58bae31835924c36aa6c99efb33','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -130,7 +130,11 @@ module.exports=function(candidate){
  assert.match(shipments.calculation,/128\.5%.*158\.6%.*125\.5%.*158\.7%/);
  assert.deepEqual([[1285,1255],[1586,1587]].map(([amount,units])=>Number(((amount/units-1)*100).toFixed(2))),[2.39,-0.06]);
  const average=shipments.text.split('\n\n').at(-1);
- assert(air.text.includes(average));
+ assert.match(air.text,/1台当たりの金額の変化を計算すると、2026年4〜9月は前年同期より約2\.4%増、10月は前年同月とほぼ同じです/);
+ assert.match(air.text,/出荷した機種の組み合わせが変わってもこの平均は動くため、同じ機種の出荷価格や店頭価格とは区別します/);
+ assert.match(air.text,/91\.5万台と前年同月より41\.8%増えました。同じ9月に家計調査で家計が買った台数は前年を下回っています/);
+ assert.match(air.text,/11月の出荷実績を12月18日14時ごろに発表する予定/);
+ assert(air.text.includes('https://www.jema-net.or.jp/stat/kakoku.html'));
  assert.match(average,/4〜9月に前年同期より約2\.4%上がりました。10月は前年同月とほぼ同じでした/);
  assert.match(average,/同じ機種の出荷価格や店頭価格がどう変わったかは分かりません/);
  const rawQuantities=[...air.text.matchAll(/\| (0\.\d{3})台 → (0\.\d{3})台 \|/g)];

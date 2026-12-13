@@ -621,7 +621,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
      'Joshin（主要な品種別）+97.8%+10.3%',
      'コジマ（全店）−5.3%+9.5%'
     ]);
-    assert.ok(body.includes('エアコン単独の前年比がないため')&&body.includes('エアコンだけの数字ではありません'));
+    assert.ok(body.includes('エアコンがやや低調')&&body.includes('単独の前年比は確認できないため表には加えません')&&body.includes('エアコンだけを数えた数字ではありません'));
+    assert.ok((await comparison.innerText()).includes('11月の出荷実績を12月18日14時ごろに発表する予定'));
+    assert.equal(await page.locator('#main article.prose a[href="https://www.jema-net.or.jp/stat/kakoku.html"]').count(),1);
     assert.equal(await page.locator('#main details.claim-evidence').count(),3);
     for(const source of [...new Set(data.claims.filter(c=>c.claim_id.startsWith('jp-aircon-rebound-divergence-')).flatMap(c=>c.source_urls))])assert.ok(await page.locator('#main a').evaluateAll((links,url)=>links.some(a=>a.getAttribute('href')===url),source),source);
     assert.ok(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth),'aircon article must not overflow');
