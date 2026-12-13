@@ -322,6 +322,15 @@ const server = http.createServer(require('./static_server.cjs')(html));
     await page.waitForFunction(({id,title})=>location.hash==='#global/'+id && document.querySelector('#main h1')?.textContent===title,{id,title:globalTitle});
     assert.ok(await page.locator('#main a[href^="http"]').count()>0);
 
+    if(id==='in-upi'){
+     const rows=page.locator('#main article.prose > .table-scroll table tbody tr');
+     assert.equal(await rows.count(),2);
+     for(const [i,values] of [['31日','25,466.70','821.51'],['30日','24,715.00','823.83']].entries()){
+      const row=await rows.nth(i).innerText();
+      for(const value of values)assert.ok(row.includes(value),value);
+     }
+     assert.equal(await page.locator('#main .observation').count(),3);
+    }
     if(id==='uk-video'){
      const rows=page.locator('#main article.prose > .table-scroll table tbody tr');
      assert.equal(await rows.count(),3);
