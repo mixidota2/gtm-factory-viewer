@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c931e761b704a3a22cbd27c0a6bdff81f2ecc82765ba0ac6b7f808143b6d00bb','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'b6d4a5076e3ca6162fab206785b847b73c537184a5e119be6b188ae8b0ae574c','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -106,8 +106,16 @@ module.exports=function(candidate){
  assert(foodClaim.text.includes('120人のうち99.2%'));
  assert.match(foodClaim.text,/営業時間外が25[.]0%、営業時間中が16[.]7%.*複数回答/);
  for(const token of ['ハローワーク以外での募集は含まれません','全国の店舗を数えた値ではない','何らかの効果を感じた人が99.2%','103人のうち89.3%','効果がどれだけ改善したかは判断できません'])assert(food.text.includes(token),token);
- for(const token of ['有効回答1,929件','99.2%はその項目だけを選んだ割合ではなく','シフト作成だけが短くなった人の割合ではありません','何分減ったか','営業時間外の労働時間が短くなったと答えた人が25.0%','営業時間中の労働時間が短くなったと答えた人が16.7%','二つの割合を足して'])assert(food.text.includes(token),token);
+ for(const token of ['有効回答1,929件','99.2%は時間が短くなった人の割合ではありません','シフト作成だけが短くなった人の割合でもありません','何分減ったか','営業時間外の労働時間が短くなったと答えた人が25.0%','営業時間中の労働時間が短くなったと答えた人が16.7%','二つの割合を足して'])assert(food.text.includes(token),token);
  assert.match(foodClaim.population_denominator,/899人.*120人.*103人/);
+ assert.equal(food.text.split('\n\n')[0],'# '+food.title);
+ assert.equal(food.text.split('\n\n')[1],food.summary);
+ assert.equal((120/899*100).toFixed(1),'13.3');
+ assert.match(food.text,/22\.0%には.*すでに導入した人も入っています/);
+ assert.match(food.text,/25\.0%は、この項目を選んだ人の割合です。労働時間が25\.0%減ったという意味でも/);
+ assert.match(food.text,/「効果はない」「活用できていない」という回答を、効果があった人には数えていません/);
+ assert.match(food.text,/両方を選んだ人が何人いたかは分かりません。二つの割合を足しても、どちらかの時間が短くなった人の割合は求められません/);
+ assert.match(food.text,/2024年は経営者の調査で、2026年は経営者に加えて役員も答えています/);
  const foodInterpretation=d.claims.find(c=>c.claim_id==='jp-food-store-ops-shortage-interpretation');
  assert.match(foodInterpretation.text,/作業時間や支払いを計測した結果ではありません/);
  const air=d.markets.find(m=>m.id==='jp-aircon-rebound-divergence.md');
