@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'250d2dfe974189ceba916446cc831bde4bee71b360eb7e06a909a238b2f2a134','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'754a0a6adc3bb68b3b9193fa3a7aa2a95af18feb6e9124345e2f72be23839bc6','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -776,7 +776,10 @@ function checkVintageElectricity(data) {
  const names=['us-household','us-commercial','us-industrial','us-all'];
  assert.deepEqual(power.observations,names);
  assert.equal(power.body.split(archive).length,2);
- assert.equal(power.text.split(archive).length,6); // Article and all four source sections.
+ assert.equal(power.text.split(archive).length,3); // Body and consolidated original-source section.
+ assert.equal(power.text,`# ${power.title}\n\n${power.entry}\n\n${power.body}\n\n## 根拠と確認範囲\n${power.text.split('\n## 根拠と確認範囲\n')[1]}`);
+ for(const phrase of ['503.38億kWh','459.32億kWh','純増の約91%','全販売量の91%を占めるという意味ではなく','全部門（運輸を含む）','1月からの暦年累計ではありません']) assert.ok(power.body.includes(phrase),phrase);
+ for(const phrase of ['1,511.617 → 1,512.462','1,477.431 → 1,523.363','1,042.720 → 1,046.292','4,039.004 → 4,089.342','B54:F55','28〜35日']) assert.ok(power.text.includes(phrase),phrase);
  assert.ok(power.body.includes('2026年9月24日に公表した2026年7月までの月報'));
  assert.ok(power.body.includes('確報に置き換えていません'));
  assert.ok(power.body.includes('AIやデータセンターが使った電気が増えたとは判断できません'));
