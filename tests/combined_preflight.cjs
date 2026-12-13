@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'754a0a6adc3bb68b3b9193fa3a7aa2a95af18feb6e9124345e2f72be23839bc6','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'fc432096f01a34a700e9015be4a1954895062402862e278c0bab9c7c91e2fd1c','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -776,6 +776,8 @@ function checkVintageElectricity(data) {
  const names=['us-household','us-commercial','us-industrial','us-all'];
  assert.deepEqual(power.observations,names);
  assert.equal(power.body.split(archive).length,2);
+ for(const phrase of ['2026年11月24日公表分','2.27%増','4.09%','2.45%','純増の約61%','2025年以前の値は確報、2026年の値は暫定値','8〜9月の販売だけで生じたとは言えません'])assert.ok(power.body.includes(phrase),phrase);
+ for(const url of ['https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_1','https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_2'])assert.ok(power.text.includes(url),url);
  assert.equal(power.text.split(archive).length,3); // Body and consolidated original-source section.
  assert.equal(power.text,`# ${power.title}\n\n${power.entry}\n\n${power.body}\n\n## 根拠と確認範囲\n${power.text.split('\n## 根拠と確認範囲\n')[1]}`);
  for(const phrase of ['503.38億kWh','459.32億kWh','純増の約91%','全販売量の91%を占めるという意味ではなく','全部門（運輸を含む）','1月からの暦年累計ではありません']) assert.ok(power.body.includes(phrase),phrase);

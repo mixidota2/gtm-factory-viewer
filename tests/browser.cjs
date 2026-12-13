@@ -329,6 +329,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
      assert.equal(await page.locator('#main .observation').count(),3);
     }
     if(id==='us-electricity'){
+     const newer=await page.locator('#main article.prose > p').nth(0).innerText();
+     for(const fact of ['2026年9月まで','2.27%','8.32%','7月まで'])assert.ok(newer.includes(fact),fact);
+
      const rows=page.locator('#main article.prose > .table-scroll table tbody tr');
      assert.equal(await rows.count(),4);
      for(const [i,facts] of [['0.06%','6.62%','6.56%'],['3.11%','9.14%','5.85%'],['0.34%','6.51%','6.15%'],['1.25%','7.52%','6.20%']].entries()){
