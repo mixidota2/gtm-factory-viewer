@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'7b011554105284e7026bf2dc9d2151da0d39037b90c80b951a8baa89c4e2bd48','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'f0e02b6afc251eb463fee59ba35b5206e46c6808e871490c43b1b8df3ae8fe52','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -317,7 +317,7 @@ module.exports=function(candidate){
  assert.equal(21+47+102+124+25,319);
  assert.equal(29+39+67+128+19,282);
  for (const [n,d,want] of [[68,319,'21.32'],[68,282,'24.11'],[21,319,'6.58'],[29,282,'10.28'],[263,282,'93.26'],[29,68,'42.65']])assert.equal((100*n/d).toFixed(2),want);
- assert.match(care.text,/93\.26%.*263施設を282施設で割った.*導入済みの68施設.*導入しなかった67施設.*128施設（45\.39%）.*これから購入する施設の割合ではありません/);
+ assert.match(care.text,/93\.26%.*263施設を282施設で割った.*128施設（45\.39%）.*導入済みの68施設.*導入しなかった67施設.*これから購入する施設の割合ではありません/);
  assert(care.text.includes('R6digital.pdf#page=12'));
  for(const n of ['262／269（97.40%）','29／68（42.65%）','8,899','72.2%','13.2%','53.8%'])assert(care.text.includes(n),n);
  assert(care.text.includes('音声入力だけの効果や、実際に短くなった時間は分かりません'));
