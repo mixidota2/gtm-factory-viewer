@@ -1,4 +1,4 @@
-const fs=require('fs'),assert=require('assert/strict');
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  const html=fs.readFileSync(candidate,'utf8'),d=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const id='jp-fastfood-customer-count';const m=d.markets.filter(x=>x.id===id+'.md');assert.equal(m.length,1);assert.equal(m[0].proxy_map,false);
@@ -10,9 +10,26 @@ module.exports=function(candidate){
  assert.equal(article.split(category).length,2);
  assert.match(category,/和風が最も高く、5,478店で7[.]0%増.*持ち帰り米飯・回転寿司で、4,160店で1[.]6%増.*店の数は和風で2[.]1%増え.*0[.]5%減りました.*同じ店舗だけを比べた結果ではありません/);
  assert.match(c[0].source_locators.category_october,/PDF2頁.*10月度全店データ/);
- const groupGrowth=[5.7,7.0,6.4,1.6,2.3], shops=[7492,5478,1814,4160,2924];
- assert.deepEqual([groupGrowth.indexOf(Math.max(...groupGrowth)),groupGrowth.indexOf(Math.min(...groupGrowth))],[1,3]);
- assert.equal(shops.reduce((a,b)=>a+b,0),21868);
+ // Manually checked against the rendered PDF table, not reconstructed from a store total.
+ const bytes=fs.readFileSync(path.join(__dirname,'fixtures/jfnet-fastfood-2026-10.json'));
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),'4f149996425ef7fa1e2547fc6f8da8895cac3c616c1b05c6ed61284e6ac5fc79','JF table transcription changed; recheck each row against PDF page 2');
+ const jf=JSON.parse(bytes);
+ assert.ok(c[0].source_urls.includes(jf.source_url));
+ const entries=Object.entries(jf.groups);
+ assert.deepEqual(entries.map(([name])=>name),['洋風','和風','麺類','持ち帰り米飯・回転寿司','その他']);
+ const byCustomers=[...entries].sort((a,b)=>b[1].customers-a[1].customers);
+ const [highName,high]=byCustomers.at(0),[lowName,low]=byCustomers.at(-1);
+ const count=n=>n.toLocaleString('en-US');
+ const change=p=>Math.abs(p-100).toFixed(1)+'%'+(p<100?'減':'増');
+ assert.ok(category.includes(highName+'が最も高く、'+count(high.shops)+'店で'+change(high.customers)));
+ assert.ok(category.includes(lowName+'で、'+count(low.shops)+'店で'+change(low.customers)));
+ assert.ok(category.includes('店の数は'+highName+'で'+change(high.shop_count)+'え'));
+ assert.ok(category.includes(lowName+'で'+change(low.shop_count)+'りました'));
+ assert.equal(entries.reduce((sum,[,r])=>sum+r.shops,0),jf.total.shops);
+ assert.ok(article.includes(jf.total.companies+'社・'+count(jf.total.shops)+'店'));
+ assert.ok(m[0].summary.includes(change(jf.total.customers)+'えました'));
+ // Companies can occur in more than one category; their row counts cannot give the total.
+ assert.ok(entries.reduce((sum,[,r])=>sum+r.companies,0)>jf.total.companies);
  assert.match(article.split('\n\n')[2],/11月.*既存店の客数.*4チェーンとも10月.*1\.8%.*協会が集計するファーストフード店全体の11月の結果ではありません/);
  assert(article.includes('1店舗当たりや既存店だけの客数の伸び率ではありません'));
  assert(article.includes('前年同月との差が何人だったかも分かりません'));

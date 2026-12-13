@@ -1,0 +1,18 @@
+{
+  "source_url": "https://www.jfnet.or.jp/wp/wp-content/uploads/2026/11/getujidata-2026-10.pdf",
+  "published": "2026-11-25",
+  "period": "2026-10",
+  "pdf_page": 2,
+  "printed_page": 1,
+  "table": "10月度全店データ",
+  "scope": "回答会員社の新店を含む全店。同じ事業社が複数の業態に入ることがある。",
+  "rate_unit": "前年同月を100とする比率（%）",
+  "total": {"companies": 53, "shops": 21868, "sales": 108.9, "shop_count": 101.7, "customers": 105.6, "spend_per_customer": 103.2},
+  "groups": {
+    "洋風": {"companies": 18, "shops": 6306, "sales": 109.5, "shop_count": 102.1, "customers": 105.7, "spend_per_customer": 103.6},
+    "和風": {"companies": 17, "shops": 5478, "sales": 111.1, "shop_count": 102.1, "customers": 107.0, "spend_per_customer": 103.8},
+    "麺類": {"companies": 19, "shops": 3482, "sales": 110.3, "shop_count": 103.4, "customers": 106.4, "spend_per_customer": 103.7},
+    "持ち帰り米飯・回転寿司": {"companies": 17, "shops": 4160, "sales": 103.4, "shop_count": 99.5, "customers": 101.6, "spend_per_customer": 101.8},
+    "その他": {"companies": 9, "shops": 2442, "sales": 106.3, "shop_count": 101.3, "customers": 102.3, "spend_per_customer": 104.0}
+  }
+}
