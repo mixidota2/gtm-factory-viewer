@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'2a905548d64192ae5065ff8751babc0fa80932cf6fb78726821cf8c6565c488f','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'a3b3b0d66628b75818e0ddcb6872e3ef8559f49647d1236276584b4333ea8e67','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -209,6 +209,10 @@ module.exports=function(candidate){
  assert.equal(360263-305364+33043-31265+10711-10511,404017-347140);
  assert.equal((((360263-305364)/(404017-347140))*100).toFixed(1),'96.5');
  assert(waste.summary.includes('増加率は9.7%'));
+ assert.match(waste.summary,/2025年12月から2026年11月まで.*約5,056万件.*その前の12か月.*約4,609万件.*16\.8%.*実際に登録した事業者の数/);
+ assert.match(waste.text,/月末の加入者数を引き算した結果で、新たに加入した事業者を数えたわけではありません/);
+ assert.match(waste.text,/分母は環境省が算出した2021年度の委託処理量を参考に決めたもので、2025年度に委託した総重量ではありません/);
+ assert.match(waste.text,/2025年度の電子登録47,512,676件を、紙と電子を合わせた年間総数として仮定した7,000万件で割り、参考値67\.9%/);
  for(const token of ['46,093,496件','50,555,988件','二つの12か月に共通する月はありません','増加分の96.5%','84.7%から67.9%への差を電子化の後退とは読めません'])
   assert(waste.text.includes(token),token);
  assert(wasteObserved.source_urls.some(x=>x.endsWith('/R06_11jwnet_toukei.pdf')));
