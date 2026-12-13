@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'3535c6717d7130894efd3a4a3c82c35b7ee3f5e1d25af3d95f9c031a3315ddcf','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c931e761b704a3a22cbd27c0a6bdff81f2ecc82765ba0ac6b7f808143b6d00bb','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -284,7 +284,10 @@ module.exports=function(candidate){
  assert(html.includes("textContent='"+latestDate+' · 文章を見直した日：2026年11月18日'));
  const ep=d.markets.find(m=>m.id==='jp-e-prescription-clinic-lag.md');
  const epChart=d.charts.find(c=>c.memo===ep.id),epClaim=d.claims.find(c=>c.claim_id==='jp-e-prescription-clinic-lag-observation');
- assert(ep.text.includes(ep.summary));
+ assert.equal(ep.text.split('\n\n')[0],'# '+ep.title);
+ assert.equal(ep.text.split('\n\n')[1],ep.summary);
+ assert(ep.text.includes('https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/denshishohousen_taioushisetsu.html'));
+ assert(ep.text.includes('https://www.mhlw.go.jp/content/12401000/001742903.pdf#page=8'));
  checkElectronicPrescriptionArticle(ep.text);
  assert.deepEqual(epChart.rows.map(r=>r.value),[92.3,33.2,23.0,14.0]);
  assert(epClaim.source_urls.some(u=>u.includes('20261211_resources')));
@@ -796,6 +799,14 @@ function checkElectronicPrescriptionArticle(text) {
   for (const phrase of ['800,760件','17,172,681件','393,451件','11,121,529件','757,769件','16,373,016件','対応した施設数が10月の56,160から11月に20減りました','60,972から125減った','692,818件','15,294,344件','653,972件','14,102,630件','登録する施設と段階が違う','同じ施設を1年間追った結果ではありません','64,951,369件で、上の表の757,769件ではありません','70,578,209枚','66,810,594件','73,076,590枚から75,387,782枚','登録率は91.4%から88.6%','診療所や薬局がシステムに支払った費用も測っていません','全処方箋の件数にはなりません','8,954施設（41.6%）','4,611施設（8.5%）','24,049薬局','13,384薬局','約0.3〜0.4日']) {
     assert.ok(text.includes(phrase), phrase);
   }
+  for (const phrase of [
+    '33.2%は対応した施設の割合で、処方箋のうち電子で発行された割合ではありません',
+    '薬局の請求明細に記載された受付回数',
+    '薬局が受け付けて調剤した処方箋の推計値70,578,209枚',
+    '6か月前の処方箋枚数の前年同月比を使って分母を推計します',
+    '14日分、14日分、21日分の薬が書かれていれば、合計を49日と数えます',
+    '患者が49日間薬を飲み続けたという意味ではありません'
+  ]) assert.ok(text.includes(phrase), phrase);
 }
 
 module.exports.checkElectronicPrescriptionArticle = checkElectronicPrescriptionArticle;
