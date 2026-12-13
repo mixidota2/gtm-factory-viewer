@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'9a07a12042f27c23c366cd6c4cbac919fc1ed58bae31835924c36aa6c99efb33','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'da786f3ced6f1338a81ef3a116543948e539c245abf58f6d661ced570b68d5e2','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -416,7 +416,7 @@ module.exports=function(candidate){
  const rw=d.claims.find(c=>c.claim_id==='jp-reuse-quality-trust-value_hypothesis');
  assert.equal(reuse.text.split('\n\n')[1],reuse.summary);
  assert.equal(676+169,845);
- for(const token of ['発送後180日間','修理できず、交換品もない場合は商品代金を返します','バッテリーの劣化','動作保証に含まれ、この場合は期間の制限がありません','購入時に商品代金とは別に払った送料は返金しません','公式案内に沿って申請します','2026年12月11日','来訪者全体ではありません','購入者数は公表しておらず','売れた台数ではありません']) assert(reuse.text.includes(token),token);
+ for(const token of ['発送後180日間','修理できず、交換品もない場合は商品代金を返します','バッテリーの劣化','動作保証に含まれ、この場合は期間の制限がありません','購入時に商品代金とは別に払った送料は返金しません','公式案内に沿って申請します','2026年12月11日','来訪者全体ではありません','メルカリは購入者数を公表しておらず','売れた台数ではありません']) assert(reuse.text.includes(token),token);
  assert(rw.source_urls.includes('https://help.mdepa.jp.mercari.com/guide/articles/md_0007/'));
  assert(rw.source_urls.includes('https://static.jp.mercari.com/mdepa/terms'));
  const pricing=d.markets.find(m=>m.id==='ai-pricing-renewal.md');
@@ -638,7 +638,11 @@ module.exports=function(candidate){
  assert.match(reuseObservation.population_denominator,/520人.*専用サイト.*購入者数は公表していません/);
  assert.match(reuseObservation.source_locators.early_buyers,/4節.*購入経験.*図の脚注/);
  const channelTrend=reuseObservation.text.split('\n\n').at(-1);
- assert(reuseArticle.text.includes(channelTrend));
+ assert.match(reuseArticle.text,/個人間のネット取引は2024年に1\.4%増、2025年に7\.2%増.*店舗では8\.2%増から6\.8%増へ、ネットでは4\.4%増から3\.1%増へ/);
+ assert.match(reuseArticle.text,/前年の同じ販路と比べた金額.*使う人が増えたのか、1人が買う回数や1件当たりの金額が変わったのかは、この比較からは分かりません/);
+ assert.match(reuseArticle.text,/環境省の2024年と同紙の2025年を比べて、増減率を出すことはできません/);
+ assert.match(reuseArticle.text,/中古品を買っていた方の520人.*整備・清掃や真贋鑑定.*51\.7%.*51\.2%.*12\.5%.*11\.7%/);
+ assert.match(reuseArticle.text,/各条件で商品を見た人を分母に/);
  assert.match(channelTrend,/個人間のネット取引は2024年の1\.4%増から2025年の7\.2%増へ.*店舗販売は8\.2%増から6\.8%増へ、ネット販売は4\.4%増から3\.1%増/);
  assert.match(channelTrend,/前年の同じ販路の取引金額.*使う人が増えたのか、1件あたりの金額が上がったのかは分かりません/);
  for(const u of ['https://rej.media/news/detail_11719.php','https://rej.media/news/detail_13290.php'])assert(reuseObservation.source_urls.includes(u)&&reuseArticle.text.includes(u));
