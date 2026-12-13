@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'da786f3ced6f1338a81ef3a116543948e539c245abf58f6d661ced570b68d5e2','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'3535c6717d7130894efd3a4a3c82c35b7ee3f5e1d25af3d95f9c031a3315ddcf','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -728,6 +728,12 @@ module.exports=function(candidate){
  assert(merihari.text.includes('| 10月 | 310,784円／−1.4% | 3,566円／+16.6% | 17,053円／+4.7% |'));
  for(const phrase of ['勤労者世帯だけでは3.9%減りました','8月は給食を除く一般外食が0.9%減りました','9月のように調査月が重なっても','共通の利用量を求めることはできません'])assert(merihari.text.includes(phrase),phrase);
  assert.deepEqual(householdSpend.source_locators.find(r=>r.url.includes('000040523986')).pdf_pages,[1,7,8]);
+ assert.match(merihari.text,/実際に払った金額のまま比べると前年同月より1\.3%増えました。総務省が消費者物価指数で調整した実質では1\.4%減/);
+ assert.match(merihari.text,/第2次速報.*人泊は、同じ人が2泊すれば2人泊/);
+ assert.match(merihari.text,/9月の延べ宿泊者数は5,236万人泊で、前年同月より3\.5%減りました/);
+ assert.match(merihari.text,/二つを割って、1泊当たりの料金がいくら上がったかは求められません/);
+ assert.match(merihari.text,/調べる宿泊施設を選ぶ際の区分を従業者数から客室数に変えました。3\.5%減という比較には、その変更の影響も含まれる可能性/);
+ for(const u of ['https://www.stat.go.jp/data/kakei/kaisetsu.htm','https://www.mlit.go.jp/kankocho/news02_00107.html','https://www.mlit.go.jp/kankocho/content/002048261.pdf#page=8'])assert(merihari.text.includes(u),u);
  for(const [kind,val] of [['lodging','640,093'],['restaurants','1,626,706']]){
   const c=d.claims.find(x=>x.claim_id==='jp-merihari-consumption-seller-2026-08-'+kind);
   assert(c.text.includes(val)&&c.source_urls.some(u=>u.endsWith('m202609.pdf')));
