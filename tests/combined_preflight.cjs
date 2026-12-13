@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'f0e02b6afc251eb463fee59ba35b5206e46c6808e871490c43b1b8df3ae8fe52','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'1dcf2dbddc35bebef65c5f80d1b56ce975de081a3ccb1cd9bd7ce62b4101058d','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -427,11 +427,22 @@ module.exports=function(candidate){
  assert(pricingObservation.source_urls.includes('https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes'));
  assert.match(pricingObservation.verification.read_scope,/2026年12月2日.*2026年12月8日/);
  assert.match(pricingObservation.source_locators['2026-12-08'],/9061614.*8205718.*Outcome pricing/);
- for(const phrase of ['1会話につき最大1件','同じ会話に戻って助けを求めると','音声には別料金','更新時期を迎えた契約全体'])assert(pricing.text.includes(phrase),phrase);
+ for(const phrase of ['1会話につき最大1件','同じ会話に戻って助けを求めると','電話のFin Voiceは別料金','更新時期を迎えた契約のうち更新した割合'])assert(pricing.text.includes(phrase),phrase);
  const priceCents=5*3900+(70+20)*99+10*999;
  const flatCents=5*3900+100*99;
  assert.deepEqual([priceCents,flatCents,priceCents-flatCents],[38400,29400,9000]);
  for(const token of ['384.00米ドル','294.00米ドル','90.00米ドル','請求期間をまたいでいても','別の会話で同じ問題','実際の請求や顧客の利用実績ではありません'])assert(pricing.text.includes(token),token);
+ for(const phrase of [
+  '| 見込み客が条件に合わないと判定した | 1件0.99米ドル |',
+  '| 条件に合う見込み客を、本人が手続きを進められるよう設定した先へ案内した | 1件0.99米ドル |',
+  '| 設定した条件に合う見込み客を通常の案内先へ送った | 1件9.99米ドル |',
+  '1通話につき最大1件、1件1.99米ドル',
+  '電話番号の月額料金と通話時間に応じた1分単位の料金が別にかかります',
+  'ワークスペース全体のルールに従って人へ引き継いだ場合は、Finの課金対象ではありません',
+  'Fin Voiceの処理料金も、Intercom Phoneの電話番号や通話の料金も別です',
+  '利用者が人の対応を求めても、追加情報を聞く設定で、利用者が情報を出さずに離れれば',
+  '追跡できずに解決が分からなかった問い合わせは、解決済みとみなしません'
+ ])assert(pricing.text.includes(phrase),phrase);
  assert.match(pricingObservation.text,/9\.99米ドル.*最大1件/);
  assert(html.includes('公開料金を確認。契約実績は未確認'));
  require('child_process').execFileSync(process.execPath,[path.join(__dirname,'test_card.cjs'),candidate],{stdio:'inherit'});
