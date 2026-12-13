@@ -21,7 +21,8 @@ module.exports=data=>{
  assert.strictEqual(receipt.qualitative_only.company,'ビックカメラ');
  assert.ok(!Object.hasOwn(receipt.qualitative_only,'yoy_pct'));
  for(const u of receipt.qualitative_only.urls)assert.ok(article.text.includes(u));
- assert.match(article.text,/前年の同じ月との比較で、10月から11月に注文金額が増えたかどうかを示す数字ではありません/);
+ assert.match(article.text,/各月を前年と比べているため、例えばJoshinの11月の金額が2026年10月より下がったという意味ではありません/);
+ assert.match(article.text,/販売システム（POS）に記録した注文金額を、前年の同じ月と比べた値/);
  assert.match(claims.limits,/全国を推計していません/);
  assert.strictEqual(article.proxy_map,false);
  assert.ok(!data.themes.some(t=>t.memos.includes(article.id)));
