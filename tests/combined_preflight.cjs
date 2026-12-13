@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'a3b3b0d66628b75818e0ddcb6872e3ef8559f49647d1236276584b4333ea8e67','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'04cde166e9bbe752197580df2aae9ecef6276347beb9dfbe615c0c5e781de546','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -221,6 +221,9 @@ module.exports=function(candidate){
  const careplan=d.markets.find(m=>m.id==='jp-careplan-link-surge.md');
  assert.equal(careplan.text.split('\n\n')[0],'# '+careplan.title);
  assert.notEqual(careplan.text.split('\n\n')[1],careplan.summary);
+ assert.match(careplan.summary,/61\.3%.*毎月使った事業所の割合は分かっていません.*2027年1月13日.*旧システムの間では送受信できません/);
+ assert.match(careplan.text,/19事業所の費用の試算額.*22事業所を対象にした集計.*同じ事業所で費用の減少と時間の増加が同時に起きたかは分かりません/);
+ assert.match(careplan.text,/2027年1月13日午前8時.*旧システムは1月13日に止まりません.*安定稼働を確かめたあと、2027年3月中を目安/);
  for(const token of ['有効ライセンスを数えて算出した導入率','61.3%','毎月使った事業所の割合は分かっていません','2027年1月13日','旧システム'])assert(careplan.summary.includes(token),token);
  for(const token of ['月6.51時間減','0.39時間減','0.73時間増','全業務の時間ではありません','未導入の事業所を同じ時期に測って比べたものではない','介護WEBサービス同士、または旧システム同士','全ての取引先と試すことまでは求めていません','相手がダウンロードできたか','履歴を開けなくなる'])assert(careplan.text.includes(token),token);
  for(const page of [5,10,11,12])assert(careplan.text.includes('https://www.mhlw.go.jp/content/12306000/001777064.pdf#page='+page));
