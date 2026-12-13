@@ -577,6 +577,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
     assert.equal(await page.locator('#main a[href="https://www.stat.go.jp/data/mbss/kekka/pdf/m202608.pdf#page=4"]').count(),1);
     assert.equal(await page.locator('#main a[href="https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040512978#page=7"]').count(),1);
     assert.ok(article.includes('6,204円／+11.6%')&&article.includes('21,235円／+0.4%'));
+    for(const phrase of ['1.3%増えました','実質では1.4%減','5,236万人泊','前年同月より3.5%減','従業者数から客室数'])
+     assert.ok(article.includes(phrase),phrase);
+    assert.equal(await page.locator('#main article.prose a[href="https://www.mlit.go.jp/kankocho/content/002048261.pdf#page=8"]').count(),1);
 
     assert.ok(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth));
     await page.screenshot({path:'browser-evidence/august-'+viewport.width+'.png',fullPage:true});
