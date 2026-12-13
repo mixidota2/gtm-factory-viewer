@@ -768,7 +768,11 @@ const server = http.createServer(require('./static_server.cjs')(html));
     ['ナフコ','−7.5%','−4.6%'],
     ['ジョイフル本田（連結）','+2.0%','+6.7%']
    ])assert.deepEqual(await allH.locator('tr').filter({hasText:row[0]}).locator('td').allTextContents(),row);
-   assert.ok((await homecenter.innerText()).includes('ジョイフル本田単体の全店でも、客数は1.1%減っています。'));
+   const textH=await homecenter.innerText();
+   assert.ok(textH.includes('同社単体に限ると、全店でも客数は1.1%減っています。'));
+   assert.ok(textH.includes('買わずに帰った人まで客数に含めるのか'));
+   assert.match(textH,/採用ページ.*レジを通った人数.*同じ数え方かは確認できません/);
+   assert.equal(await homecenter.locator('a[href="https://www.joyfulhonda.co.jp/ja/recruit/about.html"]').count(),1);
    const hEvidence=homecenter.locator('details.claim-evidence').filter({hasText:'売上が増えたのはコーナン商事とジョイフル本田です'});
    assert.equal(await hEvidence.count(),1);
    await hEvidence.locator('summary').click();
