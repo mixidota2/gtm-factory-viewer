@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c6b1a4f19e2587e7185436a554b4109e9026a30f394a7be35881a2e2eaa02525','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'f9b7ef3180608a80305ba9d19a67956173d0f97259e0573c5e4d4a95d03d0681','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -53,7 +53,11 @@ module.exports=function(candidate){
  const upi=d.editorial.cards.find(c=>c.id==='in-upi');
  assert.deepEqual(upi.observations,['in-upi-rolling','in-upi-month','in-p2m']);
  assert.equal(upi.text,`# ${upi.title}\n\n${upi.entry}\n\n${upi.body}\n\n## 根拠と確認範囲\n${upi.text.split('\n## 根拠と確認範囲\n')[1]}`);
- for(const phrase of ['前年の9月と比べると件数は22.59%、金額は17.98%増えました','直前の8月と比べると件数は1.80%、金額は1.51%減りました','同じ月のUPI取引全体に占める割合は件数で63.27%、金額で30.20%','運営者の売上や手数料収入ではありません','全国の決済に占めるUPIの割合はここから求められません']) assert.ok(upi.body.includes(phrase),phrase);
+ for(const phrase of ['2025年9月に比べると、件数は22.59%、金額は17.98%増えました','2026年8月に比べると、件数は1.80%、金額は1.51%減りました','件数の63.27%、金額の30.20%','運営者の売上や手数料収入ではありません','全国の決済に占める割合も分かりません','2026年10月と11月は入っていません','11月の取扱金額は月の合計で1.27%減り、1日平均では2.02%増えました']) assert.ok(upi.body.includes(phrase),phrase);
+ for(const phrase of ['2026年11月は10月より取引の合計が2.95%減りました','1日平均の取引件数は0.28%増えました','利用した人の数ではありません']) assert.ok(upi.entry.includes(phrase),phrase);
+ assert.ok(upi.text.includes('https://www.npci.org.in/product/upi/product-statistics?financialYear=2026-27'));
+ const upiMonthRows=upi.body.split('\n').filter(row=>row.startsWith('| 2026年'));
+ assert.deepEqual(upiMonthRows,['| 2026年10月 | 31日 | 25,466.70 | 821.51 | 3,152,929.46 |','| 2026年11月 | 30日 | 24,715.00 | 823.83 | 3,112,916.56 |']);
  const upiStats=Object.fromEntries(d.editorial.observations.filter(o=>upi.observations.includes(o.id)).map(o=>[o.id,o.values]));
  assert.deepEqual(upiStats['in-upi-rolling'],{count_previous:214276.28,count_current:268041.79,count_change_pct:25.09,amount_previous:28648310.3,amount_current:34319572.64,amount_change_pct:19.8});
  assert.deepEqual(upiStats['in-upi-month'],{count:24068.38,amount:2937396.67,count_yoy_pct:22.59,amount_yoy_pct:17.98,count_mom_pct:-1.8,amount_mom_pct:-1.51});
