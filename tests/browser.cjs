@@ -847,7 +847,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    }
    for(const [slug,terms,source] of [
     ['agent-ops-harness-demand.md',['約5,400件','約7,300件','直近14日間','5社／12社（41.7%）','5社／8社（62.5%）','仕事で使い続けた会社や売上の証拠には含めません'],'/viewing-traffic-to-a-repository'],
-    ['ai-pricing-renewal.md',['月39米ドル','1件0.99米ドル','1件9.99米ドル','384.00米ドル','同じ会話に戻って','どの方式が更新につながるかは判断しません'],'/8205718-fin-ai-agent-outcomes'],
+    ['ai-pricing-renewal.md',['月39米ドル','1件0.99米ドル','1件9.99米ドル','384.00米ドル','同じ会話に戻って','どの方式が更新につながるかは判断しません','見込み客が条件に合わないと判定した','1通話につき最大1件、1件1.99米ドル','更新時期を迎えた契約のうち更新した割合'],'/8205718-fin-ai-agent-outcomes'],
    ]){
     await page.goto(base+'#markets/'+slug);
     await waitForArticle(page,data.markets.find(m=>m.id===slug).title);
