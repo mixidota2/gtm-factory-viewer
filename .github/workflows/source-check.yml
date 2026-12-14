@@ -5,6 +5,8 @@ on:
     paths:
       - index.html
       - tools/demand/**
+      - tests/test_fastfood.cjs
+      - tests/fixtures/jfnet-fastfood-2026-10.json
       - .github/workflows/source-check.yml
       - data/demand-archive/**
 permissions:
@@ -25,6 +27,19 @@ jobs:
       - name: Compare official lists and three original sources to checked-out viewer
         timeout-minutes: 12
         run: python3 tools/demand/check_all.py --html index.html --out source-evidence
+      - name: Compare the official JFnet PDF with the October fast-food fixture
+        if: always() && !cancelled()
+        timeout-minutes: 2
+        run: |
+          set -eu
+          mkdir -p source-evidence
+          pdf="$RUNNER_TEMP/jfnet-fastfood-2026-10.pdf"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --max-time 35 --max-filesize 4194304 \
+            https://www.jfnet.or.jp/wp/wp-content/uploads/2026/11/getujidata-2026-10.pdf --output "$pdf"
+          python3 tools/demand/check_jfnet_fastfood.py "$pdf" tests/fixtures/jfnet-fastfood-2026-10.json \
+            > "$RUNNER_TEMP/jfnet-fastfood-2026-10.json"
+          mv "$RUNNER_TEMP/jfnet-fastfood-2026-10.json" source-evidence/jfnet-fastfood-2026-10.json
+          cat source-evidence/jfnet-fastfood-2026-10.json
       - name: Preserve source receipts and review blockers even on failure
         timeout-minutes: 2
         if: always()
