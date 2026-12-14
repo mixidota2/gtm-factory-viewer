@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'c69f9b5eef2866429a0338c367f8037dcf0a84bc7df412ae2d97c6d92dda6cf2','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'b0df04579ccde3d9b07fc8312b989230443bdee6bc6bb3deb641dbd51936c31a','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -12,7 +12,8 @@ module.exports=function(candidate){
  assert.match(electronic,/オンライン資格確認を導入した医科診療所.*2025年11月の23[.]9%から2026年11月の33[.]2%.*実際に電子処方箋を発行した割合ではありません/);
  assert.match(carePlan,/全国の対象事業所数に対する有効ライセンス数.*2026年10月末の61[.]3%.*実際にデータを送受信した事業所の割合ではありません/);
  for (const phrase of ['15.5%','5.67%から6.59%','約55%','369円','406円','9.80%増','32.6回','30.6回','002027476.xlsx','002046307.xlsx','1次速報','両方の区分','表記が一致していません']) assert.ok(rental.includes(phrase),phrase);
- assert.equal(snapshot.markets.length,19);
+ assert.equal(snapshot.markets.length,20);
+ require('./test_musical_instruments.cjs')(candidate);
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
  const [travel,...unrelated]=candidates;
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");

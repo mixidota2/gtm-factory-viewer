@@ -170,9 +170,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
     console.log('PASS comparison actual horizontal wheel scroll: '+JSON.stringify(metrics));
    }
 
-   assert.equal(await page.locator('[id^="claim-"][class="claim-evidence"]').count(),100);
+   assert.equal(await page.locator('[id^="claim-"][class="claim-evidence"]').count(),101);
    assert.equal(await page.locator('#main').evaluate(el=>new Set([...el.querySelectorAll('[id]')].map(n=>n.id)).size === el.querySelectorAll('[id]').length),true);
-   assert.equal(await page.locator('#result-count').innerText(),'19記事のうち19記事を表示しています');
+   assert.equal(await page.locator('#result-count').innerText(),'20記事のうち20記事を表示しています');
    assert.equal(await page.locator('#candidate-results article').count(),5);
    for(const [id,query,claim,limit,sourceCount] of [
     ['foreign-package-travel','旅行の出発月','45.6%','旅行人数の増加まで確認できた項目には加えません',11],
@@ -751,6 +751,18 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.equal(await november.count(),1);
    await november.locator('summary').click();
    assert.match(await november.innerText(),/すき家は1日平均/);
+   const instrumentsId='jp-musical-instruments-household-spend.md';
+   await page.goto(base+'#markets/'+instrumentsId);
+   await waitForArticle(page,data.markets.find(m=>m.id===instrumentsId).title);
+   const instruments=page.locator('#main');
+   const instrumentRows=instruments.locator('article table tbody tr');
+   assert.equal(await instrumentRows.count(),2);
+   assert.deepEqual(await instrumentRows.nth(0).locator('td').allTextContents(),['8月','37 → 50','57,403円 → 42,270円']);
+   assert.deepEqual(await instrumentRows.nth(1).locator('td').allTextContents(),['10月','41 → 36','32,144円 → 26,173円']);
+   assert.match(await instruments.innerText(),/購入した楽器の点数は、どちらの表からも分かりません/);
+   assert.match(await instruments.innerText(),/総務省の別の「家計調査」/);
+   assert.equal(await instruments.locator('details.claim-evidence').count(),1);
+   assert.equal(await instruments.locator('details.claim-evidence a[href*="file-download?statInfId="]').count(),8);
    const homecenterId='jp-homecenter-existing-stores.md';
    await page.goto(base+'#markets/'+homecenterId);
    await waitForArticle(page,data.markets.find(m=>m.id===homecenterId).title);
