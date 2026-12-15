@@ -625,6 +625,7 @@ def structure(value):
 # remain independent. Any other renderer change requires review again.
 # 2026-12-04: only the reading-guide prose string changed; all source guards still run.
 REVIEWED_SHELLS = {
+ 'd89119709aae1ad7d4eeafaead2e443b4c330f23e86be138ab09cab55c348a69': 'lighting-spend-and-shipments-2026-12-16',
  '435b0407711884f9fdfe7d69a0c4b5686f1067b5a2007b2f94c006b05a2918ef': 'cooking-appliances-periods-2026-12-16',
  '084d21db0153ec74c3bbcd5083e7453066c73be67cb6139b4bfcb22cfe410570': 'accommodation-nights-and-source-status-2026-12-16',
  '44c0b2f93805912a5166ef296956c576c3379067fa796f36f31c024e92af4124': 'november-electronic-prescription-2026-12-11',
