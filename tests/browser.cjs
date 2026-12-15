@@ -81,6 +81,27 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.equal(await page.locator('.hero-note a[href="#candidates"]').innerText(),'調査を続ける候補5件を読む');
    await recordFonts(page,viewport.width);
    if(beforeFonts){await page.close();continue;}
+   const paths=page.locator('.entry-paths a');
+   assert.deepEqual(await paths.evaluateAll(links=>links.map(a=>a.hash)),['#overview','#candidates','#library']);
+   assert.match(await page.locator('#candidate-hint').innerText(),/利用量が増え続けたかどうかは、まだ分かりません/);
+   assert.ok((await page.locator('#library-hint').innerText()).includes(data.markets.length+'件'));
+   assert.ok(await page.locator('.entry-paths').evaluate(el=>el.scrollWidth<=el.clientWidth));
+   for(const hash of ['#candidates','#library','#overview']){
+    const entry=page.locator('.entry-paths a[href="'+hash+'"]');
+    await entry.focus();
+    await entry.press('Enter');
+    await page.waitForFunction(hash=>location.hash===hash && document.querySelector(hash).getBoundingClientRect().top<innerHeight,hash);
+    if(hash==='#overview'){
+     await page.waitForFunction(()=>document.querySelector('#overview').open && document.activeElement===document.querySelector('#overview summary'));
+     await page.keyboard.press('Enter');
+     assert.equal(await page.locator('#overview').evaluate(el=>el.open),false);
+     await entry.focus();
+     await entry.press('Enter');
+     await page.waitForFunction(()=>document.querySelector('#overview').open && document.activeElement===document.querySelector('#overview summary'));
+    }
+   }
+   await page.goto(base);
+   await page.reload();
    const overviewPanel=page.locator('#overview');
    await overviewPanel.locator('summary').click();
    const overviewText=await overviewPanel.innerText();
