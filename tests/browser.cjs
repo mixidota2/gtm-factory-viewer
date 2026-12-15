@@ -176,7 +176,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    assert.equal(await page.locator('#candidate-results article').count(),5);
    for(const [id,query,claim,limit,sourceCount] of [
     ['foreign-package-travel','旅行の出発月','45.6%','旅行人数の増加まで確認できた項目には加えません',11],
-    ['lighting','参加37社','2026年4〜8月','同じ範囲で購入量も増えたと確認できた項目には加えません',6],
+    ['lighting','参加37社','2026年4〜8月','需要地図では、支出が増えた一方で、同じ範囲で購入量も増えたかは未確認の項目として扱います。',6],
     ['accommodation','同じ対象・期間で比べられる有料宿泊の泊数','41,543円','利用量が増えたと確認できた項目には加えません',6]
    ]){
     await page.locator('#editorial-search').fill(query);
@@ -190,7 +190,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
     for(const text of ['調査候補：利用量が増えたかは未確認','二人以上世帯',id==='lighting'?'2025年10月〜2026年9月':'2025年9月〜2026年8月',claim,limit,id==='accommodation'?'家計調査・2020〜2024年':'家計調査・月次（2020〜2024年）'])assert.ok(body.includes(text),id+': '+text);
 
     if(id==='lighting'){
-     for(const fact of ['1,293円','1,841円','42.4%','参加企業は36社','前年比が同じ企業だけをそろえた比較かは確認できていません','2026年11月18日','2026年4〜10月','1,875万台','6.4%','11.8%','家計調査と同じ12か月分の出荷は確認できていません'])assert.ok(body.includes(fact),fact);
+     for(const fact of ['1,293円','1,841円','42.4%','参加企業は36社','前年比が同じ企業だけをそろえた比較かは確認できていません','2026年11月18日に確認した家計調査は9月分まで','2026年4〜10月','1,875万台','6.4%','11.8%','家計調査と同じ12か月分の出荷は確認できていません','出荷には輸出も含まれます','この出荷台数を、国内の家計が買った台数や市場全体の伸びとは扱いません'])assert.ok(body.includes(fact),fact);
     }
     if(id==='foreign-package-travel'){
      for(const fact of ['58,895人','54,637人','87,432人','85,294人','23.7%','2026年9月まで','支出を記録した月','旅行の出発月','45.6%増は参考値'])assert.ok(body.includes(fact),fact);
