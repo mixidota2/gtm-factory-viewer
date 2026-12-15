@@ -177,7 +177,7 @@ const server = http.createServer(require('./static_server.cjs')(html));
    for(const [id,query,claim,limit,sourceCount] of [
     ['foreign-package-travel','旅行の出発月','45.6%','旅行人数の増加まで確認できた項目には加えません',11],
     ['lighting','参加37社','2026年4〜8月','同じ範囲で購入量も増えたと確認できた項目には加えません',6],
-    ['accommodation','同じ対象・期間で比べられる有料宿泊の泊数','41,543円','利用量が増えたと確認できた項目には加えません',5]
+    ['accommodation','同じ対象・期間で比べられる有料宿泊の泊数','41,543円','利用量が増えたと確認できた項目には加えません',6]
    ]){
     await page.locator('#editorial-search').fill(query);
     assert.equal(await page.locator('#candidate-results article').count(),1);
@@ -196,8 +196,9 @@ const server = http.createServer(require('./static_server.cjs')(html));
      for(const fact of ['58,895人','54,637人','87,432人','85,294人','23.7%','2026年9月まで','支出を記録した月','旅行の出発月','45.6%増は参考値'])assert.ok(body.includes(fact),fact);
     }
     if(id==='accommodation'){
-     for(const caveat of ['どの条件なら足し合わせられるかは分かっていません','速報・確報の表示が一致せず','親族宅での宿泊','帰宅した時期','同じ人が2泊すれば延べ2人','泊数が増えたか、滞在が短くなったかは判断できません'])assert.ok(body.includes(caveat),caveat);
+     for(const caveat of ['どの条件なら足し合わせられるかは分かっていません','速報・確報の表示が一致せず','親族宅での宿泊','帰宅した時期','同じ人が2泊すれば延べ2人','泊数が増えたか、滞在が短くなったかは判断できません','2026年8月まで','千の位まで丸め','宿泊施設の種類が不明な回答','集計事項一覧は「２次速報」'])assert.ok(body.includes(caveat),caveat);
      assert.equal(await page.locator('#main a[href="https://www.mlit.go.jp/kankocho/content/001858808.pdf"]').count(),1);
+     assert.equal(await page.locator('#main a[href="https://www.mlit.go.jp/kankocho/content/002027477.xlsx"]').count(),1);
     }
     assert.equal(await page.locator('#main a[href^="http"]').count(),sourceCount);
     assert.equal(await page.locator('#main a[href="https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040270650"]').count(),1);

@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'277ad96a7bd7f69d9e4f96fd0eec4e7cb5342f680a26ed199643e5d21977d033','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'3450f7fc6ad33f598aa4d8f4bc86eee65309ec54c4b5ed1b4c95e3c7944637b8','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -15,8 +15,11 @@ module.exports=function(candidate){
  assert.equal(snapshot.markets.length,20);
  require('./test_musical_instruments.cjs')(candidate);
  const candidates=JSON.parse(html.match(/^const candidateUpdates = (\[[^\n]+\]);$/m)[1]);
- const [travel,...unrelated]=candidates;
- assert.equal(crypto.createHash('sha256').update(JSON.stringify(unrelated)).digest('hex'),"95c832b7e16486785c80c581048834fe96ac19442b5c75515893023a6c82cdc4");
+ const [travel,...otherCandidates]=candidates;
+ const accommodation=otherCandidates.find(c=>c.id==='accommodation');
+ assert.ok(accommodation);
+ assert.equal(crypto.createHash('sha256').update(JSON.stringify(otherCandidates.filter(c=>c.id!=='accommodation'))).digest('hex'),"609bb4128a6ec5971f9335dae5103956f0567776dcbe94df75627f7f38db3cf7");
+ assert.equal(crypto.createHash('sha256').update(JSON.stringify(accommodation)).digest('hex'),"5c8aa2f7626b46f34161775cc72d057c94cace3bc4ef9f4c2bfdc9fe2e639e8a");
  assert.equal(travel.id,'foreign-package-travel');
  assert.match(travel.summary,/同じ暦月の物価指数で調整した参考値/);
  for(const v of ['支出を記録した月','旅行の出発月','45.6%増は参考値','85,294人','23.7%','fu3.pdf#page=4']) assert.ok(travel.text.includes(v),v);
