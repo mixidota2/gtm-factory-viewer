@@ -34,7 +34,7 @@ module.exports=function(candidate){
  assert.equal(matches.length,1);
  const [m]=matches;
  assert.equal(m.proxy_map,false);
- assert.equal(sha(m.text),'5117e6db341cbf939fe2e465f0d8edd814ed47fc81f07d236cb6271552c1f375');
+ assert.equal(sha(m.text),'451ff1f91a6f19575e27d830ac33755a9bcb8e33f25d50221c0d7796f237ff36');
  assert.deepEqual(m.text.split('\n\n').slice(0,2),['# '+m.title,m.summary]);
  const claims=data.claims.filter(c=>c.claim_id.startsWith(id+'-'));
  assert.equal(claims.length,1);
@@ -52,7 +52,7 @@ module.exports=function(candidate){
   assert.ok(m.text.includes('| '+label+' | '+p[3]+' → '+t[3]+' | '+formatted(p[2])+'円 → '+formatted(t[2])+'円 |'));
   for(const row of [p,t]) assert.ok(m.summary.includes((row[3]/100).toFixed(2)+'%'));
  }
- for(const phrase of ['購入した楽器の点数','同じ世帯を追った結果ではありません','調査のばらつき','最後の月','総務省の別の「家計調査」','31.0%の増加を'])assert.ok(m.text.includes(phrase));
+ for(const phrase of ['購入した楽器の点数','同じ世帯を追った比較でもありません','調査のばらつき','最後の月','総務省の別の統計である「家計調査」','31.0%の増加を'])assert.ok(m.text.includes(phrase));
  assert.equal(sha(fs.readFileSync(path.join(dir,'data/demand-archive/2026-11-07/reports/2026-10-23.md'))),
   '68807afccb8cf86b31d17dd40715ed97304bf426e267ec53ead29a68865ce292','published 10/23 archive retained');
  console.log('PASS musical instruments: exact copy, separate survey scopes, official cell receipt, unchanged archive');
