@@ -197,7 +197,7 @@ class ReviewedRenderer(unittest.TestCase):
    self.assertEqual(code,3)
    self.assertIsNone(report['reviewed_insurance_overview'])
  def test_historical_and_reviewed_renderer_remain_distinct(self):
-  for raw,unchanged,label in [(self.baseline.read_bytes(),True,None),(self.current,False,'accommodation-nights-and-source-status-2026-12-16')]:
+  for raw,unchanged,label in [(self.baseline.read_bytes(),True,None),(self.current,False,'cooking-appliances-periods-2026-12-16')]:
    with self.subTest(unchanged=unchanged):
     code,result=self.evaluate(raw);self.assertEqual(code,0);self.assertEqual(result['html_outside_snapshot_unchanged'],unchanged);self.assertEqual(result['reviewed_renderer'],label);self.assertFalse(result['browser_render_verified']);self.assertFalse(result['publish_allowed'])
  def test_exact_tver_subsection_does_not_waive_original_sources(self):
@@ -658,7 +658,7 @@ class ReviewedRenderer(unittest.TestCase):
     else:claim['source_urls'][0]='https://example.invalid/changed.pdf'
    raw=re.sub(self.check.PATTERN,lambda m:m[1]+json.dumps(changed,ensure_ascii=False).encode()+m[2],self.current,flags=re.S)
    with self.subTest(kind=kind):
-    code,r=self.evaluate(raw);self.assertEqual(code,3);self.assertEqual(r['reviewed_renderer'],'accommodation-nights-and-source-status-2026-12-16');self.assertTrue(any(x['target'].startswith('/') for x in r['issues']))
+    code,r=self.evaluate(raw);self.assertEqual(code,3);self.assertEqual(r['reviewed_renderer'],'cooking-appliances-periods-2026-12-16');self.assertTrue(any(x['target'].startswith('/') for x in r['issues']))
  def test_amended_article_number_and_official_link_are_bound(self):
   import re
   for field,old,new in [('gakudo-number','13,339','14,339'),('nursery-link','20261117_policies_hoiku_250.pdf','replacement.pdf')]:
