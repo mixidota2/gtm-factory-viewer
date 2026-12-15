@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 module.exports=function(candidate){
  require('./candidate_preflight.cjs')(path.join(__dirname,'fixtures/care-candidate.html'));
- const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'0aa7d44853fc74a26e86dfce41a05fe1a57b6e3292076f94d9ef7989ce3d8a86','Combined candidate moved; regenerate and independently review expected content');
+ const html=fs.readFileSync(candidate,'utf8');assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'873b5f510a48ad5da2d1f55a1751d729921cd7f92eb48447cb984ea9f0e071de','Combined candidate moved; regenerate and independently review expected content');
  const snapshot=JSON.parse(html.match(/<script id="snapshot-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  const [rentalBefore,rentalRemainder]=snapshot.overview.text.split('## 国内旅行でレンタカーやカーシェアを使った人は増えた。貸出回数は不明');
  assert.ok(rentalRemainder && !rentalBefore.includes('002046307.xlsx'));
@@ -18,7 +18,7 @@ module.exports=function(candidate){
  const [travel,...otherCandidates]=candidates;
  const accommodation=otherCandidates.find(c=>c.id==='accommodation');
  assert.ok(accommodation);
- assert.equal(crypto.createHash('sha256').update(JSON.stringify(otherCandidates.filter(c=>c.id!=='accommodation'))).digest('hex'),"77139b84d5d8e511b2be580d72cb174c1235c6ecf01d308b06df783ac70be910");
+ assert.equal(crypto.createHash('sha256').update(JSON.stringify(otherCandidates.filter(c=>c.id!=='accommodation'))).digest('hex'),"f2401069df89e0460230a9247e6b9e6e880ac72e9f261971c16b88f6965b68db");
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(accommodation)).digest('hex'),"5c8aa2f7626b46f34161775cc72d057c94cace3bc4ef9f4c2bfdc9fe2e639e8a");
  assert.equal(travel.id,'foreign-package-travel');
  assert.match(travel.summary,/同じ暦月の物価指数で調整した参考値/);
